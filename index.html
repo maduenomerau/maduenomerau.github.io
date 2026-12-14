@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuel Madueno | Aerospace Engineering</title>
+  <meta name="description" content="I'm Manuel Madueno, an aerospace engineering junior at Embry-Riddle. I work on propulsion and thermal-fluids: ammonia cooling research, turbine CFD, wind tunnel labs, and jet engine parts from my internship at MTU Aero Engines.">
+  <meta name="author" content="Manuel Madueno">
+  <meta name="theme-color" content="#08101C">
+  <meta property="og:title" content="Manuel Madueno | Aerospace Engineering">
+  <meta property="og:description" content="Aerospace engineering junior at Embry-Riddle. Propulsion, heat transfer and turbomachinery.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/headshot.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="#top"><span class="brand-mark">MM</span>Manuel Madueno</a>
+      <nav id="nav" class="nav" aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <a class="bar-cta" href="#contact">Say hi</a>
+      <button type="button" id="menu-toggle" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>Junior · Aerospace Engineering · Embry-Riddle</p>
+          <h1>Hi, I'm <span class="grad">Manuel</span>.</h1>
+          <p class="subhead">I like things that <b>burn</b>, <b>flow</b> and <b>spin</b>.</p>
+          <p class="lede">I'm an aerospace engineering student who ended up obsessed with propulsion. Right now I'm researching ammonia as a fuel that cools the engine before it burns, and last year I spent six months in Munich designing 3D-printed jet engine parts at MTU Aero Engines. This is where I keep the stuff I've built, simulated and tested.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">See my projects
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
+            </a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img class="headshot" id="headshot" src="images/headshot.jpg" alt="Manuel Madueno" width="1024" height="1536">
+          <span class="photo-tag">Fig. 0 · flow past a <em>bluff body</em></span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="specs" aria-label="Some numbers I'm proud of">
+          <div class="spec"><div class="v">20<small>%</small></div><p>Lighter jet engine part after my topology optimization at MTU</p></div>
+          <div class="spec"><div class="v">+5<small>%</small></div><p>Stiffer at the same time</p></div>
+          <div class="spec"><div class="v">10<small>%</small></div><p>Less drag on our Formula SAE car floor</p></div>
+          <div class="spec"><div class="v">2,200<small>lbf</small></div><p>Rocket engine I helped design at the ERAU Rocket Propulsion Lab</p></div>
+          <div class="spec"><div class="v">0.05<small>°</small></div><p>Off from theory on the NACA 1408 zero-lift angle</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Tools I use">
+      <div class="ticker-track">
+        <span>ANSYS Fluent</span><span>ANSYS CFX</span><span>BladeGen</span><span>TurboGrid</span><span>Abaqus</span><span>Altair HyperWorks</span><span>MATLAB</span><span>Python</span><span>CATIA V5</span><span>Siemens NX</span><span>Autodesk Inventor</span><span>XFOIL</span><span>Digital DATCOM</span>
+        <span aria-hidden="true">ANSYS Fluent</span><span aria-hidden="true">ANSYS CFX</span><span aria-hidden="true">BladeGen</span><span aria-hidden="true">TurboGrid</span><span aria-hidden="true">Abaqus</span><span aria-hidden="true">Altair HyperWorks</span><span aria-hidden="true">MATLAB</span><span aria-hidden="true">Python</span><span aria-hidden="true">CATIA V5</span><span aria-hidden="true">Siemens NX</span><span aria-hidden="true">Autodesk Inventor</span><span aria-hidden="true">XFOIL</span><span aria-hidden="true">Digital DATCOM</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- RESEARCH -->
+      <section id="research" class="section">
+        <div class="shead">
+          <span class="kicker">What I'm working on now</span>
+          <h2>Can ammonia cool the engine and then fuel it?</h2>
+        </div>
+        <div class="research">
+          <div class="prose">
+            <p>Since August I've been doing undergrad research in Embry-Riddle's Hypersonic Wind Tunnel Research Lab, and my question is pretty simple: what if the fuel did two jobs?</p>
+            <p>The idea is to run ammonia through channels in the hot engine wall before it gets burned. On the way it soaks up heat, and once it's hot enough it cracks into hydrogen and nitrogen. So the wall stays cooler, and the engine gets a fuel that burns much more easily than plain ammonia. That matters a lot for scramjets and rotating detonation engines, where the walls get brutally hot.</p>
+            <p>I'm building ANSYS Fluent models of the cooling channels that couple the heat transfer with the cracking reaction, so I can see what happens to wall temperature, hydrogen yield and pressure loss as I change the flow and heating conditions. I'm also comparing hydrogen/ammonia blends with conventional fuels, because the end goal is a carbon-free fuel that's actually easy to store.</p>
+          </div>
+          <aside class="rxn" aria-label="Ammonia cracking">
+            <figure class="figure">
+              <svg viewBox="0 0 420 250" role="img" aria-label="Regeneratively cooled wall: hot gas on one side, ammonia flowing through cooling channels and cracking into nitrogen and hydrogen as it absorbs heat.">
+                <defs>
+                  <linearGradient id="wallT" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" style="stop-color:var(--hot-2)" stop-opacity=".9"/>
+                    <stop offset="1" style="stop-color:var(--cool)" stop-opacity=".3"/>
+                  </linearGradient>
+                </defs>
+                <text x="12" y="24" class="svg-mono" style="fill:var(--muted)">COOLANT FLOW · NH₃ heats, then cracks</text>
+                <line class="flow" x1="20" y1="40" x2="392" y2="40" style="stroke:var(--cool)" stroke-width="2"/>
+                <path d="M392 34 L404 40 L392 46 Z" style="fill:var(--cool)"/>
+                <rect x="12" y="66" width="396" height="136" rx="6" fill="url(#wallT)" style="stroke:var(--line)" stroke-width="1.2"/>
+                <g style="fill:var(--bg);stroke:var(--line)" stroke-width="1.2">
+                  <rect x="34" y="92" width="52" height="70" rx="4"/><rect x="112" y="92" width="52" height="70" rx="4"/>
+                  <rect x="190" y="92" width="52" height="70" rx="4"/><rect x="268" y="92" width="52" height="70" rx="4"/>
+                  <rect x="346" y="92" width="52" height="70" rx="4"/>
+                </g>
+                <g class="svg-mono" text-anchor="middle" style="fill:var(--text)">
+                  <text x="60" y="131">NH₃</text>
+                  <text x="138" y="131">NH₃</text>
+                  <text x="216" y="124">NH₃</text><text x="216" y="140" style="fill:var(--cool)">H₂</text>
+                  <text x="294" y="124" style="fill:var(--cool)">H₂ N₂</text><text x="294" y="140">NH₃</text>
+                  <text x="372" y="124" style="fill:var(--cool)">H₂ H₂</text><text x="372" y="140" style="fill:var(--cool)">N₂</text>
+                </g>
+                <path d="M20 222 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" style="stroke:var(--hot)" stroke-width="1.5"/>
+                <text x="12" y="244" class="svg-mono" style="fill:var(--hot)">HOT GAS SIDE · heat flux q″</text>
+              </svg>
+              <figcaption>The fuel takes the wall heat and turns into hydrogen on the way to the combustor.</figcaption>
+            </figure>
+            <div>
+              <div class="eq">2 NH₃ → N₂ + 3 H₂</div>
+              <div class="eq-note">ΔH° ≈ <em>+92 kJ</em> per 2 mol NH₃, so the reaction itself soaks up heat</div>
+            </div>
+            <ul>
+              <li><span>Tool</span>ANSYS Fluent, heat transfer + reacting flow</li>
+              <li><span>Tracking</span>Wall temperature, H₂ yield, pressure loss</li>
+              <li><span>Engines</span>Scramjets and rotating detonation engines</li>
+              <li><span>Since</span>Aug 2026, ongoing</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section">
+        <div class="shead">
+          <span class="kicker">Experience</span>
+          <h2>Where I've been learning</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="role">
+            <div class="meta"><span class="when">Aug 2026 – Present</span><span class="where">Daytona Beach, FL</span></div>
+            <div class="role-body">
+              <h3>Undergraduate Research Assistant <span class="now">Now</span></h3>
+              <div class="org">Hypersonic Wind Tunnel Research Lab · Embry-Riddle</div>
+              <ul>
+                <li>I'm studying whether ammonia can work as a regenerative coolant and a hydrogen carrier at the same time, looking at how it cracks and how much heat it can absorb for ground-based scramjet and RDE tests.</li>
+                <li>I'm modeling coupled heat transfer and ammonia cracking in cooling channels in ANSYS Fluent, tracking wall temperature, hydrogen yield and pressure loss.</li>
+                <li>I'm comparing ammonia-derived H₂/NH₃ blends against conventional fuels on combustion performance and system-level trade-offs.</li>
+              </ul>
+              <div class="tags"><span>ANSYS Fluent</span><span>Reacting flow</span><span>Heat transfer</span><span>Scramjet</span><span>RDE</span></div>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="meta"><span class="when">Summer 2026</span><span class="where">Daytona Beach, FL</span></div>
+            <div class="role-body">
+              <h3>Turbine Design Intern</h3>
+              <div class="org">Gas Turbine Lab · Embry-Riddle</div>
+              <ul>
+                <li>I built a two-stage axial turbine CFD benchmark from the ground up: mean-line design, blade geometry, meshing and steady-state runs in ANSYS CFX, checked against my own mean-line numbers.</li>
+                <li>I documented every boundary condition, assumption and step, so the next student can rerun it and get the same answer.</li>
+                <li>It's turning into an open-source teaching and research resource, headed for peer review, for the 30–40+ students who take turbomachinery each year.</li>
+              </ul>
+              <div class="tags"><span>ANSYS CFX</span><span>Mean-line design</span><span>Meshing</span><span>Turbomachinery</span></div>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="meta"><span class="when">Jul 2025 – Dec 2025</span><span class="where">Munich, Germany</span></div>
+            <div class="role-body">
+              <h3>Structural Design &amp; Analysis Engineering Intern</h3>
+              <div class="org">MTU Aero Engines AG · Additive Manufacturing</div>
+              <ul>
+                <li>I spent six months on the additive manufacturing team designing and analyzing 3D-printed jet engine components.</li>
+                <li>I ran FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads, and with topology optimization I made one part 20% lighter and 5% stiffer.</li>
+                <li>I wrote up my results and proposed design changes that made the parts easier to print and cut down on post-processing.</li>
+              </ul>
+              <div class="tags"><span>Altair HyperWorks</span><span>Abaqus</span><span>FEA</span><span>Topology optimization</span><span>Additive manufacturing</span></div>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="meta"><span class="when">Sep 2024 – Apr 2025</span><span class="where">Daytona Beach, FL</span></div>
+            <div class="role-body">
+              <h3>Aerodynamics Engineer</h3>
+              <div class="org">Formula SAE · Embry-Riddle</div>
+              <ul>
+                <li>I worked on the car's aero package in ANSYS Fluent.</li>
+                <li>I put pressure taps on the floor, processed the data in Python and compared it with the CFD. The floor changes cut drag by 10%.</li>
+                <li>Less drag meant faster laps, and it was great to see the simulations pay off on track.</li>
+              </ul>
+              <div class="tags"><span>ANSYS Fluent</span><span>Python</span><span>Pressure taps</span><span>Track testing</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <div class="shead">
+          <span class="kicker">Projects</span>
+          <h2>Stuff I've built, simulated and tested</h2>
+          <p>A mix of research, lab work and class projects. The numbers all come from my own reports.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="propulsion" aria-pressed="false">Propulsion</button>
+          <button type="button" class="chip" data-filter="aero" aria-pressed="false">Aerodynamics</button>
+          <button type="button" class="chip" data-filter="lab" aria-pressed="false">Labs &amp; testing</button>
+        </div>
+
+        <div class="projects">
+          <article class="proj" data-cat="propulsion">
+            <span class="label">Turbine design · Fall 2026</span>
+            <h3>Two-stage axial turbine, mean-line design</h3>
+            <p>I built a mean-line model in Excel for a two-stage turbine taking 170 kg/s at 1700 K and 12,000 RPM, with velocity triangles and free-vortex radial distributions at every station. Stage 1 hit a load factor of 1.9 and 70 MW. Stage 2 only reached 1.03, way under the 1.5 target, so I tried two fixes. Dropping the mean radius worked but gave negative reaction at the hub. Adding −220 m/s of exit counter-swirl passed every check, but it pushed the rotor exit transonic (relative Mach 1.32), so next up is an outlet guide vane.</p>
+            <div class="viz kv">
+              <div><span class="label">Stage 1 ψ</span><b>1.9</b></div>
+              <div><span class="label">Stage 2 ψ</span><b>1.03 → 1.50</b></div>
+              <div><span class="label">Rotor exit M<sub>rel</sub></span><b>1.32</b></div>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="propulsion">
+            <span class="label">Turbine CFD · Summer 2026</span>
+            <h3>Second-stage redesign in ANSYS CFX</h3>
+            <p>I set up a steady, four-row, single-passage model of the turbine in CFX (mixing planes, SST) and used it to redesign the second stage. The blade-loading plots showed a leading-edge spike on rotor R2, worst at the hub with no suction-side separation, so I treated it as an incidence problem. Re-staggering R2 helped, but it showed me the real culprit was upstream: stator N2 had incidence spikes at every span. I re-angled the N2 leading edge in BladeGen to match my mean-line angles (hub −24° → −35°), remeshed in TurboGrid and reran. Stage 2 now gives a pressure ratio of 1.69 and η<sub>tt</sub> = 0.750, against 2.01 and 0.893 from the mean line. The incidence spike is gone and nothing separates at any span, so what's still holding the stage back is blade turning and throat area, not incidence. I put this on a poster for Embry-Riddle's Fall 2026 research symposium, and next up is recovering the loading so I can add the cooling flows back in.</p>
+            <div class="viz kv">
+              <div><span class="label">Stage 2 π<sub>t</sub></span><b>1.69</b></div>
+              <div><span class="label">Stage 2 η<sub>tt</sub></span><b>0.750</b></div>
+              <div><span class="label">N2 LE, hub</span><b>−24° → −35°</b></div>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="propulsion">
+            <span class="label">AE 403 Jet Propulsion · Fall 2026</span>
+            <h3>Hydrogen ramjet at Mach 3.5</h3>
+            <div class="viz media">
+              <img src="images/ae403-ramjet-mach-contour.png" alt="Mach number contour of the axisymmetric ramjet at 14 MPa fuel pressure: conical shock off the inlet spike, low-speed combustor, and the nozzle accelerating the exhaust back to supersonic" width="1222" height="734" loading="lazy">
+            </div>
+            <p>I simulated an axisymmetric, hydrogen-fueled ramjet cruising at Mach 3.5 at sea level in ANSYS Fluent, then pulled every number out of the case and data files with my own MATLAB scripts. I ran five fuel pressures from 8 to 20 MPa, 105,000 iterations each. Up to 14 MPa the engine stayed started, but at 17 and 20 MPa the terminal shock got pushed out of the inlet and it unstarted, so the max equivalence ratio is 0.365. At that point it makes 308 N of thrust with an Isp of 2,446 s, and it's still net-positive (+228.5 N) after the external drag, while my 1-D inlet model landed within a few percent of the CFD at the combustor entrance. Some hydrogen leaves the nozzle unburned, so a longer combustor or better injection is the obvious next step.</p>
+            <div class="viz kv">
+              <div><span class="label">φ<sub>max</sub></span><b>0.365</b></div>
+              <div><span class="label">Thrust</span><b>308 N</b></div>
+              <div><span class="label">I<sub>sp</sub></span><b>2,446 s</b></div>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="aero lab">
+            <span class="label">AE 315L Aerodynamics Lab · Fall 2026</span>
+            <h3>Pressure distribution and drag on a cylinder</h3>
+            <div class="viz media">
+              <img src="images/ae314l-cylinder-cp-distribution.png" alt="Measured pressure coefficient around a circular cylinder at 8 and 10 m/s compared with potential flow; the measured curve flattens after separation near 65 degrees" width="891" height="589" loading="lazy">
+            </div>
+            <p>I rotated a 1.4 in cylinder with a single pressure tap from −10° to 190° at two tunnel speeds, then integrated the Cp in MATLAB to get drag. The front followed potential flow really well. Then the flow separated around 65° and the back sat at a flat Cp of about −0.9, which is where basically all the drag comes from. I got Cd = 1.002 ± 0.013 and 1.064 ± 0.014 at Re ≈ 2×10⁴, within 1% and 6% of the reference curve. (Yes, the flow around my photo up top is the same physics.)</p>
+          </article>
+
+          <article class="proj" data-cat="aero lab">
+            <span class="label">AE 315L Aerodynamics Lab · Fall 2026</span>
+            <h3>Lift and drag on a NACA 4412</h3>
+            <div class="viz media">
+              <img src="images/ae314l-naca4412-lift-curve.png" alt="Measured lift coefficient of a NACA 4412 from −10 to 15 degrees against the panel-code prediction; the measured curve peaks near 9 degrees and drops after stall while potential flow keeps rising" width="730" height="470" loading="lazy">
+            </div>
+            <p>I tested a 6 in NACA 4412 at nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it all with a 201-panel potential-flow code. The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code happily kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.</p>
+            <div class="viz kv">
+              <div><span class="label">C<sub>l,max</sub></span><b>1.29 at 9°</b></div>
+              <div><span class="label">C<sub>d,min</sub></span><b>0.0111</b></div>
+              <div><span class="label">Best L/D</span><b>≈ 70 at 6°</b></div>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="propulsion lab">
+            <span class="label">ERAU Rocket Propulsion Lab · Fall 2024</span>
+            <h3>2,200 lbf rocket engine</h3>
+            <div class="viz media photo">
+              <img src="images/rocket-engine-static-fire.jpg" alt="Liquid rocket engine firing horizontally on its test stand during a static fire" width="1200" height="700" loading="lazy">
+            </div>
+            <p>I joined the lab's MOE team, which was building a 2,200 lbf rocket engine from concept all the way to flight-test prep. My job was designing and modeling engine parts in Autodesk Inventor and making sure they could actually be made, so tolerances and design for manufacturing were a big deal. We went through a lot of design reviews and changed parts based on feedback and test data until the engine was ready for static fire.</p>
+            <div class="viz kv">
+              <div><span class="label">Thrust</span><b>2,200 lbf</b></div>
+              <div><span class="label">CAD</span><b>Inventor</b></div>
+              <div><span class="label">Stage</span><b>Static fire</b></div>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="aero">
+            <span class="label">AE 307 Incompressible Aerodynamics · Spring 2026</span>
+            <h3>Cambered vs. symmetric airfoil</h3>
+            <p>In a team of three we compared a NACA 1408 and a NACA 0008 with mfoil, a MATLAB viscous/inviscid panel code, from −5° to 10° at Re ≈ 3×10⁶. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged. My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).</p>
+            <div class="viz">
+              <svg id="foils" viewBox="0 0 400 110" role="img" aria-label="NACA 1408 and NACA 0008 airfoil profiles overlaid"></svg>
+              <div class="legend"><span><i class="l-accent"></i>NACA 1408</span><span><i class="l-muted"></i>NACA 0008</span><span>α₀ = −1.10° (theory −1.15°)</span></div>
+            </div>
+          </article>
+
+          <article class="proj" data-cat="aero">
+            <span class="label">AE 413 Stability &amp; Control · Fall 2026</span>
+            <h3>Roll stability of a modified T-34C</h3>
+            <div class="viz media">
+              <img src="images/ae413-t34c-roll-stability-breakdown.png" alt="Bar chart of each component's contribution to the roll stability derivative, hand calculation vs. DATCOM; DATCOM's wing-body interference term is the largest piece and the hand method leaves it out" width="1950" height="1020" loading="lazy">
+            </div>
+            <p>In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer, and my part was the roll stability and the comparison between our MATLAB hand calculations and USAF Digital DATCOM. I built C<sub>lβ</sub> from dihedral, sweep and the fin with strip theory and got −0.111 /rad, so the airplane rolls back toward level after a gust, with dihedral doing about 69% of the work. DATCOM said −0.201 /rad, so I split its answer into wing, body and tail pieces to find the gap. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method set it to zero. Adding that term and measuring the fin from the same reference DATCOM uses brings my estimate to −0.226 /rad, within 13%.</p>
+            <div class="viz kv">
+              <div><span class="label">C<sub>lβ</sub>, hand</span><b>−0.111 /rad</b></div>
+              <div><span class="label">C<sub>lβ</sub>, DATCOM</span><b>−0.201 /rad</b></div>
+              <div><span class="label">Gap after fixes</span><b>13%</b></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="more reveal">
+          <h3>More from my classes</h3>
+          <dl class="skills">
+            <div><dt>AE 315L · Fall 2026</dt><dd>Supersonic wind tunnel with schlieren at 25,000 fps: the separation shock in an overexpanded nozzle moved about 0.076 m downstream as NPR went from 1.84 to 2.58</dd></div>
+            <div><dt>AE 315L · Fall 2026</dt><dd>Canard delta wing on a six-component force balance from −4° to 34°: no stall, C<sub>L</sub> = 1.21 at 34° from vortex lift</dd></div>
+            <div><dt>AE 315L · Fall 2026</dt><dd>Flat-plate boundary layer with pitot traverses: grew from 3.06 mm to 6.03 mm between stations and stayed laminar, closer to Blasius than the 1/7 power law</dd></div>
+            <div><dt>EGR 101 · Fall 2023</dt><dd>Two-stage launch vehicle in CATIA V5 (team of 4): 63 ft long, $8,812 per pound of payload to low Earth orbit</dd></div>
+            <div><dt>PS 253 · Spring 2025</dt><dd>Measured Planck's constant with 10 LEDs (team of 4): h = 6.65×10⁻³⁴ J·s, 0.36% off the accepted value</dd></div>
+            <div><dt>EE 328 · Spring 2026</dt><dd>Circuits lab series, from DC to RLC damping: critical R = 4,472 Ω, f₀ = 7,117 Hz</dd></div>
+            <div><dt>COM 219 · Summer 2025</dt><dd>Gave a talk on Formula 1 aerodynamics: wings, diffuser, ground effect and DRS</dd></div>
+            <div><dt>COM 221 · Summer 2025</dt><dd>Technical report on toroidal propellers for UAVs: quieter, but harder to build</dd></div>
+            <div><dt>COM 221 · Summer 2025</dt><dd>Grant proposal for tracking wildfires with drones and satellite data (NASA ROSES-2024, $225k)</dd></div>
+            <div><dt>EGR 115 · Fall 2023</dt><dd>MATLAB program that picks an aircraft type for a route from airport and ticket data</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- SKILLS + EDUCATION -->
+      <section id="skills" class="section">
+        <div class="shead">
+          <span class="kicker">Skills &amp; education</span>
+          <h2>What I bring to a team</h2>
+        </div>
+        <div class="two">
+          <dl class="skills reveal">
+            <div><dt>Programming / CAD</dt><dd>MATLAB, Python, Excel (mean-line turbine design), CATIA V5, Siemens NX, Autodesk Inventor</dd></div>
+            <div><dt>Simulation</dt><dd>ANSYS (Fluent, CFX, BladeGen, TurboGrid, CFD-Post), Abaqus, Altair HyperWorks, XFOIL, USAF Digital DATCOM</dd></div>
+            <div><dt>Experimental</dt><dd>Wind tunnel manometer dashboard construction, pressure-tap instrumentation, pitot-probe traverses, wake-survey drag measurement, schlieren imaging, six-component force balance, differential pressure transducers, uncertainty propagation, design testing, verification and validation</dd></div>
+            <div><dt>How I work</dt><dd>Driven, detail-oriented and organized. I communicate clearly and I like working on a team.</dd></div>
+          </dl>
+          <div class="edu">
+            <span class="label">Education</span>
+            <h3>Embry-Riddle Aeronautical University</h3>
+            <div class="muted">B.S. Aerospace Engineering · Aug 2023 – Dec 2027</div>
+            <div class="gpa">3.84<small> / 4.0 GPA</small></div>
+            <div class="edu-tags"><span>Dean's List</span><span>Student-Athlete</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="contact">
+          <span class="kicker">Contact</span>
+          <h2>Let's talk <span class="grad">propulsion</span>.</h2>
+          <p>I'm open to propulsion, thermal-fluids and turbomachinery roles, and I'm looking at grad research in high-speed propulsion. If your team works on any of that, I'd love to hear from you.</p>
+          <div class="mail">
+            <a id="email" href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a>
+            <button type="button" id="copy" class="btn ghost">Copy email</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span class="label">© <span id="year">2026</span> Manuel Madueno</span>
+    <span class="label">Rev. Dec 2026</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
