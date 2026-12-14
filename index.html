@@ -211,6 +211,8 @@
     .edu .chips { margin-top: 8px; }
     .hero .summary { margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; color: color-mix(in srgb, var(--text) 82%, var(--muted)); max-width: 560px; }
     .bar-r { display: flex; gap: 8px; align-items: center; }
+    .hero .avail { display: inline-flex; align-items: center; gap: 9px; margin: 10px 0 0; font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+    .hero .avail::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5BE49B; box-shadow: 0 0 0 3px rgba(91, 228, 155, .18); flex: none; }
     .nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 26px; }
     .num { background: rgba(10, 12, 16, .88); padding: 14px 12px; }
     .num .v { font: 600 24px/1 var(--sans); letter-spacing: -.02em; }
@@ -331,6 +333,7 @@
         <div class="sec-index"><b>01 / 06</b><span class="tag">Departure</span></div>
         <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
         <p class="role" id="hero-role"></p>
+        <p class="avail" id="hero-avail"></p>
         <p class="tagline" id="hero-tagline"></p>
         <p class="summary" id="hero-summary"></p>
         <div class="cta">
@@ -428,7 +431,8 @@
       resume: 'Manuel_Madueno_Resume.pdf',
       github: 'https://github.com/maduenomerau'
     },
-    contactText: 'I graduate in December 2027 and I\'m open to internships and full-time roles in aerospace engineering, anywhere. Based in Daytona Beach, FL.',
+    availability: 'Available for Summer 2027 internships and full-time from January 2028',
+    contactText: 'I graduate in December 2027. Available for Summer 2027 internships and full-time from January 2028, anywhere in aerospace engineering. Based in Daytona Beach, FL.',
 
     /* Waypoint names (telemetry bar, menu, nav) */
     waypoints: ['Departure', 'Turbine', 'Fuel cell', 'Ramjet', 'Wind tunnel', 'Contact'],
@@ -693,6 +697,7 @@
     $('hero-role').textContent = D.role;
     $('hero-tagline').textContent = D.tagline;
     $('hero-summary').textContent = D.mission;
+    $('hero-avail').textContent = D.availability;
 
     /* ---------- scene cards ---------- */
     function specs(rows) { return '<dl class="specs3">' + rows.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>'; }
@@ -1634,7 +1639,7 @@
     /* ---------------- camera rail: one keyframe per section ---------------- */
     const TUR = V3(ENG.x - 0.45 * ENGK, ENG.y, ENG.z);
     const K = [
-      { p: V3(27.5, 3.3, 5.8), l: V3(0, -1.3, 0) },                         // 01 departure: the jet, nose toward you
+      { p: V3(27.5, 3.3, 5.8), l: V3(0, -1.8, 0) },                         // 01 departure: the jet, nose toward you
       { p: V3(TUR.x - 1.7 * ENGK, TUR.y + 0.5 * ENGK, TUR.z + 1.9 * ENGK), l: V3(TUR.x + 0.1, TUR.y, TUR.z) },   // 03 turbine: 3/4 from behind
       { p: V3(FC.x + 0.6, FC.y + 2.6, FC.z + 15.5), l: V3(FC.x, FC.y - 1.5, FC.z + 1) }, // 04 fuel cell aircraft: side view
       { p: V3(RJ.x, RJ.y + 2.2, RJ.z + 11), l: V3(RJ.x, RJ.y, RJ.z) },     // 05 ramjet: side view
@@ -1731,7 +1736,7 @@
       sky.update(reduce ? 2 : t, camPos);
       const Wd = innerWidth, Ht = innerHeight, sh = SHIFT[i0] + (SHIFT[i0 + 1] - SHIFT[i0]) * f;
       // centered objects sit a little above the middle so the text card underneath never covers them
-      if (Wd > 820) camera.setViewOffset(Wd, Ht, sh * Wd, Ht * 0.15 * (1 - Math.abs(sh) / 0.24), Wd, Ht); else camera.setViewOffset(Wd, Ht, 0, Ht * 0.2, Wd, Ht);
+      if (Wd > 820) camera.setViewOffset(Wd, Ht, sh * Wd, Ht * 0.15 * (1 - Math.abs(sh) / 0.24), Wd, Ht); else camera.setViewOffset(Wd, Ht, 0, Ht * 0.3, Wd, Ht);   // phones: models sit higher, above the bottom-aligned text
       camera.updateProjectionMatrix();
       scene.fog.near = s > 4.2 ? 40 : 25; scene.fog.far = 110 + 120 * clamp(s - 4, 0, 1);
       camV.subVectors(camPos, lastCam).multiplyScalar(dt > 0 ? 1 / dt : 0); lastCam.copy(camPos);
