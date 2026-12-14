@@ -90,15 +90,15 @@
   }
 
   // Hero: potential flow past a cylinder, with the headshot as the cylinder.
-  // u = U(1 - R²(x² - y²)/r⁴), v = -2UR²xy/r⁴. Streaks turn amber where the flow speeds up.
+  // u = U(1 - R²(x² - y²)/r⁴), v = -2UR²xy/r⁴. Streaks turn red where the flow speeds up.
   var canvas = document.getElementById('flow');
   var hero = document.querySelector('.hero');
   var photo = document.getElementById('headshot');
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var W, H, dpr, cx, cy, R, U, parts = [], running = false, visible = true;
-    var BG = 'rgba(8, 16, 28, 0.10)';
-    var COLORS = ['rgba(108, 207, 246, 0.55)', 'rgba(170, 220, 230, 0.6)', 'rgba(255, 176, 74, 0.75)'];
+    var BG = 'rgba(244, 241, 234, 0.12)';
+    var COLORS = ['rgba(31, 95, 139, 0.30)', 'rgba(31, 95, 139, 0.55)', 'rgba(184, 58, 30, 0.70)'];
 
     var spawn = function (p, anywhere) {
       p.x = anywhere ? Math.random() * W : -20 - Math.random() * 60;
@@ -118,7 +118,7 @@
       var n = Math.min(900, Math.round(W * H / 1400));
       parts = [];
       for (var i = 0; i < n; i++) { var p = {}; spawn(p, true); parts.push(p); }
-      ctx.fillStyle = '#08101C'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#F4F1EA'; ctx.fillRect(0, 0, W, H);
     };
     var step = function () {
       ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
