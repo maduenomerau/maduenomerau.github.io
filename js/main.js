@@ -97,8 +97,8 @@
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var W, H, dpr, cx, cy, R, U, parts = [], running = false, visible = true;
-    var BG = 'rgba(244, 241, 234, 0.12)';
-    var COLORS = ['rgba(31, 95, 139, 0.30)', 'rgba(31, 95, 139, 0.55)', 'rgba(184, 58, 30, 0.70)'];
+    var FADE = 'rgba(0, 0, 0, 0.12)';
+    var COLORS = ['rgba(31, 95, 139, 0.35)', 'rgba(31, 95, 139, 0.6)', 'rgba(201, 62, 20, 0.75)'];
 
     var spawn = function (p, anywhere) {
       p.x = anywhere ? Math.random() * W : -20 - Math.random() * 60;
@@ -118,10 +118,13 @@
       var n = Math.min(900, Math.round(W * H / 1400));
       parts = [];
       for (var i = 0; i < n; i++) { var p = {}; spawn(p, true); parts.push(p); }
-      ctx.fillStyle = '#F4F1EA'; ctx.fillRect(0, 0, W, H);
+      ctx.clearRect(0, 0, W, H);
     };
     var step = function () {
-      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      // Fade old streaks to transparent so the drawing grid behind the hero stays visible
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = FADE; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
       var buckets = [[], [], []];
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
