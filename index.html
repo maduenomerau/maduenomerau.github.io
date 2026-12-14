@@ -865,14 +865,17 @@
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     const css = n => getComputedStyle(root).getPropertyValue(n).trim();
     const COL = { bg: new THREE.Color(css('--bg')), text: new THREE.Color(css('--text')), accent: new THREE.Color(css('--accent')), accent2: new THREE.Color(css('--accent-2')), warm: new THREE.Color(css('--warm')) };
-    renderer.setClearColor(COL.bg, 1);
+    // night sky: the moon sits low over the cloud deck, ahead and to the left of the hero shot
+    const MOON = new THREE.Vector3(-0.99, 0.052, 0.108).normalize();
+    const HAZE = new THREE.Color().setRGB(0.0105, 0.0165, 0.034);       // linear: the sky at the horizon
+    renderer.setClearColor(HAZE, 1);
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(COL.bg, 25, 110);
+    scene.fog = new THREE.Fog(HAZE, 25, 110);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x050608, 0.4));
-    const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(30, 40, 30); scene.add(key);
-    const rimA = new THREE.DirectionalLight(COL.accent, 2.4); rimA.position.set(-30, 10, -30); scene.add(rimA);
+    scene.add(new THREE.HemisphereLight(0xc8d6ee, 0x05070c, 0.4));
+    const key = new THREE.DirectionalLight(0xeef3ff, 1.85); key.position.set(30, 40, 30); scene.add(key);
+    const rimA = new THREE.DirectionalLight(0xcfe0ff, 1.9); rimA.position.set(-30, 18, -8); scene.add(rimA);   // moonlight, from the moon's side of the sky
     const rimB = new THREE.DirectionalLight(COL.accent2, 1.0); rimB.position.set(30, -10, -20); scene.add(rimB);
     const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.03, 400);
     // soft shadows from the key light (it follows the camera's target, see the render loop)
@@ -919,6 +922,17 @@
       r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
     })();
+    // value noise for the sky and flame shaders
+    const GLSL_NOISE = `
+      float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float vn2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
+      float h31(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float vn3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(h31(i), h31(i + vec3(1, 0, 0)), f.x), mix(h31(i + vec3(0, 1, 0)), h31(i + vec3(1, 1, 0)), f.x), f.y),
+                   mix(mix(h31(i + vec3(0, 0, 1)), h31(i + vec3(1, 0, 1)), f.x), mix(h31(i + vec3(0, 1, 1)), h31(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+      float fbm3(vec3 p) { float s = 0., a = .5; for (int i = 0; i < OCT3; i++) { s += a * vn3(p); p = p * 2.03 + 17.1; a *= .5; } return s; }
+    `;
     function points(n, size) {
       const geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -1244,6 +1258,82 @@
         }
         Pt.geo.attributes.position.needsUpdate = true; Pt.geo.attributes.color.needsUpdate = true;
       });
+      // exhaust plume behind the nozzle: a hot core with shock diamonds inside a turbulent
+      // orange envelope. Each layer is a shell shaded by how much flame the eye looks through.
+      const plumeMat = (o) => new THREE.ShaderMaterial({
+        uniforms: { uTime: { value: 0 }, uInt: { value: 1 }, uLen: { value: o.len }, uR0: { value: o.r0 }, uR1: { value: o.r1 }, uCore: { value: o.core }, uSeed: { value: o.seed }, uGain: { value: o.gain } },
+        defines: { OCT3: lowPower ? 2 : 3 }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          uniform float uTime, uLen, uR0, uR1, uCore; varying float vA; varying vec3 vP, vN, vV;
+          void main() {
+            vec3 p = position; float a = clamp(p.y / uLen, 0., 1.);
+            float r = mix(uR0, uR1, pow(a, .7));
+            r *= 1. + uCore * .09 * cos(a * uLen * 6.2831 / .62);                // the core necks down between diamonds
+            p.xz *= r;
+            float w = a * a * (1. - uCore);                                       // the tail of the envelope wanders
+            p.x += sin(p.y * 2.3 - uTime * 21.) * .07 * w; p.z += cos(p.y * 1.9 - uTime * 17.) * .07 * w;
+            vA = a; vP = p;
+            vec4 mv = modelViewMatrix * vec4(p, 1.);
+            vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
+          }`,
+        fragmentShader: `
+          uniform float uTime, uInt, uLen, uCore, uSeed, uGain; varying float vA; varying vec3 vP, vN, vV;
+          ${GLSL_NOISE}
+          vec3 fire(float h) {                                                    // blackbody-ish ramp, HDR at the top
+            vec3 c = mix(vec3(.5, .04, .0), vec3(1., .3, .04), smoothstep(0., .3, h));
+            c = mix(c, vec3(1., .62, .22), smoothstep(.3, .62, h));
+            c = mix(c, vec3(1., .92, .78), smoothstep(.62, 1., h));
+            return c * (.3 + 2.4 * h * h);
+          }
+          void main() {
+            float a = vA, thick = pow(abs(dot(normalize(vN), normalize(vV))), 1.4 + 1.6 * (1. - uCore));
+            float n = smoothstep(.2, .8, fbm3(vec3(vP.x * 2.6, vP.y * 1.5 - uTime * 13., vP.z * 2.6) + uSeed));
+            float dm = pow(.5 + .5 * cos(a * uLen * 6.2831 / .62), 10.) * exp(-a * uLen * .55);   // shock diamonds
+            vec3 col; float alpha;
+            if (uCore > .5) {
+              col = mix(vec3(.5, .66, 1.), vec3(1., .95, .86), .3 + .7 * dm) * (.7 + 6. * dm) * (.8 + .4 * n);
+              alpha = thick * smoothstep(0., .04, a) * (1. - smoothstep(.55, 1., a));
+            } else {
+              float h = (1. - a) * (1. - a) * (.5 + .7 * n) + .2 * dm;
+              col = fire(clamp(h, 0., 1.));
+              alpha = thick * smoothstep(0., .05, a) * (1. - smoothstep(.15, 1., a + (n - .5) * .6)) * (.35 + .9 * n);
+            }
+            gl_FragColor = vec4(col * alpha * uInt * uGain, 1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`
+      });
+      const exhaust = new THREE.Group(); exhaust.position.y = L(XE) + 0.02; body.add(exhaust);
+      const shell = (len, seg) => { const g = new THREE.CylinderGeometry(1, 1, len, 40, seg, true); g.translate(0, len / 2, 0); return g; };
+      const plumes = [
+        new THREE.Mesh(shell(6.2, 64), plumeMat({ len: 6.2, r0: Rr(RC) * 0.92, r1: 0.82, core: 0, seed: 0, gain: 0.5 })),
+        new THREE.Mesh(shell(3.4, 48), plumeMat({ len: 3.4, r0: Rr(RC) * 0.8, r1: 0.42, core: 0, seed: 7.3, gain: 0.45 })),
+        new THREE.Mesh(shell(2.6, 64), plumeMat({ len: 2.6, r0: Rr(RC) * 0.66, r1: 0.1, core: 1, seed: 3.1, gain: 0.8 }))
+      ];
+      plumes.forEach(m => { m.userData.noWire = true; m.frustumCulled = false; exhaust.add(m); });
+      // glow at the nozzle exit, a red-hot lip and a light that flickers on the fins and cowl
+      const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: new THREE.Color(1, 0.55, 0.2), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      flare.scale.set(2.2, 2.2, 1); flare.position.y = 0.3; exhaust.add(flare);
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(Rr(RC) + 0.012, 0.022, 8, 64), glowMat(new THREE.Color(0.95, 0.26, 0.05))); lip.rotation.x = Math.PI / 2; lip.userData.noWire = true; exhaust.add(lip);
+      const fireLight = new THREE.PointLight(COL.warm, 6, 7, 1.6); fireLight.position.y = 0.9; exhaust.add(fireLight);
+      // sparks shed from the plume
+      const NS = q(220), sp = points(NS, 0.06); exhaust.add(sp.obj);
+      const sparks = []; for (let i = 0; i < NS; i++) sparks.push({ life: Math.random(), y: 0, r: 0, a: 0, v: 0, vr: 0 });
+      const sparkCol = new THREE.Color(1, 0.6, 0.25);
+      updaters.push((dt, t) => {
+        const flick = 1 + 0.12 * Math.sin(t * 31) + 0.08 * Math.sin(t * 13.7) + 0.06 * (Math.random() - 0.5);
+        plumes.forEach(m => { m.material.uniforms.uTime.value = t; m.material.uniforms.uInt.value = flick; });
+        flare.material.opacity = 0.5 * flick; fireLight.intensity = 6 * flick; lip.material.opacity = 0.4 + 0.1 * Math.sin(t * 9);
+        for (let i = 0; i < NS; i++) {
+          const p = sparks[i]; p.life += dt * (1.1 + (i % 5) * 0.12);
+          if (p.life >= 1) { p.life = 0; p.y = Math.random() * 2; p.r = Math.random() * 0.35; p.a = Math.random() * 6.283; p.v = 5 + Math.random() * 6; p.vr = 0.3 + Math.random() * 0.9; }
+          p.y += p.v * dt; p.r += p.vr * dt;
+          sp.pos[i * 3] = Math.cos(p.a) * p.r; sp.pos[i * 3 + 1] = p.y; sp.pos[i * 3 + 2] = Math.sin(p.a) * p.r;
+          setCol(sp.col, i, sparkCol, 1.6 * (1 - p.life) * (1 - p.life));
+        }
+        sp.geo.attributes.position.needsUpdate = true; sp.geo.attributes.color.needsUpdate = true;
+      });
       const P = D.pins.ramjet;
       pinSets.ramjet = [[anchor(flow, Rr(0.007), L(0.025), Rr(0.006)), P[0]], [anchor(flow, Rr(0.011), L(xt), Rr(0.009)), P[1]], [anchor(flow, Rr(0.004), L(0.16), Rr(0.004)), P[2]], [anchor(body, Rr(0.012), L(XN), Rr(0.011)), P[3]]];
     }
@@ -1291,10 +1381,10 @@
 
     /* ---------------- space dust: drifting motes that stretch with camera speed ---------------- */
     const dust = (() => {
-      const N = q(1800), pos = new Float32Array(N * 6), col = new Float32Array(N * 6), heads = [];
+      const N = q(700), pos = new Float32Array(N * 6), col = new Float32Array(N * 6), heads = [];
       for (let i = 0; i < N; i++) {
         const v = V3(-30 + Math.random() * 160, -22 + Math.random() * 50, -60 + Math.random() * 100); heads.push(v);
-        const c = Math.random() < 0.2 ? COL.accent : COL.text, k = 0.25 + Math.random() * 0.35;
+        const c = COL.text, k = 0.025 + Math.random() * 0.06;   // faint: moonlit haze drifting past
         col.set([c.r * k, c.g * k, c.b * k, c.r * k * 0.1, c.g * k * 0.1, c.b * k * 0.1], i * 6);
       }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -1313,6 +1403,143 @@
           geo.attributes.position.needsUpdate = true;
         }
       };
+    })();
+
+    /* ---------------- night sky: cloud deck, moon, Milky Way and stars ----------------
+       A dome that follows the camera. Below the horizon each pixel's ray hits a cloud deck far
+       under the flight path (with town lights through the gaps); above it, a moonlit night sky.
+       Colors are linear and HDR so the moon and the brightest stars catch the bloom. */
+    const sky = (() => {
+      const g = new THREE.Group(); scene.add(g);
+      const U = { uTime: { value: 0 }, uCam: { value: V3(0, 0, 0) }, uMoon: { value: MOON }, uHaze: { value: V3(HAZE.r, HAZE.g, HAZE.b) } };
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(150, 64, 32), new THREE.ShaderMaterial({
+        uniforms: U, side: THREE.BackSide, depthWrite: false, depthTest: false,
+        defines: { OCT: lowPower ? 4 : 6, OCT3: lowPower ? 3 : 5 },
+        vertexShader: `varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+        fragmentShader: `
+          uniform float uTime; uniform vec3 uCam, uMoon, uHaze; varying vec3 vDir;
+          ${GLSL_NOISE}
+          // fbm that fades octaves smaller than a pixel (fw = pixel footprint) so the far clouds don't shimmer
+          float fbm2(vec2 p, float fw) { float s = 0., a = .5; for (int i = 0; i < OCT; i++) { s += a * mix(vn2(p), .5, smoothstep(.3, .9, fw)); p = mat2(1.6, 1.2, -1.2, 1.6) * p; fw *= 2.; a *= .5; } return s; }
+          const vec3 MW_N = vec3(.38, .62, -.69);       // Milky Way plane normal
+          const vec3 MW_C = vec3(-.62, .35, -.70);      // toward the galactic center
+          vec3 skyAt(vec3 d) {
+            float h = max(d.y, 0.);
+            vec3 zen = vec3(.0012, .0022, .0062);
+            vec3 col = mix(uHaze, zen, pow(h, .42));
+            col += vec3(.0035, .0085, .0055) * exp(-abs(h - .05) * 30.);               // faint green airglow band
+            float m = dot(d, uMoon), ang = acos(clamp(m, -1., 1.));
+            col += vec3(.95, .85, .7) * .06 * exp(-ang * 22.) + vec3(.45, .52, .65) * .028 * exp(-ang * 3.5);   // moon aureole + scattered moonlight
+            vec3 hd = normalize(vec3(d.x, .0001, d.z)), hm = normalize(vec3(uMoon.x, 0., uMoon.z));
+            col += vec3(.03, .03, .032) * pow(max(dot(hd, hm), 0.), 5.) * exp(-h * 9.);  // brighter horizon under the moon
+            return col;
+          }
+          vec3 moonDisc(vec3 d, vec3 col) {
+            const float R = .0145;                                                     // angular radius (a little larger than life)
+            float ang = acos(clamp(dot(d, uMoon), -1., 1.));
+            if (ang > R * 1.3) return col;
+            vec3 ex = normalize(cross(vec3(0, 1, 0), uMoon)), ey = cross(uMoon, ex);
+            vec2 q = vec2(dot(d, ex), dot(d, ey)) / R; float r = length(q);
+            vec3 n = vec3(q, sqrt(max(0., 1. - r * r)));
+            float maria = vn2(q * 1.7 + 4.1) * .6 + vn2(q * 4.3 + 1.7) * .3 + vn2(q * 11. + 9.) * .1;
+            float alb = .62 + .38 * smoothstep(.62, .38, maria);
+            float lit = smoothstep(-.08, .12, dot(n, normalize(vec3(-.5, .2, .84))));  // waxing gibbous
+            vec3 c = vec3(1., .9, .76) * alb * (.55 + .45 * n.z) * (2.6 * lit + .05);  // low moon: warm, limb-darkened
+            float edge = 1. - smoothstep(1. - fwidth(r) * 1.5, 1., r);
+            return mix(col, c, edge);
+          }
+          vec3 milkyWay(vec3 d) {
+            float b = dot(d, MW_N), band = exp(-b * b * 26.);
+            if (band < .01) return vec3(0.);
+            float m = fbm3(d * 6.);
+            float dust = smoothstep(.42, .66, fbm3(d * 11. + 7.)) * exp(-b * b * 140.);
+            float core = exp(-pow(distance(d, MW_C), 2.) * 2.5);
+            return mix(vec3(.65, .7, .9), vec3(1., .85, .7), core) * .014 * band * (.25 + m * m * 1.6) * (1. - .8 * dust) * (1. + 2.5 * core);
+          }
+          void main() {
+            vec3 d = normalize(vDir), col;
+            if (d.y >= 0.) {
+              col = skyAt(d);
+              float moonWash = 1. - .7 * exp(-acos(clamp(dot(d, uMoon), -1., 1.)) * 2.);
+              col += milkyWay(d) * smoothstep(0., .18, d.y) * moonWash;
+              col = moonDisc(d, col);
+            } else {
+              // cloud deck 45 units under the flight, drifting aft as the jet cruises
+              float down = -d.y, dist = (uCam.y + 45.) / max(down, 1e-4);
+              vec2 w = (uCam.xz + d.xz * dist) * .017 + vec2(uTime * .08, uTime * .015);
+              float fw = length(fwidth(w));
+              vec2 warp = vec2(vn2(w * .45 + 3.7), vn2(w * .45 - 8.3)) - .5;
+              float den = fbm2(w + warp * 1.3, fw);
+              float cover = smoothstep(.4, .6, den);
+              float billow = fbm2(w * 3.7 + warp * 2. + 5.3, fw * 3.7);          // small cauliflower tops
+              // self-shadowing: denser toward the moon means this spot is in shade
+              vec2 hm = normalize(uMoon.xz);
+              float toward = fbm2(w + warp * 1.3 + hm * .07, fw);
+              float lit = clamp(.5 + (den - toward) * 5.5, 0., 1.) * (.55 + .8 * billow) * smoothstep(.4, .75, den);
+              vec3 hd = normalize(vec3(d.x, 0., d.z));
+              float sheen = pow(max(dot(hd, normalize(vec3(uMoon.x, 0., uMoon.z))), 0.), 10.);
+              vec3 cloud = mix(vec3(.003, .0045, .009), vec3(.06, .068, .085), lit) * (.6 + .4 * cover)
+                         + vec3(.13, .11, .085) * sheen * lit * (1. - down) * cover;
+              // dark land and town lights through the gaps
+              vec2 gnd = (uCam.xz + d.xz * (uCam.y + 70.) / max(down, 1e-4)) * .02;
+              float fg = length(fwidth(gnd));
+              vec3 ground = vec3(.0006, .0008, .0013);
+              if (cover < .98) {                                                       // only where the clouds break
+                float town = smoothstep(.62, .82, fbm2(gnd * .35 + 11., fg * .35));
+                float spark = mix(vn2(gnd * 7.) * vn2(gnd * 13.3 + 2.), .25, smoothstep(.15, .6, fg * 10.));
+                ground += vec3(1., .46, .14) * town * (.012 + .09 * spark * spark);
+              }
+              vec3 low = mix(ground, cloud, cover);
+              float haze = 1. - exp(-dist * .0021);
+              col = mix(low, skyAt(normalize(vec3(d.x, 0., d.z))), clamp(haze, 0., 1.));
+            }
+            gl_FragColor = vec4(col, 1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`
+      }));
+      dome.renderOrder = -10; dome.frustumCulled = false; dome.userData.noWire = true; g.add(dome);
+
+      // stars: magnitudes, colors and twinkle per star; more of them along the Milky Way
+      const N = lowPower ? 1800 : 4800, pos = new Float32Array(N * 3), mag = new Float32Array(N), tint = new Float32Array(N * 3), ph = new Float32Array(N);
+      const mwN = V3(0.38, 0.62, -0.69).normalize(), v = V3(0, 0, 0), warmC = new THREE.Color(1, 0.78, 0.55), coolC = new THREE.Color(0.7, 0.82, 1), c = new THREE.Color();
+      for (let i = 0; i < N; i++) {
+        do { v.set(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 2 - 1); } while (v.lengthSq() > 1 || v.lengthSq() < 1e-4);
+        v.normalize();
+        if (i < N * 0.4) { v.addScaledVector(mwN, -v.dot(mwN) * (0.75 + 0.25 * Math.random())).normalize(); }   // pull toward the galactic plane
+        if (v.y < -0.02) v.y = -v.y;
+        v.multiplyScalar(140).toArray(pos, i * 3);
+        mag[i] = 0.05 + Math.pow(Math.random(), 7) * 2.2;
+        const k = Math.random(); c.setRGB(1, 1, 1); if (k < 0.3) c.lerp(coolC, Math.random()); else if (k > 0.75) c.lerp(warmC, Math.random());
+        c.toArray(tint, i * 3); ph[i] = Math.random();
+      }
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sg.setAttribute('aMag', new THREE.BufferAttribute(mag, 1));
+      sg.setAttribute('aTint', new THREE.BufferAttribute(tint, 3)); sg.setAttribute('aPh', new THREE.BufferAttribute(ph, 1));
+      const UP = { uTime: U.uTime, uMoon: U.uMoon, uPR: { value: renderer.getPixelRatio() } };
+      const stars = new THREE.Points(sg, new THREE.ShaderMaterial({
+        uniforms: UP, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          uniform float uTime, uPR; uniform vec3 uMoon; attribute float aMag, aPh; attribute vec3 aTint; varying vec3 vC;
+          void main() {
+            vec3 d = normalize(position);
+            float low = 1. - smoothstep(0., .4, d.y);                                     // stars twinkle more near the horizon
+            float tw = 1. + (.18 + .5 * low) * sin(uTime * (1.7 + aPh * 4.) + aPh * 60.) * sin(uTime * (.9 + aPh * 2.3) + aPh * 17.);
+            float vis = smoothstep(-.01, .07, d.y) * (1. - .9 * pow(max(dot(d, uMoon), 0.), 24.)) * (1. - .55 * low);
+            vC = aTint * aMag * tw * vis;
+            gl_PointSize = (1.4 + 1.9 * sqrt(aMag)) * uPR;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          }`,
+        fragmentShader: `
+          varying vec3 vC;
+          void main() { vec2 p = gl_PointCoord - .5; gl_FragColor = vec4(vC * exp(-dot(p, p) * 16.), 1.);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`
+      }));
+      stars.renderOrder = -9; stars.frustumCulled = false; stars.userData.noWire = true; g.add(stars);
+      addEventListener('resize', () => { UP.uPR.value = renderer.getPixelRatio(); });
+      return { update(t, cam) { g.position.copy(cam); U.uCam.value.copy(cam); U.uTime.value = t; } };
     })();
 
     /* ---------------- optional custom model replaces the jet ---------------- */
@@ -1428,6 +1655,7 @@
       tmp.set(mouse.sx * par, -mouse.sy * par * 0.6, 0); camPos.add(tmp);
       if (ie < 1) camPos.lerpVectors(INTRO_FROM, camPos, ie);
       camera.position.copy(camPos); camera.lookAt(look);
+      sky.update(reduce ? 2 : t, camPos);
       const Wd = innerWidth, Ht = innerHeight, sh = SHIFT[i0] + (SHIFT[i0 + 1] - SHIFT[i0]) * f;
       // centered objects sit a little above the middle so the text card underneath never covers them
       if (Wd > 820) camera.setViewOffset(Wd, Ht, sh * Wd, Ht * 0.15 * (1 - Math.abs(sh) / 0.24), Wd, Ht); else camera.setViewOffset(Wd, Ht, 0, Ht * 0.2, Wd, Ht);
