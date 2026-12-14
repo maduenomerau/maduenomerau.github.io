@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manuel Madueno | Aerospace Engineering</title>
-  <meta name="description" content="I'm Manuel Madueno, an aerospace engineering senior at Embry-Riddle. Turbine and ramjet CFD, wind tunnel testing, stability analysis, ammonia cooling research, and jet engine parts from my internship at MTU Aero Engines.">
+  <meta name="description" content="I'm Manuel Madueno, an aerospace engineering senior at Embry-Riddle. Two-stage turbine design, hydrogen fuel cell parts at MTU Aero Engines, a Mach 3.5 hydrogen ramjet, and wind tunnel testing.">
   <meta name="author" content="Manuel Madueno">
   <meta name="theme-color" content="#08090C">
   <meta property="og:title" content="Manuel Madueno | Aerospace Engineering">
-  <meta property="og:description" content="Aerospace engineering senior at Embry-Riddle. Propulsion, aerodynamics, CFD, FEA and testing.">
+  <meta property="og:description" content="Aerospace engineering senior at Embry-Riddle. Propulsion, aerodynamics, CFD, FEA and wind tunnel testing.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/headshot.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -24,61 +24,60 @@
     :root {
       --bg: #08090C;            /* obsidian */
       --bg-2: #0E1015;
-      --panel: rgba(13, 15, 20, .80);
+      --panel: rgba(11, 13, 18, .82);
       --line: rgba(255, 255, 255, .09);
       --line-2: rgba(255, 255, 255, .22);
-      --text: #F4F6F8;          /* crisp white */
+      --text: #F4F6F8;
       --muted: #8A94A3;         /* slate */
       --accent: #7FE3FF;        /* ice cyan */
-      --accent-2: #3FA9F5;      /* electric blue */
-      --warm: #FF8A4C;          /* flame, used only in the 3D */
+      --accent-2: #3FA9F5;
+      --warm: #FF8A4C;          /* flame (3D only) */
       --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-      --hud: 40px;              /* height of the telemetry bar */
+      --hud: 40px;
       color-scheme: dark;
     }
 
     /* ---------- base ---------- */
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--hud); }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--hud); }
     img { max-width: 100%; height: auto; display: block; }
     a { color: var(--accent); }
     button { font: inherit; }
     ::selection { background: var(--accent); color: var(--bg); }
     :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
     .wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
-    .mono { font-family: var(--mono); }
     .tag { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     .skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: var(--bg); padding: 8px 12px; z-index: 200; }
     .skip:focus { left: 8px; }
     h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
-    h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; }
-    h3 { font-size: 22px; line-height: 1.2; }
+    h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.02; }
+    h3 { font-size: 20px; line-height: 1.2; }
 
-    /* ---------- 3D canvas, callout pins, fallback ---------- */
+    /* ---------- 3D canvas, pins, fallback ---------- */
     #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
     .site-header, main, .site-footer { position: relative; z-index: 2; }
-    .no-webgl #gl, .no-webgl .sys-controls, .no-webgl .tel-cam { display: none !important; }
+    .no-webgl #gl, .no-webgl .sys-controls, .no-webgl .tel-cam, .no-webgl #pins { display: none !important; }
     .no-webgl body { background:
       radial-gradient(50% 45% at 72% 30%, rgba(127, 227, 255, .07), transparent 70%),
       linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 56px 56px,
       linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 56px 56px, var(--bg); background-attachment: fixed; }
     #pins { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-    @media (max-width: 820px) { #pins { display: none; } }
-    .pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0; opacity: 0; transition: opacity .3s; will-change: transform; }
+    .pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; opacity: 0; transition: opacity .3s; will-change: transform; }
     .pin i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(127, 227, 255, .18), 0 0 14px rgba(127, 227, 255, .8); flex: none; }
-    .pin b { width: 34px; border-top: 1px solid rgba(127, 227, 255, .6); }
-    .pin span { font: 500 10.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); background: rgba(8, 9, 12, .78); border: 1px solid rgba(127, 227, 255, .35); padding: 5px 8px; white-space: nowrap; }
+    .pin b { width: 30px; border-top: 1px solid rgba(127, 227, 255, .6); }
+    .pin span { font: 500 10.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); background: rgba(8, 9, 12, .8); border: 1px solid rgba(127, 227, 255, .35); padding: 5px 8px; white-space: nowrap; }
+    @media (max-width: 820px) { #pins { display: none; } }
 
-    /* ---------- fixed HUD: corner crosshairs + telemetry bar + controls ---------- */
+    /* ---------- HUD: corner crosshairs + telemetry ---------- */
     .hud-corner { position: fixed; z-index: 4; width: 18px; height: 18px; pointer-events: none; }
     .hud-corner::before, .hud-corner::after { content: ""; position: absolute; background: var(--line-2); }
     .hud-corner::before { left: 50%; top: 0; bottom: 0; width: 1px; }
     .hud-corner::after { top: 50%; left: 0; right: 0; height: 1px; }
     .hud-corner.tl { top: 76px; left: 14px; } .hud-corner.tr { top: 76px; right: 14px; }
     .hud-corner.bl { bottom: calc(var(--hud) + 12px); left: 14px; } .hud-corner.br { bottom: calc(var(--hud) + 12px); right: 14px; }
-    .telemetry { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--hud); display: flex; align-items: center; gap: 18px; padding-inline: 18px; background: rgba(8, 9, 12, .9); border-top: 1px solid var(--line); font: 400 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .telemetry { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--hud); display: flex; align-items: center; gap: 18px; padding-inline: 18px; background: rgba(8, 9, 12, .92); border-top: 1px solid var(--line); font: 400 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
     .tel-wp b { color: var(--accent); font-weight: 500; }
     .tel-bar { flex: 1; height: 1px; background: var(--line); position: relative; min-width: 60px; }
     .tel-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
@@ -88,16 +87,15 @@
     .sys-controls button { background: transparent; border: 1px solid var(--line); color: var(--muted); font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; cursor: pointer; transition: all .2s; }
     .sys-controls button:hover { color: var(--text); border-color: var(--line-2); }
     .sys-controls button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
-    .sys-controls .sep { width: 10px; }
 
     /* ---------- header + menu ---------- */
     .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
     .site-header.scrolled { background: rgba(8, 9, 12, .86); border-bottom-color: var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
     .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 68px; padding-inline: 18px; }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font: 600 15px/1 var(--sans); letter-spacing: .01em; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font: 600 15px/1 var(--sans); }
     .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-2); color: var(--accent); font: 500 11px/1 var(--mono); }
     .nav { display: flex; gap: 2px; }
-    .nav a { color: var(--muted); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 10px 12px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .nav a { color: var(--muted); text-decoration: none; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 10px 10px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
     .nav a span { color: var(--accent); margin-right: 6px; }
     .nav a:hover, .nav a.active { color: var(--text); border-bottom-color: var(--accent); }
     .menu-btn { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; background: transparent; border: 1px solid var(--line-2); color: var(--text); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
@@ -109,19 +107,20 @@
     .menu .tag { color: #5B6472; }
     .menu-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(8, 9, 12, .25); background: transparent; color: var(--bg); cursor: pointer; }
     .menu-close:hover { background: var(--bg); color: var(--text); }
-    .menu h4 { margin: 28px 0 8px; }
-    .menu a, .menu button.mlink { display: flex; align-items: baseline; gap: 12px; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0; color: var(--bg); text-decoration: none; cursor: pointer; transition: transform .3s, color .2s; }
-    .menu .big { font: 700 clamp(24px, 3vw, 30px)/1.15 var(--sans); letter-spacing: -.02em; }
-    .menu .small { font: 600 16px/1.3 var(--sans); padding: 7px 0; border-top: 1px solid rgba(8, 9, 12, .1); }
-    .menu a em, .menu button em { font: 400 10px/1 var(--mono); font-style: normal; letter-spacing: .12em; color: #5B6472; min-width: 34px; }
-    .menu a:hover, .menu button.mlink:hover { color: #0B6FB8; transform: translateX(6px); }
+    .menu h4 { margin: 22px 0 6px; }
+    .menu a { display: flex; align-items: baseline; gap: 12px; padding: 3px 0; color: var(--bg); text-decoration: none; transition: transform .3s, color .2s; }
+    .menu .big { font: 700 clamp(21px, 2.6vw, 26px)/1.15 var(--sans); letter-spacing: -.02em; }
+    .menu .small { font: 600 16px/1.3 var(--sans); padding: 8px 0; border-top: 1px solid rgba(8, 9, 12, .1); }
+    .menu a em { font: 400 10px/1 var(--mono); font-style: normal; letter-spacing: .12em; color: #5B6472; min-width: 34px; }
+    .menu a:hover { color: #0B6FB8; transform: translateX(6px); }
     .menu-foot { margin-top: auto; padding-top: 22px; }
 
-    /* ---------- preloader + intro ---------- */
+    /* ---------- loader + intro ---------- */
     .loader { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: grid; place-items: center; transition: opacity .8s, visibility .8s; }
     .loader.done { opacity: 0; visibility: hidden; }
     .loader-box { width: min(420px, 80vw); font: 400 11px/1.9 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .loader-box .title { color: var(--text); font-size: 13px; margin-bottom: 14px; }
+    .loader-box .title { color: var(--text); font-size: 13px; margin-bottom: 14px; display: flex; justify-content: space-between; }
+    .loader-box .title b { font-weight: 400; color: var(--accent); }
     .loader-box .row { display: flex; justify-content: space-between; }
     .loader-box .row b { font-weight: 400; color: var(--accent); }
     .loader-bar { height: 1px; background: var(--line); margin-top: 16px; }
@@ -130,154 +129,117 @@
     .skip-intro.show { opacity: 1; pointer-events: auto; }
 
     /* ---------- buttons ---------- */
-    .btn { display: inline-flex; align-items: center; gap: 12px; font: 600 14px/1 var(--sans); color: var(--bg); background: var(--text); border: 1px solid var(--text); padding: 14px 18px; cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s; }
+    .btn { display: inline-flex; align-items: center; gap: 12px; font: 600 14px/1 var(--sans); color: var(--bg); background: var(--text); border: 1px solid var(--text); padding: 14px 18px; cursor: pointer; text-decoration: none; transition: background .3s, color .3s; }
     .btn svg { width: 22px; height: 22px; padding: 3px; border: 1.5px solid currentColor; border-radius: 50%; transition: transform .3s; flex: none; }
     .btn:hover { background: transparent; color: var(--text); }
     .btn:hover svg { transform: translateX(4px); }
     .btn.ghost { background: rgba(8, 9, 12, .4); color: var(--text); border-color: var(--line-2); }
     .btn.ghost:hover { background: var(--text); color: var(--bg); }
+    .sbtn { background: rgba(8, 9, 12, .5); border: 1px solid var(--line-2); color: var(--text); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 11px 13px; cursor: pointer; transition: all .2s; text-decoration: none; display: inline-block; }
+    .sbtn:hover { background: var(--text); color: var(--bg); }
+    .sbtn.hot { border-color: rgba(127, 227, 255, .5); color: var(--accent); }
+    .sbtn.hot:hover { background: var(--accent); color: var(--bg); }
 
-    /* ---------- sections ---------- */
-    .section { padding-block: 150px 40px; }
-    .col { max-width: 720px; }                 /* content stays left so the model has room on the right */
-    .sec-index { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    /* ---------- hero ---------- */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px 64px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(8, 9, 12, .92) 0%, rgba(8, 9, 12, .5) 30%, transparent 52%); }
+    .hero h1 { font-size: clamp(40px, 5vw, 76px) !important; }
+    .hero .tagline { font-size: clamp(17px, 1.7vw, 21px) !important; margin-top: 12px !important; }
+    .hero .role { margin-top: 12px !important; }
+    .hero .cta { margin-top: 20px; }
+    .hero .cue { margin-top: 26px; }
+    .col { max-width: 600px; }
+    .sec-index { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
     .sec-index b { font: 500 11px/1 var(--mono); color: var(--accent); letter-spacing: .14em; }
     .sec-index::after { content: ""; width: 48px; border-top: 1px solid var(--line-2); }
-    .lead { color: var(--muted); font-size: 17px; margin: 16px 0 0; max-width: 40em; }
-    .panel { background: var(--panel); border: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-
-    /* hero */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 120px 90px; }
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to right, rgba(8, 9, 12, .85) 0%, rgba(8, 9, 12, .4) 38%, transparent 60%); }
-    .hero h1 { font-size: clamp(50px, 8.2vw, 120px); line-height: .92; letter-spacing: -.04em; margin-top: 4px; font-weight: 700; }
+    .hero h1 { font-size: clamp(50px, 8vw, 116px); line-height: .92; letter-spacing: -.04em; font-weight: 700; }
     .hero h1 .l2 { color: var(--accent); }
     .hero .role { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 0 0; }
-    .hero .tagline { font-size: clamp(20px, 2.2vw, 26px); margin: 22px 0 0; font-weight: 500; }
-    .hero .mission { color: color-mix(in srgb, var(--text) 82%, var(--muted)); max-width: 36em; margin: 12px 0 0; font-size: 17px; }
-    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-    .cue { display: inline-flex; align-items: center; gap: 12px; margin-top: 56px; color: var(--muted); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .hero .tagline { font-size: clamp(20px, 2.2vw, 26px); margin: 18px 0 0; font-weight: 500; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .cue { display: inline-flex; align-items: center; gap: 12px; margin-top: 54px; color: var(--muted); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
     .cue i { position: relative; width: 1px; height: 38px; background: var(--line-2); overflow: hidden; }
     .cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--accent); }
 
-    /* spec sheets */
-    .sheets { display: grid; gap: 16px; margin-top: 44px; }
-    .sheet { position: relative; padding: 22px 24px; }
-    .sheet::before, .sheet::after { content: ""; position: absolute; width: 10px; height: 10px; border: 0 solid var(--accent); opacity: .7; }
-    .sheet::before { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
-    .sheet::after { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
-    .sheet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--line-2); margin-bottom: 14px; }
-    .sheet-head .code { font: 500 11px/1 var(--mono); color: var(--bg); background: var(--accent); padding: 4px 6px; letter-spacing: .08em; }
-    .sheet-head .status { margin-left: auto; }
-    .sheet-head .status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
-    .sheet-head .status.ongoing::before { background: var(--warm); }
-    .sheet p.sum { margin: 8px 0 0; color: color-mix(in srgb, var(--text) 84%, var(--muted)); }
-    .specs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 16px 0 0; }
+    /* ---------- scene sections: a small card, the 3D does the talking ---------- */
+    .scene-sec { position: relative; min-height: 125vh; display: flex; align-items: flex-end; padding-block: 120px 70px; }   /* card at the bottom, model centered above */
+    .scene-sec > .wrap { width: 100%; }
+    .scene-card { padding: 24px 26px; max-width: 460px; }
+    .scene-card .lead { color: color-mix(in srgb, var(--text) 82%, var(--muted)); margin: 12px 0 0; font-size: 16.5px; }
+    .scene-card .note { margin-top: 12px; text-transform: none; letter-spacing: .02em; }
+    .specs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 18px 0 0; }
     .specs3 div { background: rgba(8, 9, 12, .7); padding: 10px 12px; min-width: 0; }
-    .specs3 dt { font: 400 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .specs3 dd { margin: 4px 0 0; font: 600 19px/1.2 var(--sans); color: var(--accent); font-variant-numeric: tabular-nums; }
-    .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 14px 0 0; padding: 0; }
-    .tools li { font: 400 10.5px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 6px 8px; color: var(--muted); }
-    .sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .sbtn { background: transparent; border: 1px solid var(--line-2); color: var(--text); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px; cursor: pointer; transition: all .2s; }
-    .sbtn:hover { background: var(--text); color: var(--bg); }
-    .sbtn.view3d { border-color: rgba(127, 227, 255, .45); color: var(--accent); }
-    .sbtn.view3d:hover { background: var(--accent); color: var(--bg); }
-    .breakdown { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2, .7, .2, 1); }
-    .breakdown > div { overflow: hidden; }
-    .sheet.open .breakdown { grid-template-rows: 1fr; }
-    .bd { display: grid; gap: 16px; padding-top: 18px; }
-    .bd figure { margin: 0; background: #fff; border: 1px solid var(--line); }
-    .bd figure.photo { background: #000; }
-    .bd figure img { width: 100%; max-height: 360px; object-fit: contain; }
-    .bd figure.photo img { object-fit: cover; }
-    .bd figcaption { background: var(--bg); padding: 8px 10px; }
-    .bd h4 { margin: 0 0 4px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-    .bd p { margin: 0; }
-    .more { margin-top: 28px; padding: 20px 24px; }
-    .dl { margin: 10px 0 0; }
-    .dl div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 14px; padding-block: 11px; border-top: 1px solid var(--line); font-size: 15px; }
-    .dl dt { font: 400 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .dl dd { margin: 0; }
+    .specs3 dt { font: 400 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .specs3 dd { margin: 4px 0 0; font: 600 18px/1.2 var(--sans); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .section { padding-block: 140px 40px; }
 
-    /* project tiles: visual first, details one click away */
-    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
-    .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3.3; padding: 16px; overflow: hidden; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); cursor: pointer; isolation: isolate; transition: border-color .3s; }
+    /* tiles (wind tunnel tests + more projects) */
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3.2; padding: 14px; overflow: hidden; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); cursor: pointer; isolation: isolate; transition: border-color .3s; }
     .tile:hover, .tile:focus-visible { border-color: rgba(127, 227, 255, .55); }
-    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; filter: saturate(.85); transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
     .tile:hover img { transform: scale(1.06); opacity: .75; }
     .tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .55) 45%, rgba(8, 9, 12, .1) 100%); }
     .tile.noimg { background: radial-gradient(70% 60% at 70% 20%, rgba(127, 227, 255, .12), transparent 70%), linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 22px 22px, var(--bg-2); }
-    .tile .code { position: absolute; top: 14px; left: 14px; font: 500 10.5px/1 var(--mono); color: var(--bg); background: var(--accent); padding: 4px 6px; letter-spacing: .08em; }
-    .tile .badge3d { position: absolute; top: 14px; right: 14px; font: 500 10px/1 var(--mono); letter-spacing: .12em; color: var(--accent); border: 1px solid rgba(127, 227, 255, .4); padding: 4px 6px; }
-    .tile .big { font: 600 clamp(28px, 3.2vw, 40px)/1 var(--sans); letter-spacing: -.03em; color: var(--accent); }
+    .tile .code { position: absolute; top: 12px; left: 12px; font: 500 10px/1 var(--mono); color: var(--bg); background: var(--accent); padding: 4px 6px; letter-spacing: .08em; }
+    .tile .big { font: 600 clamp(24px, 2.6vw, 32px)/1 var(--sans); letter-spacing: -.03em; color: var(--accent); }
     .tile .big small { display: block; font: 400 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-    .tile h3 { font-size: 17px; margin-top: 12px; }
-    .tile .go { margin-top: 10px; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    .tile h3 { font-size: 15.5px; margin-top: 10px; }
+    .tile .go { margin-top: 8px; font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
     .tile:hover .go { color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
-    .chips li { font: 400 11px/1 var(--mono); border: 1px solid var(--line); padding: 7px 9px; color: var(--muted); background: rgba(8, 9, 12, .6); }
-    button.rnd { width: 100%; text-align: left; color: var(--text); cursor: pointer; font: inherit; transition: border-color .3s; }
-    button.rnd:hover { border-color: rgba(127, 227, 255, .55); }
+    .sub { margin: 40px 0 0; display: flex; align-items: center; gap: 12px; }
+    .sub::before { content: ""; width: 28px; border-top: 1px solid var(--accent); }
 
-    /* deep-dive overlay */
+    /* flight log + contact */
+    .timeline { margin-top: 30px; border-left: 1px solid var(--line-2); }
+    .job { position: relative; padding: 0 0 18px 24px; }
+    .job::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--accent); transform: rotate(45deg); }
+    .job:first-child::before { background: var(--accent); }
+    .job .when { font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+    .job h3 { font-size: 18px; margin-top: 3px; }
+    .job .org { color: var(--muted); font-size: 14px; }
+    .nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 26px; }
+    .num { background: rgba(10, 12, 16, .88); padding: 14px 12px; }
+    .num .v { font: 600 24px/1 var(--sans); letter-spacing: -.02em; }
+    .num .v small { font: 400 .5em var(--mono); color: var(--accent); margin-left: 3px; }
+    .num p { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+    .edu { margin-top: 14px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+    .edu .gpa { font: 600 38px/1 var(--sans); letter-spacing: -.03em; }
+    .edu .gpa small { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .1em; }
+    .contact { margin-top: 26px; padding: clamp(22px, 4vw, 36px); }
+    .contact h3 { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; }
+    .contact p { color: color-mix(in srgb, var(--text) 84%, var(--muted)); margin: 10px 0 0; }
+    .mail { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+    #email { font: 500 clamp(15px, 2vw, 19px)/1.3 var(--mono); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; overflow-wrap: anywhere; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .site-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 34px; margin-top: 80px; border-top: 1px solid var(--line); }
+
+    /* ---------- deep-dive view ---------- */
     dialog.deep { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(980px, 100%); height: 100%; max-height: 100%; max-width: 100%; padding: 0; border: 0; border-left: 1px solid var(--line-2); background: #0B0D12; color: var(--text); overflow: auto; }
     dialog.deep::backdrop { background: rgba(4, 5, 7, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     dialog.deep[open] { animation: deep-in .55s cubic-bezier(.2, .7, .2, 1); }
     @keyframes deep-in { from { transform: translateX(40px); opacity: 0; } }
     .deep-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 22px clamp(20px, 4vw, 40px); background: #0B0D12; border-bottom: 1px solid var(--line); }
     .deep-head h3 { font-size: clamp(24px, 3.2vw, 38px); margin-top: 6px; }
-    .deep-close { color: var(--text); border-color: var(--line-2); }
-    .deep-close:hover { background: var(--text); color: var(--bg); }
+    .deep-close { color: var(--text) !important; border-color: var(--line-2) !important; }
+    .deep-close:hover { background: var(--text) !important; color: var(--bg) !important; }
     .deep-body { padding: 24px clamp(20px, 4vw, 40px) 60px; display: grid; gap: 22px; }
     .deep-body figure { margin: 0; background: #fff; }
     .deep-body figure.photo { background: #000; }
     .deep-body figure img { width: 100%; max-height: 460px; object-fit: contain; }
     .deep-body figure.photo img { object-fit: cover; }
-    .deep-body .sum { font-size: 19px; color: var(--text); margin: 0; }
+    .deep-body .sum { font-size: 19px; margin: 0; }
     .deep-body h4 { margin: 0 0 6px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
     .deep-body p { margin: 0; }
-    .deep-steps { display: grid; gap: 18px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .tools li { font: 400 10.5px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 6px 8px; color: var(--muted); }
     .deep-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
-    .deep-body .dl div { grid-template-columns: 190px minmax(0, 1fr); }
-
-    /* capabilities */
-    .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 44px; }
-    .cap { background: rgba(10, 12, 16, .86); padding: 20px 20px 22px; }
-    .cap .tag { color: var(--accent); }
-    .cap h3 { font-size: 19px; margin: 8px 0 6px; }
-    .cap p { margin: 0; color: var(--muted); font-size: 14.5px; }
-    .cap ul { margin: 10px 0 0; padding-left: 16px; font-size: 14.5px; display: grid; gap: 3px; }
-    .cap li::marker { color: var(--accent); }
-    .rnd { margin-top: 22px; padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; align-items: center; }
-    .rnd .eq { font: 500 clamp(18px, 2.2vw, 24px)/1.3 var(--mono); color: var(--accent); }
-    .rnd p { margin: 8px 0 0; font-size: 15px; color: color-mix(in srgb, var(--text) 84%, var(--muted)); }
-    .nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 22px; }
-    .num { background: rgba(10, 12, 16, .86); padding: 16px 14px; }
-    .num .v { font: 600 26px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-    .num .v small { font: 400 .5em var(--mono); color: var(--accent); margin-left: 3px; }
-    .num p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-    .edu { margin-top: 22px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
-    .edu .gpa { font: 600 44px/1 var(--sans); letter-spacing: -.03em; }
-    .edu .gpa small { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .1em; }
-
-    /* experience + contact */
-    .timeline { margin-top: 44px; display: grid; gap: 0; border-left: 1px solid var(--line-2); }
-    .job { position: relative; padding: 0 0 26px 26px; }
-    .job::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--accent); transform: rotate(45deg); }
-    .job:first-child::before { background: var(--accent); }
-    .job .when { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
-    .job h3 { font-size: 20px; margin-top: 4px; }
-    .job .org { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
-    .job ul { margin: 8px 0 0; padding-left: 16px; font-size: 15px; display: grid; gap: 4px; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
-    .contact { margin-top: 30px; padding: clamp(24px, 4vw, 40px); }
-    .contact h3 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
-    .contact p { color: color-mix(in srgb, var(--text) 84%, var(--muted)); margin: 12px 0 0; }
-    .mail { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
-    #email { font: 500 clamp(15px, 2vw, 19px)/1.3 var(--mono); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; overflow-wrap: anywhere; }
-    .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-    .links a { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; border: 1px solid var(--line-2); padding: 12px 14px; }
-    .links a:hover { background: var(--text); color: var(--bg); }
-    .site-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 34px; margin-top: 80px; border-top: 1px solid var(--line); }
+    .dl { margin: 0; }
+    .dl div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; padding-block: 11px; border-top: 1px solid var(--line); font-size: 15px; }
+    .dl dt { font: 400 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .dl dd { margin: 0; }
 
     /* ---------- motion ---------- */
     @media (prefers-reduced-motion: no-preference) {
@@ -288,43 +250,38 @@
     }
 
     /* ---------- responsive ---------- */
-    @media (max-width: 1100px) { .tel-cam { display: none; } .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1180px) { .tel-cam { display: none; } .nav { display: none; } .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 820px) {
-      .nav { display: none; }
       .hero { justify-content: flex-end; }
       .hero::before { background: linear-gradient(to top, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .7) 50%, transparent 78%); }
-      .caps, .rnd { grid-template-columns: minmax(0, 1fr); }
+      .scene-sec { align-items: flex-end; min-height: 115vh; padding-bottom: 60px; }
       .tiles { grid-template-columns: minmax(0, 1fr); }
-      .deep-body .dl div { grid-template-columns: minmax(0, 1fr); }
       .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .num:last-child { grid-column: 1 / -1; }
       .specs3 { grid-template-columns: minmax(0, 1fr); }
       .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
       .telemetry { gap: 10px; padding-inline: 10px; }
       .tel-wp span, .tel-pct { display: none; }
-      .sys-controls .sep, .sys-controls [data-view] { display: none; }
       .hud-corner { display: none; }
       .section { padding-top: 110px; }
-      .skip-intro { bottom: calc(var(--hud) + 12px); }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- 3D scene, callout pins and HUD frame -->
   <canvas id="gl" aria-hidden="true"></canvas>
   <div id="pins" aria-hidden="true"></div>
   <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span>
   <span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
 
-  <!-- Preloader: systems check -->
+  <!-- Preloader -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="loader-box">
-      <div class="title" id="loader-title">Systems check</div>
-      <div class="row"><span>Geometry</span><b id="ld-1">···</b></div>
-      <div class="row"><span>Materials + lighting</span><b id="ld-2">···</b></div>
-      <div class="row"><span>Camera rail</span><b id="ld-3">···</b></div>
+      <div class="title"><span>Portfolio loading</span><b id="ld-pct">0%</b></div>
+      <div class="row"><span>Airframe</span><b id="ld-1">···</b></div>
+      <div class="row"><span>Engines spooled</span><b id="ld-2">···</b></div>
+      <div class="row"><span>Flight path</span><b id="ld-3">···</b></div>
       <div class="loader-bar"><i id="loader-bar"></i></div>
     </div>
   </div>
@@ -341,11 +298,8 @@
   </header>
 
   <aside class="menu" id="menu" aria-label="Menu" hidden>
-    <div class="menu-top">
-      <span class="tag">Menu</span>
-      <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">✕</button>
-    </div>
-    <h4 class="tag">Sections</h4>
+    <div class="menu-top"><span class="tag">Menu</span><button type="button" class="menu-close" id="menu-close" aria-label="Close menu">✕</button></div>
+    <h4 class="tag">Flight path</h4>
     <div id="menu-sections"></div>
     <h4 class="tag">Key projects</h4>
     <div id="menu-projects"></div>
@@ -353,74 +307,59 @@
   </aside>
 
   <main id="main">
-    <!-- WAYPOINT 01: HERO -->
-    <section class="hero" id="top" data-wp="0" data-name="Hero">
-      <div class="wrap">
-        <div class="col">
-          <div class="sec-index"><b>01 / 04</b><span class="tag">Hero</span></div>
-          <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
-          <p class="role" id="hero-role"></p>
-          <p class="tagline" id="hero-tagline"></p>
-          <div class="cta">
-            <a class="btn" href="#projects">View projects
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
-            </a>
-            <a class="btn ghost" href="#contact">Get in touch
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
-            </a>
-          </div>
-          <a class="cue" href="#projects"><i></i>Explore systems</a>
+    <!-- WP 01: HERO (private jet) -->
+    <section class="hero" id="top" data-wp="0">
+      <div class="wrap"><div class="col">
+        <div class="sec-index"><b>01 / 06</b><span class="tag">Departure</span></div>
+        <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
+        <p class="role" id="hero-role"></p>
+        <p class="tagline" id="hero-tagline"></p>
+        <div class="cta">
+          <a class="btn" href="#turbine">Start the flight
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
+          </a>
+          <a class="btn ghost" href="#contact">Get in touch
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
+          </a>
         </div>
-      </div>
+        <a class="cue" href="#turbine"><i></i>Scroll to fly in</a>
+      </div></div>
     </section>
 
-    <!-- WAYPOINT 02: ENGINEERING & PROJECTS -->
-    <section class="section" id="projects" data-wp="1" data-name="Projects">
-      <div class="wrap">
-        <div class="col">
-          <div class="sec-index reveal"><b>02 / 04</b><span class="tag">Engineering &amp; projects</span></div>
-          <h2 data-flap>Projects</h2>
-          <p class="lead reveal">Pick one to go deeper.</p>
-          <div class="tiles" id="tiles"></div>
-          <button type="button" class="sbtn reveal" style="margin-top:16px" data-deep="more">More from my classes ›</button>
-        </div>
-      </div>
+    <!-- WP 02-05: scenes (cards are built from PORTFOLIO_DATA.scenes) -->
+   <section class="scene-sec" id="turbine" data-wp="1"><div class="wrap"><div class="scene-card panel reveal" data-scene="turbine"></div></div></section>
+    <section class="scene-sec" id="fuelcell" data-wp="2"><div class="wrap"><div class="scene-card panel reveal" data-scene="fuelcell"></div></div></section>
+    <section class="scene-sec" id="ramjet" data-wp="3"><div class="wrap"><div class="scene-card panel reveal" data-scene="ramjet"></div></div></section>
+
+    <!-- WP 06: WIND TUNNEL TESTING + more projects -->
+    <section class="section" id="windtunnel" data-wp="4">
+      <div class="wrap"><div class="col">
+        <div class="sec-index reveal"><b>05 / 06</b><span class="tag">Wind tunnel testing</span></div>
+        <h2 data-flap>Wind tunnel testing</h2>
+        <p class="tag reveal" style="text-transform:none;letter-spacing:.02em;font-size:13px;margin-top:12px">Everything I've put in a tunnel. Pick one to go deeper.</p>
+        <div class="tiles" id="tunnel-tiles"></div>
+        <p class="sub tag reveal">More projects</p>
+        <div class="tiles" id="more-tiles"></div>
+        <button type="button" class="sbtn reveal" style="margin-top:14px" data-deep="more">More from my classes ›</button>
+      </div></div>
     </section>
 
-    <!-- WAYPOINT 03: CAPABILITIES & R&D -->
-    <section class="section" id="capabilities" data-wp="2" data-name="Capabilities">
-      <div class="wrap">
-        <div class="col">
-          <div class="sec-index reveal"><b>03 / 04</b><span class="tag">Technical capabilities &amp; R&amp;D</span></div>
-          <h2 data-flap>Capabilities</h2>
-          <div class="caps reveal" id="caps"></div>
-          <ul class="chips reveal" id="tools" aria-label="Tools"></ul>
-          <button type="button" class="rnd panel reveal" id="rnd" data-deep="research"></button>
-          <div class="nums reveal" id="nums" aria-label="Some numbers I'm proud of"></div>
-          <div class="edu panel reveal" id="edu"></div>
+    <!-- WP 07: FLIGHT LOG + CONTACT -->
+    <section class="section" id="contact" data-wp="5">
+      <div class="wrap"><div class="col">
+        <div class="sec-index reveal"><b>06 / 06</b><span class="tag">Flight log &amp; contact</span></div>
+        <h2 data-flap>Flight log</h2>
+        <div class="timeline" id="timeline"></div>
+        <button type="button" class="sbtn reveal" data-deep="experience">Full experience ›</button>
+        <div class="nums reveal" id="nums" aria-label="Some numbers I'm proud of"></div>
+        <div class="edu panel reveal" id="edu"></div>
+        <div class="contact panel reveal">
+          <h3>Let's work together.</h3>
+          <p id="contact-text"></p>
+          <div class="mail"><a id="email" href="#"></a><button type="button" id="copy" class="sbtn">Copy email</button></div>
+          <div class="links" id="links"></div>
         </div>
-      </div>
-    </section>
-
-    <!-- WAYPOINT 04: EXPERIENCE & CONTACT -->
-    <section class="section" id="contact" data-wp="3" data-name="Contact">
-      <div class="wrap">
-        <div class="col">
-          <div class="sec-index reveal"><b>04 / 04</b><span class="tag">Experience &amp; contact</span></div>
-          <h2 data-flap>Flight log</h2>
-          <div class="timeline" id="timeline"></div>
-          <button type="button" class="sbtn reveal" data-deep="experience">Full experience ›</button>
-          <div class="contact panel reveal">
-            <h3>Let's work together.</h3>
-            <p id="contact-text"></p>
-            <div class="mail">
-              <a id="email" href="#"></a>
-              <button type="button" id="copy" class="sbtn">Copy email</button>
-            </div>
-            <div class="links" id="links"></div>
-          </div>
-        </div>
-      </div>
+      </div></div>
     </section>
   </main>
 
@@ -429,7 +368,6 @@
     <span class="tag">Rev. Dec 2026</span>
   </footer>
 
-  <!-- Deep-dive view: a project, the research, the full experience or the class list -->
   <dialog class="deep" id="deep" aria-labelledby="deep-title">
     <div class="deep-head">
       <div><span class="tag" id="deep-tag"></span><h3 id="deep-title"></h3></div>
@@ -438,65 +376,103 @@
     <div class="deep-body" id="deep-body"></div>
   </dialog>
 
-  <!-- Telemetry bar + 3D controls -->
   <div class="telemetry" id="telemetry">
-    <span class="tel-wp">WP <b id="tel-wp">01</b> / 04 <span id="tel-name">· Hero</span></span>
+    <span class="tel-wp">WP <b id="tel-wp">01</b> / 06 <span id="tel-name">· Departure</span></span>
     <span class="tel-bar" aria-hidden="true"><i id="tel-bar"></i></span>
     <span class="tel-pct" id="tel-pct">000%</span>
     <span class="tel-cam" id="tel-cam">CAM X +0.00 Y +0.00 Z +0.00</span>
     <span class="sys-controls" role="group" aria-label="3D view controls">
-      <button type="button" data-system="turbine" aria-pressed="true">Turbine</button>
-      <button type="button" data-system="ramjet" aria-pressed="false">Ramjet</button>
-      <button type="button" data-system="rocket" aria-pressed="false">Rocket</button>
-      <span class="sep"></span>
-      <button type="button" data-view="wire" aria-pressed="false">Wire</button>
-      <button type="button" data-view="explode" aria-pressed="false">Explode</button>
+      <button type="button" data-view="wire" aria-pressed="false">Wireframe</button>
       <button type="button" data-view="pins" aria-pressed="false">Callouts</button>
     </span>
   </div>
 
-  <!-- GSAP + ScrollTrigger (CDN). The page still works if they fail to load. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
   <script>
   /* =======================================================================
      PORTFOLIO_DATA: everything on the page comes from here.
-     Swap in your own text, numbers, projects and links.
      ======================================================================= */
   var PORTFOLIO_DATA = {
     name: ['Manuel', 'Madueno'],
     role: 'Aerospace engineering · Senior · Embry-Riddle',
     tagline: 'I like things that burn, flow and spin.',
-    mission: 'I build, simulate and test aerospace hardware: turbine stages in ANSYS CFX, a Mach 3.5 ramjet in Fluent, wind tunnel experiments, and 3D-printed jet engine parts from six months at MTU Aero Engines.',
+    mission: 'I build, simulate and test aerospace hardware: turbine stages in ANSYS CFX, a Mach 3.5 ramjet in Fluent, wind tunnel experiments, and 3D-printed parts from six months at MTU Aero Engines.',
     location: 'Daytona Beach, FL',
     email: 'mmaduenopita@gmail.com',
     links: {
-      github: 'https://github.com/maduenomerau',
-      linkedin: '',             // add your LinkedIn URL to show the button
-      resume: ''                // e.g. 'Madueno_Resume.pdf' placed next to index.html
+      linkedin: 'https://www.linkedin.com/in/manuelmaduenoerau2027',
+      resume: 'Manuel_Madueno_Resume.pdf',
+      github: 'https://github.com/maduenomerau'
+    },
+    contactText: 'Open to internships and full-time roles anywhere in aerospace engineering.',
+
+    /* Waypoint names (telemetry bar, menu, nav) */
+    waypoints: ['Departure', 'Turbine', 'Fuel cell', 'Ramjet', 'Wind tunnel', 'Contact'],
+
+    /* The four 3D scene cards. deep = which project opens on "Explore". */
+    scenes: {
+      engine: { idx: '02 / 07', tag: 'Into the engine', title: 'Into the engine',
+        line: 'Fan, compressor, combustor, shaft, and at the back, a two-stage turbine like the one I designed.',
+        actions: [['Jump to the turbine', '#turbine']] },
+      turbine: { idx: '02 / 06', tag: 'Two-stage axial turbine', title: 'Two-stage turbine',
+        line: 'Mean-line design in Excel, then a four-row CFX model to find why stage 2 falls short.',
+        specs: [['Stage 1 ψ', '1.9'], ['Stage 2 πt', '1.69'], ['N2 LE, hub', '−24° → −35°']], deep: 'turbine' },
+      fuelcell: { idx: '03 / 06', tag: 'MTU Aero Engines · hydrogen', title: 'Hydrogen fuel cell parts',
+        line: 'Six months designing 3D-printed parts at MTU Aero Engines in Munich.',
+        specs: [['Mass', '−20%'], ['Stiffness', '+5%'], ['FEA', 'HyperWorks']], deep: 'fuelcell',
+        note: 'Generic fuel cell aircraft, not MTU\'s design. The casing lever is modeled on my 3D-printed replica.' },
+      ramjet: { idx: '04 / 06', tag: 'AE 403 · hydrogen ramjet', title: 'Ramjet at Mach 3.5',
+        line: 'Five Fluent runs to find where the inlet unstarts, and whether it still makes net thrust.',
+        specs: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']], deep: 'ramjet', research: true,
+        note: 'Projectile shape built from the AE 403 assignment geometry.' }
     },
 
-    /* 3D model. Leave url empty to use the built-in procedural assemblies.
-       To use your own: put a .glb/.gltf next to index.html and set url. */
-    model: { url: '', name: 'Custom model' },
-
-    /* The three built-in systems, their captions and callout pins (pins are
-       positioned in the 3D code; the text lives here). */
-    systems: {
-      turbine: { name: 'Two-stage axial turbine', pins: ['Stator N1', 'Rotor R1', 'N2 LE re-angled · hub −24° → −35°', 'Rotor R2 · re-staggered', 'Casing · cooling flows next', 'Mean line · 170 kg/s · 12,000 rpm'] },
-      ramjet:  { name: 'Hydrogen ramjet · AE 403 geometry', pins: ['Spike · 17.5° cone', 'Conical shock · β = 25.2°', 'Terminal shock', 'H₂ burns behind the base', 'CD nozzle · φmax 0.365'] },
-      rocket:  { name: 'Liquid rocket engine', pins: ['Injector', 'Combustion chamber', 'Throat', 'Bell nozzle', '2,200 lbf thrust'] }
+    /* Pin labels for each 3D waypoint (positions are set in the 3D code) */
+    pins: {
+      engine: ['Fan', 'Compressor', 'Combustor', 'Shaft', 'Two-stage turbine', 'Nozzle'],
+      turbine: ['Stator N1', 'Rotor R1', 'Stator N2 · LE re-angled', 'Rotor R2 · re-staggered'],
+      fuelcell: ['Fuel cell stack', 'H₂ tank', 'Electric motor', 'Casing lever · 3D printed'],
+      ramjet: ['Conical shock · β = 25.2°', 'Terminal shock', 'H₂ burns behind the base', 'CD nozzle'],
+      tunnel: ['NACA 4412 · 18 ports', 'Wake rake · 41 points', 'Test section']
     },
 
-    /* Projects. featured: true puts it in the menu's Key projects list.
-       system links the "View in 3D" button to a model. */
+    /* Optional: your own .glb/.gltf to replace the private jet (leave '' for the built-in jet) */
+    model: { url: '' },
+
+    /* Projects. group: main (3D scenes), tunnel (wind tunnel tiles), more (more projects).
+       featured: listed under Key projects in the menu, with the section it lives in. */
     projects: [
       {
-        id: 'ramjet', code: 'P-01', featured: true, system: 'ramjet', status: 'Complete',
+        id: 'turbine', code: 'P-01', group: 'main', featured: '#turbine', status: 'Ongoing',
+        label: 'Gas Turbine Lab · Summer–Fall 2026',
+        title: 'Two-stage axial turbine: mean line to CFD',
+        summary: 'I designed a two-stage axial turbine from the mean line up, then rebuilt the second stage in ANSYS CFX to find out why it underperformed. It became a poster for Embry-Riddle\'s Fall 2026 research symposium.',
+        specs: [['Stage 1 ψ', '1.9'], ['Stage 2 πt (CFX)', '1.69'], ['N2 LE, hub', '−24° → −35°']],
+        tools: ['Excel', 'ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post'],
+        image: '',
+        problem: 'A two-stage turbine taking 170 kg/s at 12,000 RPM. Stage 1 hit a load factor of 1.9 and 70 MW, but stage 2 only reached 1.03, way under the 1.5 target, and in CFD it fell short of the mean line (pressure ratio 2.01, ηtt 0.893).',
+        analysis: 'In my Excel mean-line model, with velocity triangles and free-vortex distributions at every station, I tried two fixes for stage 2: a smaller mean radius (negative reaction at the hub) and −220 m/s of exit counter-swirl (passed every check, but pushed the rotor exit transonic, relative Mach 1.32). In CFX I set up a steady four-row, single-passage model (mixing planes, SST). Blade loading showed a leading-edge spike on rotor R2, but the real culprit was upstream: stator N2 had incidence spikes at every span, so I re-angled its leading edge in BladeGen (hub −24° → −35°) and remeshed in TurboGrid.',
+        results: 'The incidence spike is gone and nothing separates at any span. Stage 2 now gives a pressure ratio of 1.69 and ηtt = 0.750, so what\'s still holding it back is blade turning and throat area. Next up: recover the loading, then put the cooling flows back in.'
+      },
+      {
+        id: 'fuelcell', code: 'P-02', group: 'main', featured: '#fuelcell', status: 'Complete',
+        label: 'MTU Aero Engines · Additive Manufacturing · Jul–Dec 2025',
+        title: 'Hydrogen fuel cell parts at MTU',
+        summary: 'Six months in Munich on MTU\'s additive manufacturing team, designing and analyzing 3D-printed parts, including parts for a hydrogen fuel cell system.',
+        specs: [['Mass', '−20%'], ['Stiffness', '+5%'], ['FEA', 'HyperWorks · Abaqus']],
+        tools: ['Altair HyperWorks', 'Abaqus', 'Topology optimization', 'Additive manufacturing'],
+        image: '',
+        problem: 'Parts for next-generation propulsion have to be light, stiff and printable, and they have to survive thermal and mechanical loads at the same time.',
+        analysis: 'I modeled and validated the components with FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads, then used topology optimization to take material out wherever it wasn\'t carrying load. The organic shapes that come out of that only make sense because they\'re 3D printed.',
+        results: 'One part came out 20% lighter and 5% stiffer. I documented the results and proposed design changes that made the parts easier to print and cut down on post-processing. The 3D scene shows a generic fuel cell aircraft (not MTU\'s design) and a casing lever modeled on my 3D-printed replica.'
+      },
+      {
+        id: 'ramjet', code: 'P-03', group: 'main', featured: '#ramjet', status: 'Complete',
         label: 'AE 403 Jet Propulsion · Fall 2026',
         title: 'Hydrogen ramjet at Mach 3.5',
-        summary: 'An axisymmetric hydrogen ramjet in ANSYS Fluent: five fuel pressures, an unstart limit, and a net-positive engine at φ = 0.365.',
+        summary: 'An axisymmetric hydrogen ramjet projectile in ANSYS Fluent: five fuel pressures, an unstart limit, and a net-positive engine at φ = 0.365.',
         specs: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']],
         tools: ['ANSYS Fluent', 'MATLAB', 'Compressible flow', 'Combustion'],
         image: 'ae403-ramjet-mach-contour.png', imageAlt: 'Mach number contour of the ramjet at 14 MPa fuel pressure: conical shock off the spike, low-speed combustor, and the nozzle accelerating the exhaust',
@@ -505,69 +481,74 @@
         results: 'Up to 14 MPa the engine stayed started; at 17 and 20 MPa the terminal shock got pushed out of the inlet. At φ = 0.365 it makes 308 N of thrust at an Isp of 2,446 s and is still net-positive (+228.5 N) after the external drag. My 1-D model landed within a few percent of the CFD. Some hydrogen leaves the nozzle unburned, so a longer combustor or better injection is the obvious next step.'
       },
       {
-        id: 'cfx', code: 'P-02', featured: true, system: 'turbine', status: 'Ongoing',
-        label: 'Gas Turbine Lab · Summer 2026',
-        title: 'Second-stage turbine redesign in ANSYS CFX',
-        summary: 'A four-row CFX model of a two-stage axial turbine, used to track down why stage 2 underperforms. Presented as a poster.',
-        specs: [['Stage 2 πt', '1.69'], ['Stage 2 ηtt', '0.750'], ['N2 LE, hub', '−24° → −35°']],
-        tools: ['ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post'],
-        image: '',
-        problem: 'Stage 2 fell well short of my mean-line numbers (pressure ratio 2.01, ηtt 0.893), and at first the rotor looked like the culprit.',
-        analysis: 'I set up a steady, four-row, single-passage model in CFX (mixing planes, SST). The blade-loading plots showed a leading-edge spike on rotor R2, worst at the hub, so I treated it as an incidence problem. Re-staggering R2 helped, but it showed me the real culprit was upstream: stator N2 had incidence spikes at every span. I re-angled the N2 leading edge in BladeGen to match my mean-line angles, remeshed in TurboGrid and reran.',
-        results: 'Stage 2 now gives a pressure ratio of 1.69 and ηtt = 0.750. The incidence spike is gone and nothing separates at any span, so what\'s still holding the stage back is blade turning and throat area. I put this on a poster for Embry-Riddle\'s Fall 2026 research symposium, and next up is recovering the loading so I can add the cooling flows back in.'
-      },
-      {
-        id: 'meanline', code: 'P-03', system: 'turbine', status: 'Ongoing',
-        label: 'Turbine design · Fall 2026',
-        title: 'Two-stage axial turbine, mean-line design',
-        summary: 'A mean-line model in Excel for a 170 kg/s, 12,000 RPM two-stage turbine, and two ways to rescue an under-loaded second stage.',
-        specs: [['Stage 1 ψ', '1.9'], ['Stage 2 ψ', '1.03 → 1.50'], ['Rotor exit Mrel', '1.32']],
-        tools: ['Excel', 'Velocity triangles', 'Free vortex'],
-        image: '',
-        problem: 'Stage 1 hit a load factor of 1.9 and 70 MW, but stage 2 only reached 1.03, way under the 1.5 target.',
-        analysis: 'I built the mean-line model in Excel for 170 kg/s at 1700 K and 12,000 RPM, with velocity triangles and free-vortex radial distributions at every station, then tried two fixes for stage 2.',
-        results: 'Dropping the mean radius worked but gave negative reaction at the hub. Adding −220 m/s of exit counter-swirl passed every check, but it pushed the rotor exit transonic (relative Mach 1.32), so next up is an outlet guide vane.'
-      },
-      {
-        id: 't34c', code: 'P-04', featured: true, system: null, status: 'Complete',
-        label: 'AE 413 Stability & Control · Fall 2026',
-        title: 'Roll stability of a modified T-34C',
-        summary: 'Hand calculations vs. USAF Digital DATCOM for a trainer\'s roll stability, and exactly where the two disagree (team of four).',
-        specs: [['Clβ, hand', '−0.111 /rad'], ['Clβ, DATCOM', '−0.201 /rad'], ['Gap after fixes', '13%']],
-        tools: ['MATLAB', 'USAF Digital DATCOM', 'Strip theory'],
-        image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Bar chart of each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM',
-        problem: 'In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer. My part was the roll stability: does the airplane roll back toward level after a gust, and do our MATLAB hand calculations agree with DATCOM?',
-        analysis: 'I built Clβ from dihedral, sweep and the fin with strip theory and DATCOM factors, then split DATCOM\'s answer into wing, body and tail pieces to see where the two methods disagreed.',
-        results: 'My hand estimate was −0.111 /rad, with dihedral doing about 69% of the work, while DATCOM said −0.201 /rad. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method set it to zero. Adding that term and measuring the fin from the same reference DATCOM uses brings my estimate to −0.226 /rad, within 13%.'
-      },
-      {
-        id: 'naca4412', code: 'P-05', featured: true, system: null, status: 'Complete',
-        label: 'AE 315L Aerodynamics Lab · Fall 2026',
-        title: 'Lift and drag on a NACA 4412',
+        id: 'naca4412', code: 'T-01', group: 'tunnel', featured: 'deep', status: 'Complete',
+        label: 'AE 315L Aerodynamics Lab · Fall 2026', title: 'Lift and drag on a NACA 4412',
         summary: 'Wind tunnel lift, moment and drag from −10° to 15°, against a 201-panel potential-flow code.',
         specs: [['Cl,max', '1.29 at 9°'], ['Cd,min', '0.0111'], ['Best L/D', '≈ 70 at 6°']],
         tools: ['Pressure scanner', 'Wake survey', 'MATLAB', 'Panel method'],
-        image: 'ae314l-naca4412-lift-curve.png', imageAlt: 'Measured lift coefficient of a NACA 4412 against the panel-code prediction; the measured curve stalls near 9 degrees while potential flow keeps rising',
+        image: 'ae314l-naca4412-lift-curve.png', imageAlt: 'Measured lift coefficient of a NACA 4412 against the panel-code prediction',
         problem: 'Measure lift, moment and drag on a 6 in NACA 4412 and see where potential flow stops telling the truth.',
-        analysis: 'I tested nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it all with a 201-panel potential-flow code.',
-        results: 'The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code happily kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.'
+        analysis: 'I tested nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it with a 201-panel potential-flow code.',
+        results: 'The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.'
       },
       {
-        id: 'cylinder', code: 'P-06', system: null, status: 'Complete',
-        label: 'AE 315L Aerodynamics Lab · Fall 2026',
-        title: 'Pressure distribution and drag on a cylinder',
+        id: 'swt', code: 'T-02', group: 'tunnel', featured: 'deep', status: 'Complete',
+        label: 'AE 315L Aerodynamics Lab · Fall 2026', title: 'Supersonic nozzle with schlieren',
+        summary: 'An overexpanded nozzle in the blow-down supersonic tunnel at three pressure ratios, filmed at 25,000 fps.',
+        specs: [['NPR', '1.84 → 2.58'], ['Shock moved', '≈ 0.076 m'], ['ṁ', '0.211 → 0.296 kg/s']],
+        tools: ['Schlieren', 'High-speed camera', 'Pressure scanner', 'MATLAB'],
+        image: 'ae315l-swt-nozzle-wall-pressure.png', imageAlt: 'Wall static pressure along the converging-diverging nozzle for the three runs; the pressure jump from the separation shock moves downstream as the nozzle pressure ratio increases',
+        problem: 'See how the separation shock inside an overexpanded converging–diverging nozzle moves and changes as the nozzle pressure ratio goes up.',
+        analysis: 'I ran the planar nozzle at three pressures, read 16 wall ports with a pressure scanner, averaged only the steady part of each run with 95% confidence intervals, and compared it with schlieren frames taken at 25,000 fps.',
+        results: 'NPR went from 1.84 to 2.58. In every run the flow separated inside the nozzle, and the separation moved downstream from ports 9–10 to 13–14 (about 0.076 m). Mass flow rose 41%, right with the stagnation pressure, and the bigger shock switched from the bottom wall to the top wall between NPR 1.84 and 2.18.'
+      },
+      {
+        id: 'mwt', code: 'T-03', group: 'tunnel', status: 'Complete',
+        label: 'AE 315L Aerodynamics Lab · Fall 2026', title: 'Canard delta wing on a force balance',
+        summary: 'Forces and moments on a canard delta wing from −4° to 34°, at two speeds and two yaw angles.',
+        specs: [['CL at 34°', '1.21'], ['Best L/D', '3.16 ± 0.49'], ['Stall', 'None to 34°']],
+        tools: ['Six-component balance', 'Tare runs', 'Uncertainty propagation', 'MATLAB'],
+        image: 'ae315l-mwt-canard-delta-lift.png', imageAlt: 'Lift coefficient of the canard delta wing versus angle of attack for two speeds and two yaw angles; lift keeps rising to 34 degrees',
+        problem: 'Measure all six forces and moments on a canard delta wing at high angle of attack and see what yaw and Reynolds number do.',
+        analysis: 'I removed the aerodynamic tares using the image and inverted runs, propagated the uncertainty with the perturbation method, and compared 75 and 100 ft/s (Re ≈ 3.8×10⁵ and 5.0×10⁵) at 0° and 10° of yaw.',
+        results: 'Lift kept climbing to 34° without stalling (CL = 1.19 and 1.21 at 0° yaw), which is the vortex lift of a delta wing. With 10° of yaw the curve flattened to about 1.03 and the rolling moment grew, so one leading-edge vortex probably breaks down earlier. Best L/D was 3.16 ± 0.49 at 16°, and Reynolds number had only a small effect.'
+      },
+      {
+        id: 'cylinder', code: 'T-04', group: 'tunnel', status: 'Complete',
+        label: 'AE 315L Aerodynamics Lab · Fall 2026', title: 'Pressure and drag on a cylinder',
         summary: 'One rotating pressure tap, two tunnel speeds, and a drag coefficient within 1% of the reference curve.',
         specs: [['Cd', '1.002 ± 0.013'], ['Separation', '≈ 65°'], ['Re', '≈ 2×10⁴']],
         tools: ['MATLAB', 'Pressure taps', 'Uncertainty propagation'],
-        image: 'ae314l-cylinder-cp-distribution.png', imageAlt: 'Measured pressure coefficient around a circular cylinder compared with potential flow; the measured curve flattens after separation near 65 degrees',
+        image: 'ae314l-cylinder-cp-distribution.png', imageAlt: 'Measured pressure coefficient around a circular cylinder compared with potential flow',
         problem: 'Get the drag of a 1.4 in cylinder from a single pressure tap and check it against the reference curve.',
         analysis: 'I rotated the cylinder from −10° to 190° at two tunnel speeds, then integrated the Cp in MATLAB to get drag, with uncertainty.',
         results: 'The front followed potential flow really well. Then the flow separated around 65° and the back sat at a flat Cp of about −0.9, which is where basically all the drag comes from. I got Cd = 1.002 ± 0.013 and 1.064 ± 0.014 at Re ≈ 2×10⁴, within 1% and 6% of the reference curve.'
       },
       {
-        id: 'rocket', code: 'P-07', featured: true, system: 'rocket', status: 'Complete',
-        label: 'ERAU Rocket Propulsion Lab · Fall 2024',
-        title: '2,200 lbf rocket engine',
+        id: 'bl', code: 'T-05', group: 'tunnel', status: 'Complete',
+        label: 'AE 315L Aerodynamics Lab · Fall 2026', title: 'Boundary layer on a flat plate',
+        summary: 'Pitot traverses through a flat-plate boundary layer at two stations.',
+        specs: [['δ', '3.06 → 6.03 mm'], ['τw', '0.0815 → 0.0646 Pa'], ['Regime', 'Laminar']],
+        tools: ['Pitot probe', 'MATLAB', 'Blasius'],
+        image: 'ae314l-boundary-layer-profile.png', imageAlt: 'Measured boundary-layer velocity profile against the laminar and turbulent theory curves',
+        problem: 'Measure how a laminar boundary layer grows along a flat plate and compare it with theory.',
+        analysis: 'I traversed a pitot probe through the boundary layer at 3.0 in and 21.5 in from the leading edge, 25 heights per station and 20,000 samples per point, then wrote a MATLAB script to tare-correct everything and build the velocity profiles.',
+        results: 'Between the two stations the layer grew from 3.06 mm to 6.03 mm and the wall shear dropped from 0.0815 Pa to 0.0646 Pa. Both stations stayed under Re = 5×10⁵, so the flow was still laminar, and the profiles sat closer to Blasius than to the 1/7 power law.'
+      },
+      {
+        id: 't34c', code: 'P-04', group: 'more', featured: 'deep', status: 'Complete',
+        label: 'AE 413 Stability & Control · Fall 2026', title: 'Roll stability of a modified T-34C',
+        summary: 'Hand calculations vs. USAF Digital DATCOM for a trainer\'s roll stability, and exactly where the two disagree (team of four).',
+        specs: [['Clβ, hand', '−0.111 /rad'], ['Clβ, DATCOM', '−0.201 /rad'], ['Gap after fixes', '13%']],
+        tools: ['MATLAB', 'USAF Digital DATCOM', 'Strip theory'],
+        image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM',
+        problem: 'In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer. My part was the roll stability: does the airplane roll back toward level after a gust, and do our MATLAB hand calculations agree with DATCOM?',
+        analysis: 'I built Clβ from dihedral, sweep and the fin with strip theory and DATCOM factors, then split DATCOM\'s answer into wing, body and tail pieces to see where the two methods disagreed.',
+        results: 'My hand estimate was −0.111 /rad, with dihedral doing about 69% of the work, while DATCOM said −0.201 /rad. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method set it to zero. Adding that term and measuring the fin from the same reference brings my estimate to −0.226 /rad, within 13%.'
+      },
+      {
+        id: 'rocket', code: 'P-05', group: 'more', status: 'Complete',
+        label: 'ERAU Rocket Propulsion Lab · Fall 2024', title: '2,200 lbf rocket engine',
         summary: 'Engine parts for the lab\'s 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.',
         specs: [['Thrust', '2,200 lbf'], ['CAD', 'Inventor'], ['Stage', 'Static fire']],
         tools: ['Autodesk Inventor', 'Design for manufacturing', 'Design reviews'],
@@ -577,9 +558,8 @@
         results: 'The engine got to static fire.'
       },
       {
-        id: 'ae307', code: 'P-08', system: null, status: 'Complete',
-        label: 'AE 307 Incompressible Aerodynamics · Spring 2026',
-        title: 'Cambered vs. symmetric airfoil',
+        id: 'ae307', code: 'P-06', group: 'more', status: 'Complete',
+        label: 'AE 307 Incompressible Aerodynamics · Spring 2026', title: 'Cambered vs. symmetric airfoil',
         summary: 'NACA 1408 vs. NACA 0008 with a viscous/inviscid panel code (team of three).',
         specs: [['α₀, NACA 1408', '−1.10°'], ['Thin-airfoil theory', '−1.15°'], ['Re', '≈ 3×10⁶']],
         tools: ['MATLAB', 'mfoil', 'Panel method'],
@@ -590,11 +570,15 @@
       }
     ],
 
-    /* Smaller items: [course and term, one line] */
+    research: {
+      tag: 'Now · Hypersonic Wind Tunnel Research Lab · since Aug 2026',
+      title: 'Can ammonia cool the engine and then fuel it?',
+      text: 'I\'m modeling ammonia running through cooling channels in a hot engine wall in ANSYS Fluent, coupling the heat transfer with the cracking reaction, and tracking wall temperature, hydrogen yield and pressure loss. The target is scramjets and rotating detonation engines, and a carbon-free fuel that\'s easy to store.',
+      eq: '2 NH₃ → N₂ + 3 H₂',
+      note: 'ΔH° ≈ +92 kJ per 2 mol NH₃, so the reaction itself soaks up heat'
+    },
+
     more: [
-      ['AE 315L · Fall 2026', 'Supersonic wind tunnel with schlieren at 25,000 fps: the separation shock in an overexpanded nozzle moved about 0.076 m downstream as NPR went from 1.84 to 2.58'],
-      ['AE 315L · Fall 2026', 'Canard delta wing on a six-component force balance from −4° to 34°: no stall, CL = 1.21 at 34° from vortex lift'],
-      ['AE 315L · Fall 2026', 'Flat-plate boundary layer with pitot traverses: grew from 3.06 mm to 6.03 mm between stations and stayed laminar, closer to Blasius than the 1/7 power law'],
       ['EGR 101 · Fall 2023', 'Two-stage launch vehicle in CATIA V5 (team of 4): 63 ft long, $8,812 per pound of payload to low Earth orbit'],
       ['PS 253 · Spring 2025', 'Measured Planck\'s constant with 10 LEDs (team of 4): h = 6.65×10⁻³⁴ J·s, 0.36% off the accepted value'],
       ['EE 328 · Spring 2026', 'Circuits lab series, from DC to RLC damping: critical R = 4,472 Ω, f₀ = 7,117 Hz'],
@@ -604,35 +588,17 @@
       ['EGR 115 · Fall 2023', 'MATLAB program that picks an aircraft type for a route from airport and ticket data']
     ],
 
-    /* Capabilities: discipline tiles, each with one proof number */
-    capabilities: [
-      { k: 'D-01', title: 'Propulsion & turbomachinery', value: '308 N', proof: 'Ramjet thrust at φ = 0.365' },
-      { k: 'D-02', title: 'Aerodynamics & wind tunnel testing', value: '1.29', proof: 'Cl,max of a NACA 4412 at 9°' },
-      { k: 'D-03', title: 'Structures & FEA', value: '−20%', proof: 'Mass on an MTU engine part, 5% stiffer' },
-      { k: 'D-04', title: 'Stability & control', value: '13%', proof: 'Gap to DATCOM after my fixes' }
-    ],
-    tools: ['ANSYS Fluent', 'ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post', 'Abaqus', 'Altair HyperWorks', 'XFOIL', 'USAF Digital DATCOM', 'MATLAB', 'Python', 'Excel', 'CATIA V5', 'Siemens NX', 'Autodesk Inventor', 'Schlieren', 'Force balance', 'Pitot traverses', 'Wake surveys', 'Uncertainty propagation'],
-    howIWork: 'Driven, detail-oriented and organized. I communicate clearly and I like working on a team.',
-
-    /* Current research (R&D block) */
-    research: {
-      tag: 'R&D · Hypersonic Wind Tunnel Research Lab · since Aug 2026',
-      title: 'Can ammonia cool the engine and then fuel it?',
-      text: 'I\'m modeling ammonia running through cooling channels in a hot engine wall in ANSYS Fluent, coupling the heat transfer with the cracking reaction, and tracking wall temperature, hydrogen yield and pressure loss. The target is scramjets and rotating detonation engines, and a carbon-free fuel that\'s easy to store.',
-      eq: '2 NH₃ → N₂ + 3 H₂',
-      note: 'ΔH° ≈ +92 kJ per 2 mol NH₃, so the reaction itself soaks up heat'
-    },
-
-    /* Five numbers I'm proud of: [value, unit, caption] */
     numbers: [
-      ['20', '%', 'Lighter jet engine part after my topology optimization at MTU'],
+      ['20', '%', 'Lighter part after my topology optimization at MTU'],
       ['+5', '%', 'Stiffer at the same time'],
       ['10', '%', 'Less drag on our Formula SAE car floor'],
-      ['2,200', 'lbf', 'Rocket engine I helped design at the ERAU Rocket Propulsion Lab'],
+      ['2,200', 'lbf', 'Rocket engine I helped design'],
       ['0.05', '°', 'Off from theory on the NACA 1408 zero-lift angle']
     ],
 
     education: { school: 'Embry-Riddle Aeronautical University', degree: 'B.S. Aerospace Engineering · Aug 2023 – Dec 2027', gpa: '3.80', tags: ['Dean\'s List', 'Student-Athlete'] },
+    languages: 'Spanish, English, German',
+    howIWork: 'Driven, detail-oriented and organized. I communicate clearly and I like working on a team.',
 
     experience: [
       { when: 'Aug 2026 – Present', role: 'Undergraduate Research Assistant', org: 'Hypersonic Wind Tunnel Research Lab · Embry-Riddle', points: [
@@ -644,21 +610,18 @@
         'I documented every boundary condition, assumption and step, so the next student can rerun it and get the same answer.',
         'It\'s turning into an open-source teaching and research resource, headed for peer review, for the 30–40+ students who take turbomachinery each year.' ] },
       { when: 'Jul 2025 – Dec 2025', role: 'Structural Design & Analysis Engineering Intern', org: 'MTU Aero Engines AG · Additive Manufacturing · Munich', points: [
-        'Six months on the additive manufacturing team designing and analyzing 3D-printed jet engine components.',
+        'Six months on the additive manufacturing team designing and analyzing 3D-printed components, including parts for a hydrogen fuel cell system.',
         'FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads; with topology optimization I made one part 20% lighter and 5% stiffer.',
         'I proposed design changes that made the parts easier to print and cut down on post-processing.' ] },
       { when: 'Sep 2024 – Apr 2025', role: 'Aerodynamics Engineer', org: 'Formula SAE · Embry-Riddle', points: [
         'I worked on the car\'s aero package in ANSYS Fluent.',
         'I put pressure taps on the floor, processed the data in Python and compared it with the CFD. The floor changes cut drag by 10%.' ] }
-    ],
-
-    contactText: 'Open to internships and full-time roles anywhere in aerospace engineering.'
+    ]
   };
   </script>
 
   <!-- =======================================================================
-       PAGE + UI: builds the sections from PORTFOLIO_DATA, menu, spec sheets,
-       split-flap titles, preloader, telemetry. Works without the 3D.
+       PAGE + UI: builds everything from PORTFOLIO_DATA. Works without 3D.
        ======================================================================= -->
   <script>
   (function () {
@@ -669,9 +632,10 @@
     root.classList.add('js');
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function emit(name, detail) { window.dispatchEvent(new CustomEvent(name, { detail: detail })); }
+    function emit(n, d) { window.dispatchEvent(new CustomEvent(n, { detail: d })); }
+    var byId = {}; D.projects.forEach(function (p, i) { byId[p.id] = i; });
 
-    /* ---------- split-flap / character scramble ---------- */
+    /* ---------- split-flap text ---------- */
     var FLAP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·—+';
     function flap(el, text, dur) {
       el.setAttribute('aria-label', text);
@@ -683,8 +647,7 @@
         for (var i = 0; i < n; i++) {
           var c = text[i];
           if (c === ' ') { out += ' '; continue; }
-          if (t >= stops[i]) out += c;
-          else { done = false; out += t < stops[i] - ms * 0.55 ? ' ' : FLAP[(Math.random() * FLAP.length) | 0]; }
+          if (t >= stops[i]) out += c; else { done = false; out += t < stops[i] - ms * 0.55 ? ' ' : FLAP[(Math.random() * FLAP.length) | 0]; }
         }
         el.textContent = out;
         if (!done) requestAnimationFrame(tick);
@@ -698,99 +661,99 @@
     $('hero-role').textContent = D.role;
     $('hero-tagline').textContent = D.tagline;
 
-    /* ---------- project tiles (visual) ---------- */
-    $('tiles').innerHTML = D.projects.map(function (p, i) {
-      return '<button type="button" class="tile reveal' + (p.image ? '' : ' noimg') + '" data-deep="project" data-i="' + i + '" aria-label="' + esc(p.title + ', explore project') + '">' +
-        (p.image ? '<img src="images/' + p.image + '" alt="" loading="lazy">' : '') +
-        '<span class="code">' + esc(p.code) + '</span>' + (p.system ? '<span class="badge3d">3D</span>' : '') +
-        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span>' +
-        '<h3>' + esc(p.title) + '</h3><span class="go">Explore →</span></button>';
-    }).join('');
+    /* ---------- scene cards ---------- */
+    function specs(rows) { return '<dl class="specs3">' + rows.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>'; }
+    document.querySelectorAll('[data-scene]').forEach(function (el) {
+      var s = D.scenes[el.getAttribute('data-scene')];
+      var act = '';
+      if (s.deep) act += '<button type="button" class="sbtn hot" data-deep="project" data-id="' + s.deep + '">Explore project ›</button>';
+      if (s.research) act += '<button type="button" class="sbtn" data-deep="research">Now: ammonia research ›</button>';
+      (s.actions || []).forEach(function (a) { act += '<a class="sbtn" href="' + a[1] + '">' + esc(a[0]) + ' ↓</a>'; });
+      el.innerHTML = '<div class="sec-index"><b>' + esc(s.idx) + '</b><span class="tag">' + esc(s.tag) + '</span></div>' +
+        '<h2 data-flap>' + esc(s.title) + '</h2><p class="lead">' + esc(s.line) + '</p>' +
+        (s.specs ? specs(s.specs) : '') + (s.note ? '<p class="tag note">' + esc(s.note) + '</p>' : '') +
+        '<div class="actions">' + act + '</div>';
+    });
 
-    /* ---------- capabilities, tools, R&D, numbers, education ---------- */
-    $('caps').innerHTML = D.capabilities.map(function (c) {
-      return '<div class="cap"><span class="tag">' + esc(c.k) + '</span><h3>' + esc(c.title) + '</h3>' +
-        '<div class="tile-big" style="font:600 30px/1 var(--sans);color:var(--accent);margin-top:10px;letter-spacing:-.02em">' + esc(c.value) + '</div><p style="margin-top:6px">' + esc(c.proof) + '</p></div>';
-    }).join('');
-    $('tools').innerHTML = D.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
-    var R = D.research;
-    $('rnd').innerHTML = '<div><span class="tag">' + esc(R.tag) + '</span><h3 style="margin-top:8px">' + esc(R.title) + '</h3><span class="go tag" style="display:inline-block;margin-top:10px;color:var(--accent)">Explore research →</span></div>' +
-      '<div><div class="eq">' + esc(R.eq) + '</div></div>';
+    /* ---------- tiles ---------- */
+    function tile(p) {
+      return '<button type="button" class="tile reveal' + (p.image ? '' : ' noimg') + '" data-deep="project" data-id="' + p.id + '" aria-label="' + esc(p.title + ', explore') + '">' +
+        (p.image ? '<img src="images/' + p.image + '" alt="" loading="lazy">' : '') + '<span class="code">' + esc(p.code) + '</span>' +
+        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><span class="go">Explore →</span></button>';
+    }
+    $('tunnel-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'tunnel'; }).map(tile).join('');
+    $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
+
+    /* ---------- flight log, numbers, education, contact ---------- */
+    $('timeline').innerHTML = D.experience.map(function (j) { return '<div class="job reveal"><div class="when">' + esc(j.when) + '</div><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div></div>'; }).join('');
     $('nums').innerHTML = D.numbers.map(function (n) { return '<div class="num"><div class="v">' + esc(n[0]) + '<small>' + esc(n[1]) + '</small></div><p>' + esc(n[2]) + '</p></div>'; }).join('');
     var E = D.education;
-    $('edu').innerHTML = '<div><span class="tag">Education</span><h3 style="font-size:19px;margin-top:6px">' + esc(E.school) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin-top:4px">' + esc(E.degree) + '</div></div>' +
-      '<div class="gpa">' + esc(E.gpa) + ' <small>/ 4.0 GPA</small></div>' +
-      '<div class="tools" style="margin:0">' + E.tags.map(function (t) { return '<li style="list-style:none">' + esc(t) + '</li>'; }).join('') + '</div>';
+    $('edu').innerHTML = '<div><span class="tag">Education</span><h3 style="font-size:17px;margin-top:5px">' + esc(E.school) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin-top:3px">' + esc(E.degree) + '</div></div><div class="gpa">' + esc(E.gpa) + ' <small>/ 4.0 GPA</small></div>';
+    $('contact-text').textContent = D.contactText;
+    $('email').textContent = D.email; $('email').href = 'mailto:' + D.email;
+    [['LinkedIn', D.links.linkedin], ['Resume (PDF)', D.links.resume], ['GitHub', D.links.github]].forEach(function (l) {
+      if (!l[1]) return;
+      var a = document.createElement('a'); a.className = 'sbtn' + (l[0] === 'LinkedIn' ? ' hot' : ''); a.href = l[1]; a.textContent = l[0];
+      if (/^https?:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('download', '');
+      $('links').appendChild(a);
+    });
+    $('copy').addEventListener('click', function () {
+      var b = this, done = function (m) { b.textContent = m; setTimeout(function () { b.textContent = 'Copy email'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(D.email).then(function () { done('Copied'); }, function () { done('Copy failed'); }); else done('Copy failed');
+    });
+    $('year').textContent = new Date().getFullYear();
 
-    /* ---------- experience + contact ---------- */
-    $('timeline').innerHTML = D.experience.map(function (j) {
-      return '<div class="job reveal"><div class="when">' + esc(j.when) + '</div><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div></div>';
-    }).join('');
-
-    /* ---------- deep-dive view (projects, research, experience, class list) ---------- */
+    /* ---------- deep-dive view ---------- */
     var deep = $('deep'), deepBody = $('deep-body');
-    function dl(rows) { return '<dl class="specs3">' + rows.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>'; }
     function list(items) { return '<ul class="tools">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }
     function showDeep(tag, title, html) {
       $('deep-tag').textContent = tag; $('deep-title').textContent = title; deepBody.innerHTML = html;
       if (!deep.open) { if (deep.showModal) deep.showModal(); else deep.setAttribute('open', ''); }
       deep.scrollTop = 0;
     }
-    function openProject(i) {
-      var p = D.projects[i], n = D.projects.length;
-      if (p.system) emit('system:select', p.system);
+    function openProject(id) {
+      var i = byId[id], p = D.projects[i], n = D.projects.length, prev = D.projects[(i - 1 + n) % n], next = D.projects[(i + 1) % n];
       showDeep(p.code + ' · ' + p.label + ' · ' + p.status, p.title,
         (p.image ? '<figure class="' + (p.photo ? 'photo' : '') + '"><img src="images/' + p.image + '" alt="' + esc(p.imageAlt || '') + '"></figure>' : '') +
-        '<p class="sum">' + esc(p.summary) + '</p>' + dl(p.specs) + list(p.tools) +
-        '<div class="deep-steps"><div><h4>01 · Problem</h4><p>' + esc(p.problem) + '</p></div>' +
+        '<p class="sum">' + esc(p.summary) + '</p>' + specs(p.specs) + list(p.tools) +
+        '<div><h4>01 · Problem</h4><p>' + esc(p.problem) + '</p></div>' +
         '<div><h4>02 · Architecture &amp; analysis</h4><p>' + esc(p.analysis) + '</p></div>' +
-        '<div><h4>03 · Validation &amp; results</h4><p>' + esc(p.results) + '</p></div></div>' +
-        '<div class="deep-nav"><button type="button" class="sbtn" data-deep="project" data-i="' + ((i - 1 + n) % n) + '">‹ ' + esc(D.projects[(i - 1 + n) % n].code) + '</button>' +
-        (p.system ? '<button type="button" class="sbtn view3d" data-close3d="' + p.system + '">View in 3D</button>' : '') +
-        '<button type="button" class="sbtn" data-deep="project" data-i="' + ((i + 1) % n) + '">' + esc(D.projects[(i + 1) % n].code) + ' ›</button></div>');
+        '<div><h4>03 · Validation &amp; results</h4><p>' + esc(p.results) + '</p></div>' +
+        '<div class="deep-nav"><button type="button" class="sbtn" data-deep="project" data-id="' + prev.id + '">‹ ' + esc(prev.code) + '</button>' +
+        (p.featured ? '<a class="sbtn hot" href="' + p.featured + '" data-closedeep>See it in 3D</a>' : '') +
+        '<button type="button" class="sbtn" data-deep="project" data-id="' + next.id + '">' + esc(next.code) + ' ›</button></div>');
     }
-    function openDeep(kind, i) {
-      if (kind === 'project') return openProject(+i);
+    var R = D.research;
+    function openDeep(kind, id) {
+      if (kind === 'project') return openProject(id);
       if (kind === 'research') return showDeep(R.tag, R.title,
         '<div style="font:500 clamp(22px,3vw,34px)/1.3 var(--mono);color:var(--accent)">' + esc(R.eq) + '</div><p class="tag" style="text-transform:none;letter-spacing:.02em">' + esc(R.note) + '</p>' +
         '<p class="sum">' + esc(R.text) + '</p>' + list(['ANSYS Fluent', 'Reacting flow', 'Heat transfer', 'Scramjet', 'RDE']));
       if (kind === 'experience') return showDeep('Experience · education', 'Flight log',
-        '<p class="sum">' + esc(D.mission) + '</p>' + D.experience.map(function (j) { return '<div><h4>' + esc(j.when) + '</h4><h3 style="font-size:20px">' + esc(j.role) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin:2px 0 8px">' + esc(j.org) + '</div><ul style="margin:0;padding-left:18px;display:grid;gap:4px">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
-        '<div><h4>How I work</h4><p>' + esc(D.howIWork) + '</p></div>' +
-        '<div><h4>Education</h4><p>' + esc(D.education.school) + ' · ' + esc(D.education.degree) + ' · GPA ' + esc(D.education.gpa) + ' / 4.0 · ' + esc(D.education.tags.join(', ')) + '</p></div>');
-      if (kind === 'more') return showDeep('Smaller projects', 'More from my classes',
-        '<dl class="dl">' + D.more.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>');
+        '<p class="sum">' + esc(D.mission) + '</p>' +
+        D.experience.map(function (j) { return '<div><h4>' + esc(j.when) + '</h4><h3 style="font-size:20px">' + esc(j.role) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin:2px 0 8px">' + esc(j.org) + '</div><ul style="margin:0;padding-left:18px;display:grid;gap:4px">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
+        '<div><h4>Education</h4><p>' + esc(E.school) + ' · ' + esc(E.degree) + ' · GPA ' + esc(E.gpa) + ' / 4.0 · ' + esc(E.tags.join(', ')) + '</p></div>' +
+        '<div><h4>Languages</h4><p>' + esc(D.languages) + '</p></div><div><h4>How I work</h4><p>' + esc(D.howIWork) + '</p></div>');
+      if (kind === 'more') return showDeep('Smaller projects', 'More from my classes', '<dl class="dl">' + D.more.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>');
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-deep]');
-      if (b) { openDeep(b.getAttribute('data-deep'), b.getAttribute('data-i')); return; }
-      var v = e.target.closest('[data-close3d]');
-      if (v) { emit('system:select', v.getAttribute('data-close3d')); deep.close(); }
+      if (b) { openDeep(b.getAttribute('data-deep'), b.getAttribute('data-id')); return; }
+      if (e.target.closest('[data-closedeep]')) deep.close();
     });
     $('deep-close').addEventListener('click', function () { deep.close(); });
     deep.addEventListener('click', function (e) { if (e.target === deep) deep.close(); });
-    $('contact-text').textContent = D.contactText;
-    $('email').textContent = D.email; $('email').href = 'mailto:' + D.email;
-    [['GitHub', D.links.github], ['LinkedIn', D.links.linkedin], ['Resume (PDF)', D.links.resume]].forEach(function (l) {
-      if (!l[1]) return;
-      var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0];
-      if (/^https?:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener'; }
-      $('links').appendChild(a);
-    });
-    $('copy').addEventListener('click', function () {
-      var b = this, done = function (m) { b.textContent = m; setTimeout(function () { b.textContent = 'Copy email'; }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(D.email).then(function () { done('Copied'); }, function () { done('Copy failed'); });
-      else done('Copy failed');
-    });
-    $('year').textContent = new Date().getFullYear();
 
-    /* ---------- nav + menu (sections and key projects) ---------- */
+    /* ---------- nav + menu ---------- */
     var sections = Array.prototype.slice.call(document.querySelectorAll('[data-wp]'));
-    var secLabel = ['Hero', 'Projects', 'Capabilities', 'Contact'];
-    $('nav').innerHTML = sections.map(function (s, i) { return '<a href="#' + s.id + '"><span>0' + (i + 1) + '</span>' + secLabel[i] + '</a>'; }).join('');
-    $('menu-sections').innerHTML = sections.map(function (s, i) { return '<a class="big" href="#' + s.id + '"><em>0' + (i + 1) + '</em>' + secLabel[i] + '</a>'; }).join('');
+    var W = D.waypoints;
+    $('nav').innerHTML = sections.map(function (s, i) { return i ? '<a href="#' + s.id + '"><span>0' + (i + 1) + '</span>' + W[i] + '</a>' : ''; }).join('');
+    $('menu-sections').innerHTML = sections.map(function (s, i) { return '<a class="big" href="#' + s.id + '"><em>0' + (i + 1) + '</em>' + W[i] + '</a>'; }).join('');
+    // Key projects: the 3D ones fly to their scene, the rest open their details
     $('menu-projects').innerHTML = D.projects.filter(function (p) { return p.featured; }).map(function (p) {
-      return '<button type="button" class="mlink small" data-p="' + p.id + '"><em>' + esc(p.code) + '</em>' + esc(p.title) + '</button>';
+      var inner = '<em>' + esc(p.code) + '</em>' + esc(p.title);
+      return p.featured.charAt(0) === '#' ? '<a class="small" href="' + p.featured + '">' + inner + '</a>'
+        : '<a class="small" href="#windtunnel" data-deep="project" data-id="' + p.id + '">' + inner + '</a>';
     }).join('');
     $('menu-foot').textContent = D.location + ' · ' + D.email;
     var menu = $('menu'), menuBtn = $('menu-btn');
@@ -804,17 +767,9 @@
     menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
     $('menu-close').addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-    menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
-      var b = e.target.closest('[data-p]');
-      if (b) {
-        var idx = D.projects.map(function (x) { return x.id; }).indexOf(b.getAttribute('data-p'));
-        setMenu(false);
-        setTimeout(function () { openProject(idx); }, 350);
-      }
-    });
+    menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; setMenu(false); if (a.hasAttribute('data-deep')) e.preventDefault(); });
 
-    /* ---------- header + telemetry + waypoints ---------- */
+    /* ---------- header, telemetry, waypoints ---------- */
     var header = $('header'), bar = $('tel-bar'), pct = $('tel-pct');
     function onScroll() {
       header.classList.toggle('scrolled', window.scrollY > 30);
@@ -824,38 +779,32 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     var flapped = {};
+    document.querySelectorAll('h2[data-flap]').forEach(function (h) { h.setAttribute('aria-label', h.textContent); });
     function setWP(i) {
-      $('tel-wp').textContent = '0' + (i + 1);
-      $('tel-name').textContent = '· ' + secLabel[i];
-      document.querySelectorAll('#nav a').forEach(function (a, k) { a.classList.toggle('active', k === i); });
+      $('tel-wp').textContent = '0' + (i + 1); $('tel-name').textContent = '· ' + W[i];
+      document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + sections[i].id); });
       emit('waypoint', i);
       var h = sections[i].querySelector('h2[data-flap]');
-      if (h && !flapped[i]) { flapped[i] = true; flap(h, h.getAttribute('aria-label') || h.textContent, 0.9); }
+      if (h && !flapped[i]) { flapped[i] = true; flap(h, h.getAttribute('aria-label'), 0.9); }
     }
-    document.querySelectorAll('h2[data-flap]').forEach(function (h) { h.setAttribute('aria-label', h.textContent); });
-    if (hasGSAP) {
-      sections.forEach(function (s, i) {
-        ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setWP(i); } });
-      });
-    } else if ('IntersectionObserver' in window) {
+    if (hasGSAP) sections.forEach(function (s, i) { ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setWP(i); } }); });
+    else if ('IntersectionObserver' in window) {
       var spy = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) setWP(sections.indexOf(x.target)); }); }, { rootMargin: '-45% 0px -50% 0px' });
       sections.forEach(function (s) { spy.observe(s); });
     }
-
-    /* ---------- reveals ---------- */
     if ('IntersectionObserver' in window) {
       var rev = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rev.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
     } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 
-    /* ---------- preloader -> intro ---------- */
-    var loader = $('loader'), lbar = $('loader-bar'), started = performance.now(), finished = false;
-    function step(id, txt, w) { $(id).textContent = txt; lbar.style.width = w + '%'; }
-    step('ld-1', 'OK', 34);
-    window.addEventListener('hangar:progress', function (e) { if (e.detail >= 2) step('ld-2', 'OK', 67); });
+    /* ---------- flight loading -> intro ---------- */
+    var loader = $('loader'), lbar = $('loader-bar'), lpct = $('ld-pct'), started = performance.now(), finished = false;
+    function step(id, w) { $(id).textContent = 'OK'; lbar.style.width = w + '%'; lpct.textContent = w + '%'; }
+    step('ld-1', 34);
+    window.addEventListener('hangar:progress', function (e) { if (e.detail >= 2) step('ld-2', 67); });
     function finish(ok) {
       if (finished) return; finished = true;
-      step('ld-3', ok ? 'OK' : 'STATIC', 100);
+      $('ld-3').textContent = ok ? 'OK' : 'STATIC'; lbar.style.width = '100%'; lpct.textContent = '100%';
       setTimeout(function () {
         loader.classList.add('done');
         flap(nameEls[0], D.name[0], 1.0);
@@ -866,23 +815,15 @@
     }
     window.addEventListener('hangar:ready', function () { finish(true); });
     window.addEventListener('hangar:failed', function () { finish(false); });
-    setTimeout(function () { finish(!root.classList.contains('no-webgl')); }, 4000);   // never block the page
+    setTimeout(function () { finish(!root.classList.contains('no-webgl')); }, 5000);
     if (reduce) finish(true);
     var skip = $('skip-intro');
     window.addEventListener('intro:playing', function () { skip.classList.add('show'); });
     window.addEventListener('intro:done', function () { skip.classList.remove('show'); });
     skip.addEventListener('click', function () { emit('intro:skip'); });
 
-    /* ---------- 3D control buttons (the 3D module also listens) ---------- */
-    document.querySelectorAll('.sys-controls [data-system]').forEach(function (b) {
-      b.addEventListener('click', function () { emit('system:select', b.getAttribute('data-system')); });
-    });
-    window.addEventListener('system:changed', function (e) {
-      document.querySelectorAll('.sys-controls [data-system]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-system') === e.detail ? 'true' : 'false'); });
-    });
-    document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) {
-      b.addEventListener('click', function () { emit('view:toggle', b.getAttribute('data-view')); });
-    });
+    /* ---------- 3D view buttons ---------- */
+    document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) { b.addEventListener('click', function () { emit('view:toggle', b.getAttribute('data-view')); }); });
     window.addEventListener('view:changed', function (e) {
       document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) { b.setAttribute('aria-pressed', e.detail[b.getAttribute('data-view')] ? 'true' : 'false'); });
     });
@@ -890,10 +831,10 @@
   </script>
 
   <!-- =======================================================================
-       3D: procedural propulsion assemblies (or your own .glb), camera on a
-       spline rail driven by ScrollTrigger, mouse parallax, wireframe and
-       exploded CAD views with 3D-projected callout pins, and an intro.
-       Falls back to a static backdrop if WebGL or the CDN isn't available.
+       3D FLIGHT: private jet -> inside its engine -> two-stage turbine ->
+       hydrogen fuel cell aircraft + casing lever -> ramjet projectile ->
+       wind tunnel. Camera on a spline rail driven by ScrollTrigger.
+       All models are procedural schematics.
        ======================================================================= -->
   <script type="importmap">
   { "imports": {
@@ -909,7 +850,6 @@
     !!(navigator.connection && navigator.connection.saveData) || matchMedia('(max-width: 640px)').matches;
   const emit = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
   const fail = () => { root.classList.add('no-webgl'); emit('hangar:failed'); };
-
   start().catch(err => { console.warn(err); fail(); });
 
   async function start() {
@@ -919,45 +859,60 @@
     /* ---------------- renderer, scene, lights ---------------- */
     const canvas = document.getElementById('gl');
     let renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance' }); }
-    catch (e) { fail(); return; }
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance' }); } catch (e) { fail(); return; }
     renderer.setPixelRatio(lowPower ? 1 : Math.min(devicePixelRatio, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
-
     const css = n => getComputedStyle(root).getPropertyValue(n).trim();
     const COL = { bg: new THREE.Color(css('--bg')), text: new THREE.Color(css('--text')), accent: new THREE.Color(css('--accent')), accent2: new THREE.Color(css('--accent-2')), warm: new THREE.Color(css('--warm')) };
     renderer.setClearColor(COL.bg, 1);
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(COL.bg, 14, 42);
+    scene.fog = new THREE.Fog(COL.bg, 25, 110);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x050608, 0.35));
-    const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(6, 9, 7); scene.add(key);
-    const rimA = new THREE.DirectionalLight(COL.accent, 2.6); rimA.position.set(-7, 3, -8); scene.add(rimA);     // cyan rim light
-    const rimB = new THREE.DirectionalLight(COL.accent2, 1.2); rimB.position.set(8, -2, -6); scene.add(rimB);
-    const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, 0.1, 160);
+    scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x050608, 0.4));
+    const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(30, 40, 30); scene.add(key);
+    const rimA = new THREE.DirectionalLight(COL.accent, 2.4); rimA.position.set(-30, 10, -30); scene.add(rimA);
+    const rimB = new THREE.DirectionalLight(COL.accent2, 1.0); rimB.position.set(30, -10, -20); scene.add(rimB);
+    const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.03, 400);
+    // soft shadows from the key light (it follows the camera's target, see the render loop)
+    if (!lowPower) {
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+      Object.assign(key.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140 });
+      key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03; scene.add(key.target);
+    }
+    // bloom for lights, flames and glows (skipped on low-power devices)
+    let composer = null;
+    if (!lowPower) {
+      try {
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+          import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
+          import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.4, 0.97));
+        composer.addPass(new OutputPass());
+      } catch (e) { composer = null; }
+    }
     emit('hangar:progress', 1);
 
-    // dark studio floor with a faint CAD grid
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x07080b, roughness: 0.75, metalness: 0.25, envMapIntensity: 0.08 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.y = -3.2; scene.add(floor);
-    const grid = new THREE.GridHelper(80, 80, COL.accent, COL.accent);
-    grid.material.transparent = true; grid.material.opacity = 0.05; grid.position.y = -3.19; scene.add(grid);
-
     /* ---------------- materials + helpers ---------------- */
+    const std = (color, metalness, roughness, extra) => Object.assign(new THREE.MeshStandardMaterial({ color, metalness, roughness }), extra || {});
+    // glossy aircraft paint: clear coat over a slightly metallic base
+    const phys = (color, extra) => Object.assign(new THREE.MeshPhysicalMaterial({ color, metalness: 0.15, roughness: 0.42, clearcoat: 0.8, clearcoatRoughness: 0.1, envMapIntensity: 0.7 }), extra || {});
     const M = {
-      titanium: new THREE.MeshStandardMaterial({ color: 0xc9d1d9, metalness: 0.95, roughness: 0.22 }),
-      graphite: new THREE.MeshStandardMaterial({ color: 0x2a2f38, metalness: 0.8, roughness: 0.35 }),
-      dark: new THREE.MeshStandardMaterial({ color: 0x14171d, metalness: 0.75, roughness: 0.45 }),
-      copper: new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.95, roughness: 0.28 }),
-      ghost: new THREE.MeshStandardMaterial({ color: 0x9fb3c8, metalness: 0.5, roughness: 0.3, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })
+      paint: phys(0xf3f5f8, { side: THREE.DoubleSide }), skin: phys(0xffffff), tail: phys(0x16243a, { side: THREE.DoubleSide }), titanium: std(0xc9d1d9, 0.95, 0.22), graphite: std(0x2a2f38, 0.8, 0.35),
+      dark: std(0x14171d, 0.75, 0.45), glass: std(0x0b1220, 0.9, 0.06), printed: std(0x3a3f48, 0.35, 0.55),
+      copper: std(0xb87333, 0.95, 0.28), plate: std(0x1c2230, 0.6, 0.4, { emissive: new THREE.Color(0x0e3340), emissiveIntensity: 0.6 }),
+      ghost: std(0x9fb3c8, 0.5, 0.3, { transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }),
+      nacelle: phys(0xf3f5f8, { side: THREE.DoubleSide }), cowl: std(0x2a2f38, 0.8, 0.35, { side: THREE.DoubleSide }), fuselageFC: std(0xe9edf1, 0.35, 0.28, { side: THREE.DoubleSide })
     };
-    Object.values(M).forEach(m => { m.userData.baseOpacity = m.opacity; m.transparent = true; });
+    Object.values(M).forEach(m => { m.userData.base = m.opacity; m.transparent = true; });
+    const glowMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     const wireMat = new THREE.MeshBasicMaterial({ color: COL.accent, wireframe: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
     const q = n => Math.max(60, Math.round(n * (lowPower ? 0.45 : 1)));
-    const V2 = (x, y) => new THREE.Vector2(x, y);
+    const V2 = (x, y) => new THREE.Vector2(x, y), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
     const dot = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 64;
       const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -973,330 +928,551 @@
     }
     const setCol = (a, i, c, k) => { a[i * 3] = c.r * k; a[i * 3 + 1] = c.g * k; a[i * 3 + 2] = c.b * k; };
     const anchor = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
-    // a "part" is a group that slides along `dir` when the view explodes
-    function part(sys, dir) { const g = new THREE.Group(); g.userData.dir = new THREE.Vector3(...dir); sys.parts.push(g); return g; }
-    // cyan wireframe twin for every mesh (instanced meshes keep their instances)
+    // a group whose local y axis points along world/parent +x (for lathes and blade rows)
+    const axisX = () => { const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; return g; };
+
+    // NACA 4-digit outline, closed loop [x, y] with x in 0..1 from the leading edge
+    function naca(m, p, t, n = 40) {
+      const up = [], lo = [];
+      for (let i = 0; i <= n; i++) {
+        const x = (1 - Math.cos(Math.PI * i / n)) / 2;
+        const yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1015 * x ** 4);
+        let yc = 0, dy = 0;
+        if (m > 0) { if (x < p) { yc = m / (p * p) * (2 * p * x - x * x); dy = 2 * m / (p * p) * (p - x); } else { yc = m / ((1 - p) ** 2) * ((1 - 2 * p) + 2 * p * x - x * x); dy = 2 * m / ((1 - p) ** 2) * (p - x); } }
+        const th = Math.atan(dy);
+        up.push([x - yt * Math.sin(th), yc + yt * Math.cos(th)]); lo.push([x + yt * Math.sin(th), yc - yt * Math.cos(th)]);
+      }
+      return up.reverse().concat(lo.slice(1, -1));
+    }
+    // loft through closed sections (arrays of Vector3 with the same count), capped at both ends
+    function loft(sections) {
+      const n = sections[0].length, pos = [], idx = [];
+      sections.forEach(s => s.forEach(v => pos.push(v.x, v.y, v.z)));
+      for (let k = 0; k < sections.length - 1; k++) for (let i = 0; i < n; i++) {
+        const a = k * n + i, b = k * n + (i + 1) % n, c = (k + 1) * n + i, d = (k + 1) * n + (i + 1) % n;
+        idx.push(a, b, d, a, d, c);
+      }
+      [0, sections.length - 1].forEach(k => { const c0 = pos.length / 3; const ctr = sections[k].reduce((s, v) => s.add(v), V3(0, 0, 0)).multiplyScalar(1 / n); pos.push(ctr.x, ctr.y, ctr.z); for (let i = 0; i < n; i++) idx.push(c0, k * n + i, k * n + (i + 1) % n); });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+    }
+    // wing-type section: leading edge at (x, y, z), chord along -x, thickness along y (or z for fins)
+    function section(af, x, y, z, chord, vertical) { return af.map(([u, v]) => vertical ? V3(x - u * chord, y, z + v * chord) : V3(x - u * chord, y + v * chord, z)); }
+    // a row of twisted blades around the local y axis (radial = x, axial = y)
+    // each blade is a lofted cambered airfoil: tapered and twisted from hub to tip
+    const BLADE_AF = naca(0.06, 0.4, 0.1, 12);
+    function bladeRow(n, y, rHub, rTip, chord, stagger, twist, mat) {
+      const span = rTip - rHub, secs = [];
+      for (let j = 0; j <= 5; j++) {
+        const s = j / 5, r = rHub + span * s, c = chord * (1 - 0.25 * s), a = stagger + twist * s;
+        secs.push(BLADE_AF.map(([u, w]) => { const yy = (u - 0.45) * c, zz = w * c; return V3(r, yy * Math.cos(a) - zz * Math.sin(a), yy * Math.sin(a) + zz * Math.cos(a)); }));
+      }
+      const geo = loft(secs);
+      const im = new THREE.InstancedMesh(geo, mat, n), m4 = new THREE.Matrix4();
+      for (let i = 0; i < n; i++) { m4.makeRotationY(i / n * Math.PI * 2); m4.setPosition(0, y, 0); im.setMatrixAt(i, m4); }
+      return im;
+    }
     function addWire(obj) {
       const list = [];
       obj.traverse(m => { if ((m.isMesh || m.isInstancedMesh) && !m.userData.noWire && !m.userData.isWire) list.push(m); });
       list.forEach(m => {
         const w = m.isInstancedMesh ? new THREE.InstancedMesh(m.geometry, wireMat, m.count) : new THREE.Mesh(m.geometry, wireMat);
-        if (m.isInstancedMesh) { w.instanceMatrix.copy(m.instanceMatrix); }
+        if (m.isInstancedMesh) w.instanceMatrix.copy(m.instanceMatrix);
         w.userData.isWire = true; w.renderOrder = 2; m.add(w);
       });
     }
+    const pinSets = {};       // waypoint name -> [[anchor, label], ...]
+    const updaters = [];      // functions(dt, t, s)
 
     /* ======================================================================
-       SYSTEM 1: two-stage axial turbine (N1, R1, N2, R2) on a hub
+       1. WIDEBODY AIRLINER (nose +x), inspired by the current long-range
+          twin class, not a copy of any aircraft. Detailed engine on the
+          left wing (+z side) for the fly-in.
        ====================================================================== */
-    function buildTurbine() {
-      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
-      const axial = m => { m.rotation.z = Math.PI / 2; return m; };
-      const hub = part(sys, [0, 0, 0]); sys.g.add(hub);
-      hub.add(axial(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 4.2, 72), M.dark)));
-      const nose = part(sys, [-2.0, 0, 0]); sys.g.add(nose);
-      const cone = axial(new THREE.Mesh(new THREE.ConeGeometry(1, 1.5, 72), M.titanium)); cone.position.x = -2.85; nose.add(cone);
-      const tail = part(sys, [2.2, 0, 0]); sys.g.add(tail);
-      const shaft = axial(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 2.4, 32), M.titanium)); shaft.position.x = 3.3; tail.add(shaft);
-      const casing = part(sys, [0, 2.6, -0.6]); sys.g.add(casing);
-      casing.add(axial(new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 4.2, 96, 1, true, Math.PI / 2, Math.PI), M.ghost)));
-      [-2.1, 0, 2.1].forEach(x => { const r = new THREE.Mesh(new THREE.TorusGeometry(2.15, x === 0 ? 0.015 : 0.035, 10, 160), M.titanium); r.rotation.y = Math.PI / 2; r.position.x = x; casing.add(r); });
-      function bladeGeo(stagger, twist) {
-        const geo = new THREE.BoxGeometry(0.6, 1.0, 0.06, 1, 10, 1); geo.translate(0, 1.5, 0);
-        const p = geo.attributes.position, v = new THREE.Vector3();
-        for (let i = 0; i < p.count; i++) {
-          v.fromBufferAttribute(p, i);
-          const s = v.y - 1, a = stagger + twist * s, x = v.x, z = v.z * (1.4 - 0.6 * s);
-          p.setXYZ(i, x * Math.cos(a) - z * Math.sin(a), v.y, x * Math.sin(a) + z * Math.cos(a));
+    const jet = new THREE.Group(); scene.add(jet);
+    const ENGK = 1.35;                        // engine scale (internals are modeled at radius 0.5)
+    const ENG = V3(0.2, -1.95, 5.2);          // engine center (airliner coords)
+
+    // paint: panel seams, window row, doors, grey belly, cockpit mask and a cyan/navy cheatline
+    function skinTexture(rows) {
+      const S = 2048, c = document.createElement('canvas'); c.width = S; c.height = S;
+      const g = c.getContext('2d'), X = u => u * S, Y = v => (1 - v) * S;
+      g.fillStyle = '#f3f5f8'; g.fillRect(0, 0, S, S);
+      g.fillStyle = '#d6dbe2'; g.fillRect(X(0.16), Y(0.86), X(0.18), Y(0.1) - Y(0.86));           // belly
+      g.strokeStyle = 'rgba(80, 92, 110, .22)'; g.lineWidth = 2;
+      for (let v = 0.04; v < 0.97; v += 0.032) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(S, Y(v)); g.stroke(); }
+      for (const u of [0.08, 0.42, 0.58, 0.92]) { g.beginPath(); g.moveTo(X(u), Y(0.95)); g.lineTo(X(u), Y(0.05)); g.stroke(); }
+      for (const [a, b, col] of [[0.014, 0.03, '#1b2a40'], [0.03, 0.036, '#7FE3FF'], [0.47, 0.486, '#1b2a40'], [0.464, 0.47, '#7FE3FF']]) { g.fillStyle = col; g.fillRect(X(a), Y(rows.cheat[1]), X(b) - X(a), Y(rows.cheat[0]) - Y(rows.cheat[1])); }
+      g.fillStyle = '#0c1420';
+      for (const u of [0.974, 0.526]) for (let v = rows.win[0]; v <= rows.win[1]; v += rows.win[2]) {
+        const w = S * 0.0062, h = S * 0.0068; g.beginPath(); g.roundRect ? g.roundRect(X(u) - w / 2, Y(v) - h / 2, w, h, 4) : g.rect(X(u) - w / 2, Y(v) - h / 2, w, h); g.fill();
+      }
+      g.strokeStyle = 'rgba(70, 80, 95, .7)'; g.lineWidth = 3;
+      for (const u of [0.966, 0.534]) for (const v of rows.doors) g.strokeRect(X(u) - S * 0.012, Y(v + 0.012), S * 0.024, S * 0.024);
+      if (rows.mask) { g.fillStyle = '#0a0f17'; g.beginPath(); g.ellipse(X(0.75), Y(rows.mask), X(0.2), S * 0.016, 0, 0, Math.PI * 2); g.fill(); }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tex;
+    }
+    M.skin.map = skinTexture({ cheat: [0.1, 0.88], win: [0.22, 0.82, 0.0105], doors: [0.86, 0.6, 0.27], mask: 0.925 });
+    M.skin.needsUpdate = true;
+    {
+      // fuselage: lathe from tail (y=0) to nose (y=22)
+      const prof = [];
+      for (let y = 0; y <= 22.0001; y += 0.1) {
+        const r = y < 4.2 ? 0.3 + 1.0 * Math.sin(y / 4.2 * Math.PI / 2) : y < 18.6 ? 1.3 : 1.3 * Math.pow(Math.max(0.0003, 1 - Math.pow((y - 18.6) / 3.4, 2)), 0.55);
+        prof.push(V2(r, y));
+      }
+      prof.push(V2(0, 22));
+      const fus = axisX(); fus.position.x = -11; jet.add(fus);
+      fus.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 96), M.skin));
+      // belly fairing
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), M.paint); belly.scale.set(5.2, 0.75, 1.45); belly.position.set(0.8, -0.95, 0); jet.add(belly);
+      // wing: root, kink and tip stations, then a curved sharklet
+      const W = [[1.2, 3.0, 6.0, -0.9], [5.2, 0.6, 3.9, -0.55], [14.4, -5.0, 1.4, 0.25]];   // [z, LE x, chord, y]
+      const at = z => { const k = z < W[1][0] ? 0 : 1, a = W[k], b = W[k + 1], f = Math.min(1, Math.max(0, (z - a[0]) / (b[0] - a[0]))); return [a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, a[3] + (b[3] - a[3]) * f]; };
+      const af = naca(0.03, 0.4, 0.12, 30);
+      for (const s of [1, -1]) {
+        jet.add(new THREE.Mesh(loft(W.map(([z, x, c, y]) => section(af, x, y, s * z, c))), M.paint));
+        jet.add(new THREE.Mesh(loft([section(af, -5.0, 0.25, s * 14.4, 1.4), section(af, -5.5, 0.6, s * 14.75, 1.0), section(af, -6.05, 1.45, s * 14.95, 0.6), section(af, -6.55, 2.2, s * 15.0, 0.3)]), M.paint));
+        // flap-track fairings under the trailing edge
+        for (const z of [3.4, 7.2, 10.0, 12.2]) {
+          const [x, c, y] = at(z), ft = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 1.3, 4, 12), M.paint);
+          ft.rotation.z = Math.PI / 2; ft.position.set(x - c + 0.35, y - 0.2, s * z); jet.add(ft);
         }
-        geo.computeVertexNormals(); return geo;
+        // navigation lights + strobes at the tips, red on the left (+z), green on the right
+        const nav = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), new THREE.MeshBasicMaterial({ color: s > 0 ? 0xff3030 : 0x30ff70, toneMapped: false }));
+        nav.position.set(-4.95, 0.28, s * 14.42); nav.userData.noWire = true; jet.add(nav);
+        const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+        strobe.position.set(-5.3, 0.3, s * 14.5); strobe.userData.noWire = true; jet.add(strobe);
+        updaters.push((dt, t) => { strobe.visible = (t % 1.3) < 0.06 || ((t - 0.15) % 1.3 + 1.3) % 1.3 < 0.06; });
       }
-      const rows = [];
-      function row(n, x, stagger, twist, mat, dir, spin) {
-        const grp = part(sys, dir); sys.g.add(grp);
-        const spinner = new THREE.Group(); grp.add(spinner);
-        const im = new THREE.InstancedMesh(bladeGeo(stagger, twist), mat, n), m4 = new THREE.Matrix4();
-        for (let i = 0; i < n; i++) { m4.makeRotationX(i / n * Math.PI * 2); m4.setPosition(x, 0, 0); im.setMatrixAt(i, m4); }
-        spinner.add(im); rows.push({ spinner, spin });
-        return grp;
+      // conventional tail: navy fin, horizontal stabilizer with dihedral
+      const afS = naca(0, 0, 0.1, 24);
+      jet.add(new THREE.Mesh(loft([section(afS, -6.6, 0.9, 0, 4.8, true), section(afS, -9.2, 4.5, 0, 2.9, true), section(afS, -10.6, 7.0, 0, 1.8, true)]), M.tail));
+      for (const s of [1, -1]) jet.add(new THREE.Mesh(loft([section(afS, -8.0, 0.55, s * 0.55, 3.4), section(afS, -11.0, 1.0, s * 6.2, 1.2)]), M.paint));
+      // red beacons top and bottom, white tail light
+      const beacons = [V3(1.2, 1.33, 0), V3(-1.5, -1.36, 0)].map(p => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff2020, toneMapped: false })); b.position.copy(p); b.userData.noWire = true; jet.add(b); return b; });
+      const tailLight = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); tailLight.position.set(-11.02, 0.32, 0); tailLight.userData.noWire = true; jet.add(tailLight);
+      updaters.push((dt, t) => { const on = (t % 1.1) < 0.12; beacons.forEach(b => { b.visible = on; }); });
+      // antennas
+      for (const [x, y, flip] of [[4.0, 1.3, 1], [-3.0, 1.31, 1], [2.0, -1.28, -1]]) { const a = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.28, 0.03), M.graphite); a.position.set(x, y + flip * 0.12, 0); a.rotation.z = flip * -0.35; jet.add(a); }
+
+      // nacelles under the wing, with pylons, inlet lips and exhaust nozzles
+      const nacProf = [];
+      for (let y = -1.6; y <= 1.6001; y += 0.05) { const f = (y + 1.6) / 3.2; nacProf.push(V2(0.5 + 0.17 * Math.sin(Math.PI * Math.min(1, f * 1.12)) - 0.03 * f, y)); }
+      for (let y = 1.6; y >= -1.6001; y -= 0.05) nacProf.push(V2(y < -1.2 ? 0.5 - (-(y) - 1.2) * 0.25 : 0.5, y));
+      for (const s of [1, -1]) {
+        const ng = new THREE.Group(); ng.position.set(ENG.x, ENG.y, s * ENG.z); ng.scale.setScalar(ENGK); jet.add(ng);
+        const n = axisX(); ng.add(n);
+        n.add(new THREE.Mesh(new THREE.LatheGeometry(nacProf, 80), s > 0 ? M.nacelle : M.paint));
+        const lip = new THREE.Mesh(new THREE.TorusGeometry(0.535, 0.04, 12, 80), M.titanium); lip.rotation.x = Math.PI / 2; lip.position.y = 1.6; n.add(lip);
+        const noz = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.025, 10, 64), M.titanium); noz.rotation.x = Math.PI / 2; noz.position.y = -1.6; n.add(noz);
+        const [wx, , wy] = at(s * 0 + ENG.z);
+        jet.add(new THREE.Mesh(loft([section(afS, ENG.x + 2.0, ENG.y + 0.62 * ENGK, s * ENG.z, 3.9, true), section(afS, wx - 0.2, wy - 0.05, s * ENG.z, 4.6, true)]), M.paint));
+        if (s < 0) {   // the other engine: fan, spinner and exhaust cone, spinning
+          const spin = new THREE.Group(); n.add(spin);
+          spin.add(bladeRow(22, 1.3, 0.16, 0.5, 0.26, 0.95, 0.55, M.titanium));
+          const sp = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.4, 32), M.titanium); sp.position.y = 1.52; spin.add(sp);
+          const ec = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 32), M.graphite); ec.rotation.x = Math.PI; ec.position.y = -1.85; n.add(ec);
+          updaters.push(dt => { spin.rotation.y += dt * 9; });
+        }
       }
-      const n1 = row(24, -1.35, -0.85, -0.25, M.graphite, [-1.4, 0, 0], 0);
-      const r1 = row(33, -0.45, 0.75, 0.35, M.titanium, [-0.55, 0, 0], 1);
-      const n2 = row(24, 0.45, -0.85, -0.25, M.graphite, [0.55, 0, 0], 0);
-      const r2 = row(33, 1.35, 0.75, 0.35, M.titanium, [1.4, 0, 0], 1);
-      const P = D.systems.turbine.pins;
-      sys.pins = [[anchor(n1, -1.35, 2.0, 0.2), P[0]], [anchor(r1, -0.45, -1.9, 0.6), P[1]], [anchor(n2, 0.45, 1.95, 0.4), P[2]], [anchor(r2, 1.35, -1.6, 1.1), P[3]], [anchor(casing, 0.4, 2.15, -0.2), P[4]], [anchor(nose, -3.5, 0.2, 0), P[5]]];
-      sys.update = (dt) => rows.forEach(r => { if (r.spin) r.spinner.rotation.x += dt * 2.4; });
-      return sys;
+    }
+
+    /* ---------- the detailed engine inside the left nacelle (axis y = flight direction) ---------- */
+    const engHolder = new THREE.Group(); engHolder.position.copy(ENG); engHolder.scale.setScalar(ENGK); jet.add(engHolder);
+    const eng = axisX(); engHolder.add(eng);
+    const spool = new THREE.Group(); eng.add(spool);                       // everything that spins
+    const turbineRows = [];
+    {
+      // fan (wide-chord, swept) + spinner
+      const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.4, 32), M.titanium); spinner.position.y = 1.52; spool.add(spinner);
+      spool.add(bladeRow(22, 1.3, 0.16, 0.49, 0.26, 0.95, 0.55, M.titanium));
+      // splitter + core casing (see-through)
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.3, 2.0, 48, 1, true), M.ghost); core.position.y = 0.15; eng.add(core);
+      // booster + high-pressure compressor: rotors spin, stators stay; each rotor sits on a disc
+      for (let k = 0; k < 8; k++) {
+        const y = 1.05 - k * 0.11, tip = 0.3 - k * 0.01, rotor = k % 2 === 0;
+        const row = bladeRow(rotor ? 34 : 40, y, 0.19, tip, 0.065, rotor ? 0.8 : -0.8, rotor ? 0.3 : -0.2, rotor ? M.titanium : M.graphite);
+        (rotor ? spool : eng).add(row);
+        if (rotor) { const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 40), M.titanium); disc.position.y = y; spool.add(disc); }
+      }
+      // annular combustor with fuel nozzles and a flickering glow
+      const comb = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.035, 14, 48), M.copper); comb.rotation.x = Math.PI / 2; comb.scale.set(1, 1, 2.6); comb.position.y = 0.02; eng.add(comb);
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, nz = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6), M.titanium); nz.position.set(Math.cos(a) * 0.245, 0.14, Math.sin(a) * 0.245); eng.add(nz); }
+      const flame = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.022, 10, 48), glowMat(COL.warm)); flame.rotation.x = Math.PI / 2; flame.scale.set(1, 1, 2.6); flame.position.y = 0.02; flame.userData.noWire = true; eng.add(flame);
+      const fl = new THREE.PointLight(COL.warm, 1.2, 1.2, 1.5); fl.position.y = 0.02; eng.add(fl);
+      updaters.push((dt, t) => { fl.intensity = 1 + 0.4 * Math.sin(t * 19) + 0.3 * Math.sin(t * 7); flame.material.opacity = 0.6 + 0.3 * Math.sin(t * 23); });
+      // two-stage turbine (N1 R1 N2 R2), the part I designed in my project
+      [[-0.3, false], [-0.4, true], [-0.5, false], [-0.6, true]].forEach(([y, rotor]) => {
+        const g = new THREE.Group(); g.userData.y0 = y; g.position.y = y;
+        g.add(bladeRow(rotor ? 33 : 24, 0, 0.19, 0.3, 0.08, rotor ? 0.75 : -0.85, rotor ? 0.35 : -0.25, rotor ? M.titanium : M.graphite));
+        if (rotor) g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 40), M.titanium));
+        (rotor ? spool : eng).add(g); turbineRows.push(g);
+      });
+      // shaft, hub drum, exhaust cone
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.6, 16), M.titanium); shaft.position.y = 0.25; spool.add(shaft);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 1.95, 32, 1, true), M.dark); hub.position.y = 0.15; eng.add(hub);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.6, 32), M.graphite); cone.rotation.x = Math.PI; cone.position.y = -1.0; eng.add(cone);
+      updaters.push(dt => { spool.rotation.y += dt * 6; });
+      const T = D.pins.turbine;
+      pinSets.turbine = turbineRows.map((g, i) => [anchor(eng, 0.31, -0.3 - 0.1 * i, (i % 2 ? -1 : 1) * 0.05), T[i]]);
     }
 
     /* ======================================================================
-       SYSTEM 2: axisymmetric hydrogen ramjet, AE 403 geometry (m), scaled;
-       radius exaggerated 2.2x so the inside reads at this size
+       2. HYDROGEN FUEL CELL AIRCRAFT (generic) + casing lever
        ====================================================================== */
-    function buildRamjet() {
-      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
-      const S = 22, E = 2.2, L = x => x * S, Rr = r => r * S * E;
+    const FC = V3(36, 3, -26);
+    const fcPlane = new THREE.Group(); fcPlane.position.copy(FC); scene.add(fcPlane);
+    {
+      const prof = [];
+      for (let y = 0; y <= 10.0001; y += 0.2) { const r = y < 2.2 ? 0.2 + 0.55 * Math.sin(y / 2.2 * Math.PI / 2) : y < 8.6 ? 0.75 : 0.75 * Math.sqrt(Math.max(0.0004, 1 - Math.pow((y - 8.6) / 1.4, 2))); prof.push(V2(r, y)); }
+      prof.push(V2(0, 10));
+      const fus = axisX(); fus.position.x = -5; fcPlane.add(fus);
+      fus.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 56, 0, Math.PI * 1.5), M.fuselageFC));     // a quarter cut away
+      const af = naca(0.02, 0.4, 0.14);
+      fcPlane.add(new THREE.Mesh(loft([section(af, 1.0, 0.82, -7.4, 1.1), section(af, 1.35, 0.78, 0, 1.75), section(af, 1.0, 0.82, 7.4, 1.1)]), M.paint));
+      const afS = naca(0, 0, 0.1);
+      fcPlane.add(new THREE.Mesh(loft([section(afS, -3.3, 0.5, 0, 1.7, true), section(afS, -4.4, 2.3, 0, 1.0, true)]), M.paint));
+      for (const s of [1, -1]) fcPlane.add(new THREE.Mesh(loft([section(afS, -3.6, 0.55, 0, 1.2), section(afS, -4.1, 0.6, s * 2.6, 0.7)]), M.paint));
+      // electric motor nacelles with spinning props
+      const props = [];
+      for (const s of [1, -1]) {
+        const n = axisX(); n.position.set(1.0, 0.65, s * 2.7); fcPlane.add(n);
+        const np = []; for (let y = -0.9; y <= 0.9001; y += 0.1) np.push(V2(0.28 * Math.sqrt(Math.max(0.02, 1 - Math.pow(y / 0.95, 4))), y));
+        n.add(new THREE.Mesh(new THREE.LatheGeometry(np, 32), M.paint));
+        const prop = new THREE.Group(); prop.position.y = 1.0; n.add(prop); props.push(prop);
+        prop.add(new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.3, 24), M.titanium));
+        for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.12), M.dark); b.position.x = 0.5; const arm = new THREE.Group(); arm.rotation.y = i * Math.PI / 2; arm.add(b); prop.add(arm); }
+      }
+      updaters.push(dt => props.forEach(p => { p.rotation.y += dt * 22; }));
+      // fuel cell stack: plates, end plates, tie rods
+      const stack = new THREE.Group(); stack.position.set(0.3, -0.05, 0); fcPlane.add(stack);
+      const plateGeo = new THREE.BoxGeometry(0.035, 0.85, 0.75), plates = new THREE.InstancedMesh(plateGeo, M.plate, 30), m4 = new THREE.Matrix4();
+      for (let i = 0; i < 30; i++) { m4.makeTranslation(-0.9 + i * 0.062, 0, 0); plates.setMatrixAt(i, m4); }
+      stack.add(plates);
+      for (const x of [-0.97, 0.95]) { const ep = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.95, 0.85), M.titanium); ep.position.x = x; stack.add(ep); }
+      for (const [y, z] of [[0.4, 0.34], [-0.4, 0.34], [0.4, -0.34], [-0.4, -0.34]]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.0, 8), M.titanium); rod.rotation.z = Math.PI / 2; rod.position.set(0, y, z); stack.add(rod); }
+      const glowBox = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.9, 0.8), glowMat(COL.accent)); glowBox.material.opacity = 0.06; glowBox.userData.noWire = true; stack.add(glowBox);
+      // hydrogen tank
+      const tank = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.6, 8, 24), M.paint); tank.rotation.z = Math.PI / 2; tank.position.set(-2.4, -0.05, 0); fcPlane.add(tank);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.12, 32, 1, true), glowMat(COL.accent)); band.material.opacity = 0.7; band.rotation.z = Math.PI / 2; band.position.copy(tank.position); band.userData.noWire = true; fcPlane.add(band);
+      // power cables from the stack to the motors, with pulses running along them
+      const pulses = points(24, 0.14); fcPlane.add(pulses.obj);
+      const curves = [1, -1].map(s => new THREE.CatmullRomCurve3([V3(0.3, 0.45, 0), V3(0.7, 0.85, s * 0.3), V3(1.0, 0.85, s * 1.5), V3(1.3, 0.65, s * 2.7)]));
+      curves.forEach(c => { const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.018, 8), glowMat(COL.accent)); tube.material.opacity = 0.55; tube.userData.noWire = true; fcPlane.add(tube); });
+      const paths = curves.map(c => c.getSpacedPoints(120));            // precomputed points along each cable
+      updaters.push((dt, t) => {
+        for (let i = 0; i < 24; i++) { const pts = paths[i % 2], u = ((t * 0.45 + Math.floor(i / 2) / 12) % 1 + 1) % 1, v = pts[Math.min(120, Math.floor(u * 120))]; pulses.pos.set([v.x, v.y, v.z], i * 3); setCol(pulses.col, i, COL.accent, 0.9); }
+        pulses.geo.attributes.position.needsUpdate = true; pulses.geo.attributes.color.needsUpdate = true;
+        glowBox.material.opacity = 0.05 + 0.03 * Math.sin(t * 3);
+      });
+      const P = D.pins.fuelcell;
+      pinSets.fuelcell = [[anchor(fcPlane, 0.3, 0.5, 0.35), P[0]], [anchor(fcPlane, -2.4, 0.45, 0.2), P[1]], [anchor(fcPlane, 1.0, 0.95, 2.7), P[2]]];
+    }
+    // casing lever, modeled on Manuel's 3D-printed replica (topology-optimized shape)
+    const lever = new THREE.Group(); lever.position.copy(FC).add(V3(0, -2.3, 4.2)); scene.add(lever);   // centered in front of the aircraft
+    {
+      const L = new THREE.Group(); L.scale.setScalar(0.32); L.position.x = -1.4; lever.add(L);
+      const ring = (ri, ro, h, seg) => { const g = new THREE.LatheGeometry([V2(ri, -h / 2), V2(ro, -h / 2), V2(ro, h / 2), V2(ri, h / 2), V2(ri, -h / 2)], seg); g.rotateX(Math.PI / 2); return new THREE.Mesh(g, M.printed); };
+      const small = ring(0.5, 1.0, 0.65, 10); L.add(small);                       // decagonal eye
+      const boss = ring(0.75, 1.3, 0.85, 6); boss.position.set(8.4, 0.15, 0); boss.rotation.z = 0.2; L.add(boss);   // hex boss
+      const strut = (pts, r) => L.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), 40, r, 10), M.printed));
+      strut([[0.9, 0, 0], [1.8, 0.05, 0.05], [2.6, 0, 0]], 0.36);                  // neck
+      strut([[2.4, 0, 0], [3.5, 1.2, 0.12], [5.4, 1.65, 0.18], [7.3, 1.45, 0.1], [8.6, 1.3, 0]], 0.27);      // upper frame
+      strut([[2.4, 0, 0], [3.5, -1.15, -0.12], [5.4, -1.6, -0.18], [7.3, -1.35, -0.1], [8.6, -1.05, 0]], 0.27); // lower frame
+      strut([[6.2, 1.55, 0.12], [6.5, 0.15, 0.02], [6.2, -1.5, -0.12]], 0.2);       // cross web left of the boss
+      strut([[6.5, 0.15, 0.02], [7.15, 0.15, 0]], 0.22);                             // web into the boss
+      strut([[8.0, 1.15, 0], [7.4, 1.5, 0.05]], 0.15);                               // small lattice struts
+      strut([[8.1, -0.85, 0], [7.5, -1.35, -0.05]], 0.15);
+      const halo = new THREE.Mesh(new THREE.RingGeometry(1.6, 1.64, 96), glowMat(COL.accent)); halo.material.opacity = 0.35; halo.rotation.x = Math.PI / 2; halo.position.y = -0.9; halo.userData.noWire = true; lever.add(halo);
+      updaters.push((dt, t) => { lever.rotation.y += dt * 0.35; lever.rotation.z = 0.25 + Math.sin(t * 0.5) * 0.08; lever.position.y = FC.y - 2.3 + Math.sin(t * 0.8) * 0.12; });
+      pinSets.fuelcell.push([anchor(L, 8.4, 1.4, 0), D.pins.fuelcell[3]]);
+    }
+
+    /* ======================================================================
+       3. RAMJET PROJECTILE (AE 403 geometry), cut open, with fins and flow
+       ====================================================================== */
+    const RJ = V3(70, -1, 6);
+    const missile = new THREE.Group(); missile.position.copy(RJ); scene.add(missile);
+    {
+      const S = 26, E = 1.1, L = x => x * S, Rr = r => r * S * E;
       const XL = 0.03125, XTH = 0.04767, XB = 0.125, XC = 0.20625, XN = 0.221875, XE = 0.253125, RC = 0.0162, RN = 0.0109375;
       const TC = Math.tan(17.5 * Math.PI / 180), TS = Math.tan(25.19 * Math.PI / 180);
       const rIn = x => x < 0 ? 0 : x < 0.04 ? x * TC : x < XTH ? 0.012613 : x < XB ? 0.012613 + (0.005625 - 0.012613) * (x - XTH) / (XB - XTH) : 0;
       const rOut = x => x < XC ? RC : x < XN ? RC + (RN - RC) * (x - XC) / (XN - XC) : x < XE ? RN + (RC - RN) * (x - XN) / (XE - XN) : RC + (x - XE) * 0.12;
       const speed = x => x < XTH ? 1 : x < XB ? 0.32 - 0.14 * (x - XTH) / (XB - XTH) : x < XC ? 0.18 + 0.1 * (x - XB) / (XC - XB) : x < XN ? 0.28 + 0.5 * (x - XC) / (XN - XC) : x < XE ? 0.78 + 0.8 * (x - XN) / (XE - XN) : 1.6;
-      // lathe axis is local y; turn it to world x
-      const axis = () => { const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.x = -L(0.13); return g; };
-      const body = part(sys, [-1.6, 0, 0]); sys.g.add(body); const bodyA = axis(); body.add(bodyA);
+      // the projectile flies toward -x here: flip so the spike leads
+      const body = axisX(); body.rotation.z = Math.PI / 2; body.position.x = L(0.13); missile.add(body);
       const cb = [V2(0, 0)];
       for (let x = 0.0005; x <= XB; x += 0.0015) cb.push(V2(Rr(rIn(x)), L(x)));
       cb.push(V2(Rr(0.005625), L(XB)), V2(0, L(XB)));
-      bodyA.add(new THREE.Mesh(new THREE.LatheGeometry(cb, 72), M.titanium));
-      const cowlP = part(sys, [0.6, 1.3, 0]); sys.g.add(cowlP); const cowlA = axis(); cowlP.add(cowlA);
+      body.add(new THREE.Mesh(new THREE.LatheGeometry(cb, 72), M.titanium));
       const cw = [];
       for (let x = XL; x <= XE + 1e-6; x += 0.0015) cw.push(V2(Rr(Math.min(rOut(x), RC)), L(x)));
-      cw.push(V2(Rr(RC + 0.0016), L(XE)), V2(Rr(RC + 0.0016), L(XL + 0.02)), V2(Rr(RC), L(XL)));
-      const cowlMat = M.graphite.clone(); cowlMat.side = THREE.DoubleSide; cowlMat.userData.baseOpacity = 1; M.cowl = cowlMat;   // joins the wireframe fade
-      cowlA.add(new THREE.Mesh(new THREE.LatheGeometry(cw, 96, 0, Math.PI * 1.5), cowlMat));
-      // shocks and flow (they ride with the assembled duct)
-      const flow = new THREE.Group(); sys.g.add(flow); const flowA = axis(); flow.add(flowA);
-      const xs = XL + 0.0035, coneGeo = new THREE.ConeGeometry(Rr(xs * TS), L(xs), 64, 1, true);
-      coneGeo.rotateX(Math.PI); coneGeo.translate(0, L(xs) / 2, 0);
-      const shock = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({ color: COL.accent, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
-      shock.userData.noWire = true; flowA.add(shock);
+      cw.push(V2(Rr(RC + 0.0018), L(XE)), V2(Rr(RC + 0.0018), L(XL + 0.02)), V2(Rr(RC), L(XL)));
+      body.add(new THREE.Mesh(new THREE.LatheGeometry(cw, 96, Math.PI * 0.5, Math.PI * 1.5), M.cowl));
+      // four tail fins
+      const finShape = new THREE.Shape(); finShape.moveTo(0, 0); finShape.lineTo(L(0.04), 0); finShape.lineTo(L(0.03), Rr(0.016)); finShape.lineTo(L(0.012), Rr(0.016)); finShape.closePath();
+      const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 0.035, bevelEnabled: false }); finGeo.translate(0, 0, -0.0175);
+      for (let k = 0; k < 4; k++) {
+        const a = Math.PI / 4 + k * Math.PI / 2; if (a > Math.PI * 1.45 && a < Math.PI * 2.05) continue;   // skip the fin in the cut-away quarter
+        const fin = new THREE.Mesh(finGeo, M.graphite); const holder = new THREE.Group(); holder.rotation.x = a; holder.position.x = -L(XE - 0.13) ; missile.add(holder);
+        fin.position.set(0, Rr(RC + 0.0017), 0); holder.add(fin);
+      }
+      const flow = new THREE.Group(); body.add(flow);
+      const xs = XL + 0.0035, cg = new THREE.ConeGeometry(Rr(xs * TS), L(xs), 64, 1, true); cg.rotateX(Math.PI); cg.translate(0, L(xs) / 2, 0);
+      const shock = new THREE.Mesh(cg, glowMat(COL.accent)); shock.material.opacity = 0.16; shock.userData.noWire = true; flow.add(shock);
       const xt = XTH + 0.004;
-      const term = new THREE.Mesh(new THREE.RingGeometry(Rr(rIn(xt)), Rr(RC), 64), new THREE.MeshBasicMaterial({ color: COL.text, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
-      term.rotation.x = -Math.PI / 2; term.userData.noWire = true; flowA.add(term);
-      const glow = new THREE.PointLight(COL.warm, 3, 3.4, 1.6); glow.position.set(0, L(0.16), 0); flowA.add(glow);
-      const N = q(1500), NI = Math.round(N * 0.72), Pt = points(N, 0.07); flowA.add(Pt.obj);
-      const st = [];
-      for (let i = 0; i < N; i++) st.push({ x: -0.04 + Math.random() * 0.33, e: Math.random(), r: 0.019 + Math.random() * 0.03, phi: i < NI ? Math.PI * (1.42 + Math.random() * 0.64) : Math.random() * Math.PI * 2 });
-      const P = D.systems.ramjet.pins;
-      sys.pins = [[anchor(bodyA, 0, L(0.02), Rr(0.006)), P[0]], [anchor(flowA, Rr(-0.007), L(0.025), Rr(0.009)), P[1]], [anchor(flowA, Rr(-0.011), L(xt), Rr(0.011)), P[2]], [anchor(flowA, Rr(-0.004), L(0.16), Rr(0.004)), P[3]], [anchor(cowlA, Rr(-0.012), L(XN), Rr(0.012)), P[4]]];
-      sys.flow = flow;
-      sys.update = (dt, t) => {
+      const term = new THREE.Mesh(new THREE.RingGeometry(Rr(rIn(xt)), Rr(RC), 64), glowMat(COL.text)); term.material.opacity = 0.35; term.rotation.x = -Math.PI / 2; term.userData.noWire = true; flow.add(term);
+      const glow = new THREE.PointLight(COL.warm, 3, 3.4, 1.6); glow.position.set(0, L(0.16), 0); flow.add(glow);
+      const N = q(1500), NI = Math.round(N * 0.7), Pt = points(N, 0.07); flow.add(Pt.obj);
+      const st = []; for (let i = 0; i < N; i++) st.push({ x: -0.04 + Math.random() * 0.36, e: Math.random(), r: 0.019 + Math.random() * 0.03, phi: i < NI ? Math.PI * (0.05 + Math.random() * 0.5) : Math.random() * Math.PI * 2 });
+      updaters.push((dt, t) => {
         term.position.y = L(xt + 0.0025 * Math.sin(t * 5.3));
         glow.intensity = 2.6 + Math.sin(t * 17) * 0.5 + Math.sin(t * 7.3) * 0.4;
         for (let i = 0; i < N; i++) {
           const p = st[i], duct = i < NI;
           p.x += (duct ? speed(p.x) : 1) * dt * 0.045;
-          if (p.x > 0.29) { p.x = -0.04 - Math.random() * 0.02; p.e = Math.random(); }
+          if (p.x > 0.32) { p.x = -0.04 - Math.random() * 0.02; p.e = Math.random(); }
           const r = duct ? rIn(p.x) + p.e * (rOut(p.x) - rIn(p.x)) : p.r;
           Pt.pos[i * 3] = Rr(r) * Math.sin(p.phi); Pt.pos[i * 3 + 1] = L(p.x); Pt.pos[i * 3 + 2] = Rr(r) * Math.cos(p.phi);
           const heat = p.x > XB ? Math.min(1, (p.x - XB) / 0.03) : 0;
           if (!duct) setCol(Pt.col, i, COL.text, 0.14);
-          else if (p.x > XB && p.e < 0.2) setCol(Pt.col, i, COL.accent, 0.4 + 0.5 * heat);       // cold H2 core
-          else if (p.x > XB && p.e < 0.6) setCol(Pt.col, i, COL.warm, 0.35 + 0.8 * heat);       // burning layer
-          else setCol(Pt.col, i, COL.accent, p.x < XTH ? 0.5 : 0.28);                          // air
+          else if (p.x > XB && p.e < 0.2) setCol(Pt.col, i, COL.accent, 0.4 + 0.5 * heat);
+          else if (p.x > XB && p.e < 0.6) setCol(Pt.col, i, COL.warm, 0.35 + 0.8 * heat);
+          else if (p.x > XE) setCol(Pt.col, i, COL.warm, 0.5);
+          else setCol(Pt.col, i, COL.accent, p.x < XTH ? 0.5 : 0.28);
         }
         Pt.geo.attributes.position.needsUpdate = true; Pt.geo.attributes.color.needsUpdate = true;
-      };
-      sys.g.scale.setScalar(1.05);
-      return sys;
+      });
+      const P = D.pins.ramjet;
+      pinSets.ramjet = [[anchor(flow, Rr(0.007), L(0.025), Rr(0.006)), P[0]], [anchor(flow, Rr(0.011), L(xt), Rr(0.009)), P[1]], [anchor(flow, Rr(0.004), L(0.16), Rr(0.004)), P[2]], [anchor(body, Rr(0.012), L(XN), Rr(0.011)), P[3]]];
     }
 
     /* ======================================================================
-       SYSTEM 3: liquid rocket engine with plume and shock diamonds
+       4. WIND TUNNEL: test section, contraction, NACA 4412 at 6 deg, smoke
        ====================================================================== */
-    function buildRocket() {
-      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
-      const axis = () => { const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.x = -3.0; return g; };
-      const rr = y => y < 1 ? 0.55 : y < 1.45 ? 0.55 + (0.25 - 0.55) * (0.5 - 0.5 * Math.cos(Math.PI * (y - 1) / 0.45)) : 0.25 + 0.47 * Math.sqrt((y - 1.45) / 1.05);
-      const shell = (y0, y1) => { const o = [], i2 = []; for (let y = y0; y <= y1 + 1e-6; y += 0.02) { o.push(V2(rr(y) + 0.05, y)); i2.unshift(V2(rr(y), y)); } return new THREE.LatheGeometry(o.concat(i2, [o[0]]), 80); };
-      const inj = part(sys, [-1.3, 0, 0]); sys.g.add(inj); const injA = axis(); inj.add(injA);
-      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.64, 0.16, 64), M.titanium); plate.position.y = -0.08; injA.add(plate);
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.6, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), M.graphite); dome.scale.y = 0.45; dome.rotation.x = Math.PI; dome.position.y = -0.16; injA.add(dome);
-      const ch = part(sys, [0, 0, 0]); sys.g.add(ch); const chA = axis(); ch.add(chA);
-      chA.add(new THREE.Mesh(shell(0, 1.56), M.copper));
-      const man = part(sys, [0, 1.1, 0]); sys.g.add(man); const manA = axis(); man.add(manA);
-      [0.35, 0.95].forEach(y => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 12, 96), M.titanium); t.rotation.x = Math.PI / 2; t.position.y = y; manA.add(t); });
-      const noz = part(sys, [1.4, 0, 0]); sys.g.add(noz); const nozA = axis(); noz.add(nozA);
-      nozA.add(new THREE.Mesh(shell(1.54, 2.5), M.graphite));
-      const plume = new THREE.Group(); sys.g.add(plume); const plA = axis(); plume.add(plA);
-      const flame = new THREE.PointLight(COL.warm, 4, 5, 1.6); flame.position.set(0, 2.7, 0); plA.add(flame);
-      const N = q(1700), Pt = points(N, 0.09); plA.add(Pt.obj);
-      const st = []; for (let i = 0; i < N; i++) st.push({ s: Math.random(), a: Math.random() * Math.PI * 2, f: Math.sqrt(Math.random()), v: 0.7 + Math.random() * 0.6 });
-      const Dm = points(5, 1.1); plA.add(Dm.obj);
-      for (let k = 0; k < 5; k++) { Dm.pos[k * 3 + 1] = 3.1 + k * 0.85; } Dm.geo.attributes.position.needsUpdate = true;
-      const P = D.systems.rocket.pins;
-      sys.pins = [[anchor(injA, 0, -0.1, 0.65), P[0]], [anchor(chA, 0, 0.6, 0.62), P[1]], [anchor(chA, 0, 1.45, 0.32), P[2]], [anchor(nozA, 0, 2.3, 0.7), P[3]], [anchor(plA, 0, 4.2, 0.4), P[4]]];
-      sys.flow = plume;
-      sys.update = (dt, t) => {
-        flame.intensity = 3.6 + Math.sin(t * 23) * 0.6 + Math.sin(t * 9.1) * 0.5;
+    const WT = V3(100, 0, -20);
+    const tunnel = new THREE.Group(); tunnel.position.copy(WT); scene.add(tunnel);
+    {
+      const box = (x, w) => [V3(x, -w, -w), V3(x, -w, w), V3(x, w, w), V3(x, w, -w)];
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 2.2, 2.2)), new THREE.LineBasicMaterial({ color: COL.accent, transparent: true, opacity: 0.6 }));
+      tunnel.add(edges);
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(6, 2.2, 2.2), std(0x7fe3ff, 0.1, 0.05, { transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false })); glass.userData.noWire = true; tunnel.add(glass);
+      tunnel.add(new THREE.Mesh(loft([box(-6.5, 2.4), box(-3, 1.1)]), M.ghost));
+      tunnel.add(new THREE.Mesh(loft([box(3, 1.1), box(7, 1.5)]), M.ghost));
+      [-6.5, -3, 3, 7].forEach((x, i) => { const w = [2.4, 1.1, 1.1, 1.5][i]; const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w * 2, w * 2)), edges.material); e.rotation.y = Math.PI / 2; e.position.x = x; tunnel.add(e); });
+      // wing on a turntable
+      const af = naca(0.04, 0.4, 0.12);
+      const wingM = new THREE.Mesh(loft([section(af, 0.65, 0, -1.08, 1.3), section(af, 0.65, 0, 1.08, 1.3)]), M.paint);
+      const wingG = new THREE.Group(); wingG.rotation.z = -6 * Math.PI / 180; wingG.add(wingM); tunnel.add(wingG);
+      const table = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.06, 48), M.graphite); table.position.y = -1.1; tunnel.add(table);
+      const sting = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 8), M.titanium); sting.position.y = -0.55; tunnel.add(sting);
+      // wake rake behind the wing
+      const rake = new THREE.Group(); rake.position.x = 1.7; tunnel.add(rake);
+      rake.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.6, 0.05), M.titanium)));
+      for (let i = 0; i < 13; i++) { const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 6), M.titanium); tube.rotation.z = Math.PI / 2; tube.position.set(-0.15, -0.75 + i * 0.125, 0); rake.add(tube); }
+      // smoke streamlines
+      const N = q(900), P = points(N, 0.05); tunnel.add(P.obj);
+      const st = []; for (let i = 0; i < N; i++) st.push({ x: -6 + Math.random() * 12, y0: (Math.random() * 2 - 1) * 0.95, z: (Math.random() * 2 - 1) * 0.95, v: 0.9 + Math.random() * 0.3 });
+      updaters.push(dt => {
         for (let i = 0; i < N; i++) {
-          const p = st[i];
-          p.s += dt * p.v * 0.55; if (p.s > 1) { p.s = 0; p.a = Math.random() * Math.PI * 2; p.f = Math.sqrt(Math.random()); }
-          const rad = (0.62 + p.s * 1.1) * p.f * (1 + 0.08 * Math.sin(t * 20 + i));
-          Pt.pos[i * 3] = rad * Math.cos(p.a); Pt.pos[i * 3 + 1] = 2.5 + p.s * 5.2; Pt.pos[i * 3 + 2] = rad * Math.sin(p.a);
-          setCol(Pt.col, i, p.s < 0.12 ? COL.text : p.s < 0.5 ? COL.warm : COL.accent, (1 - p.s) * (p.f < 0.5 ? 0.85 : 0.45));
+          const p = st[i], above = p.y0 >= 0, near = Math.exp(-(p.x * p.x) / 0.7) * Math.exp(-(p.y0 * p.y0) / 0.25);
+          p.x += dt * p.v * (above ? 1.8 + 1.1 * near : 1.8 - 0.5 * near); if (p.x > 6.5) p.x = -6.5;
+          const narrowK = p.x < -3 ? 1 + (-3 - p.x) / 3.5 * 1.15 : 1;              // wider in the contraction
+          const y = (p.y0 + (above ? 0.22 : -0.06) * near - 0.1 / (1 + Math.exp(-p.x * 2))) * narrowK;
+          P.pos[i * 3] = p.x; P.pos[i * 3 + 1] = y; P.pos[i * 3 + 2] = p.z * narrowK;
+          setCol(P.col, i, above ? COL.accent : COL.text, 0.25 + 0.6 * near);
         }
-        for (let k = 0; k < 5; k++) setCol(Dm.col, k, COL.text, (0.9 - k * 0.15) * (0.8 + 0.2 * Math.sin(t * 30 + k)));
-        Pt.geo.attributes.position.needsUpdate = true; Pt.geo.attributes.color.needsUpdate = true; Dm.geo.attributes.color.needsUpdate = true;
-      };
-      sys.g.scale.setScalar(0.92);
-      return sys;
-    }
-
-    /* ---------------- optional custom .glb / .gltf (PORTFOLIO_DATA.model.url) ---------------- */
-    async function buildCustom() {
-      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-      const gltf = await new GLTFLoader().loadAsync(D.model.url);
-      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
-      const model = gltf.scene, box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
-      model.position.sub(center); const holder = new THREE.Group(); holder.add(model); holder.scale.setScalar(6 / Math.max(size.x, size.y, size.z));
-      sys.g.add(holder);
-      // generic exploded view: every top-level child slides away from the center
-      model.children.slice().forEach(ch => {
-        const c = new THREE.Box3().setFromObject(ch).getCenter(new THREE.Vector3()), dir = c.lengthSq() > 1e-6 ? c.normalize().multiplyScalar(1.5) : new THREE.Vector3(0, 1, 0);
-        const g = new THREE.Group(); g.userData.dir = dir; model.add(g); g.add(ch); sys.parts.push(g);
+        P.geo.attributes.position.needsUpdate = true; P.geo.attributes.color.needsUpdate = true;
       });
-      return sys;
+      const T = D.pins.tunnel;
+      pinSets.tunnel = [[anchor(tunnel, 0.2, 0.15, 0.6), T[0]], [anchor(rake, 0, 0.8, 0), T[1]], [anchor(tunnel, -2.5, 1.1, 1.1), T[2]]];
     }
 
-    /* ---------------- assemble the systems ---------------- */
-    const systems = { turbine: buildTurbine(), ramjet: buildRamjet(), rocket: buildRocket() };
+    /* ---------------- space dust: drifting motes that stretch with camera speed ---------------- */
+    const dust = (() => {
+      const N = q(1800), pos = new Float32Array(N * 6), col = new Float32Array(N * 6), heads = [];
+      for (let i = 0; i < N; i++) {
+        const v = V3(-30 + Math.random() * 160, -22 + Math.random() * 50, -60 + Math.random() * 100); heads.push(v);
+        const c = Math.random() < 0.2 ? COL.accent : COL.text, k = 0.25 + Math.random() * 0.35;
+        col.set([c.r * k, c.g * k, c.b * k, c.r * k * 0.1, c.g * k * 0.1, c.b * k * 0.1], i * 6);
+      }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      lines.frustumCulled = false; scene.add(lines);
+      const vel = V3(0, 0, 0);
+      return {
+        update(dt, camV) {
+          vel.lerp(camV, 0.15);
+          const sp = Math.min(2.5, vel.length() * 0.06 + 0.05), dir = vel.lengthSq() > 1e-6 ? vel.clone().normalize() : V3(1, 0, 0);
+          for (let i = 0; i < N; i++) {
+            const h = heads[i]; h.x -= dt * 0.6; if (h.x < -30) h.x = 130;   // air drifting past the jet
+            pos[i * 6] = h.x; pos[i * 6 + 1] = h.y; pos[i * 6 + 2] = h.z;
+            pos[i * 6 + 3] = h.x - dir.x * sp; pos[i * 6 + 4] = h.y - dir.y * sp; pos[i * 6 + 5] = h.z - dir.z * sp;
+          }
+          geo.attributes.position.needsUpdate = true;
+        }
+      };
+    })();
+
+    /* ---------------- optional custom model replaces the jet ---------------- */
     if (D.model && D.model.url) {
-      try { systems.custom = await buildCustom(); D.systems.custom = { name: D.model.name, pins: [] }; } catch (e) { console.warn('Custom model failed to load', e); }
+      try {
+        const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+        const gltf = await new GLTFLoader().loadAsync(D.model.url);
+        const m = gltf.scene, box = new THREE.Box3().setFromObject(m), size = box.getSize(V3(0, 0, 0));
+        m.position.sub(box.getCenter(V3(0, 0, 0))); const h = new THREE.Group(); h.add(m); h.scale.setScalar(14 / Math.max(size.x, size.y, size.z));
+        jet.children.slice().forEach(c => { if (c !== eng) c.visible = false; }); jet.add(h);
+      } catch (e) { console.warn('Custom model failed to load', e); }
     }
-    Object.values(systems).forEach(s => { s.parts.forEach(p => { p.userData.base = p.position.clone(); }); addWire(s.g); s.g.visible = false; scene.add(s.g); });
+
+    [jet, fcPlane, lever, missile, tunnel].forEach(addWire);
+    // solid parts cast and receive shadows
+    scene.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && !o.userData.isWire && !o.userData.noWire && o.material && o.material.isMeshStandardMaterial && o.material !== M.ghost) { o.castShadow = o.receiveShadow = true; } });
     emit('hangar:progress', 2);
 
-    /* ---------------- view state: system, wireframe, exploded, pins ---------------- */
-    // Each waypoint has a default state; the HUD buttons override it until the next waypoint.
-    const WP_STATE = [ { wire: 0, explode: 0, pins: 0 }, { wire: 0, explode: 0, pins: 1 }, { wire: 1, explode: 1, pins: 1 }, { wire: 0, explode: 0, pins: 0 } ];
-    const view = { wire: 0, explode: 0, pins: 0 };      // targets (0/1)
-    const cur = { wire: 1, explode: 1, pins: 0, scale: 0 };   // animated values (intro starts wire + exploded)
-    let wp = 0, active = systems.custom ? 'custom' : 'turbine', next = active, swap = 1;
-    systems[active].g.visible = true;
-    const pushView = () => emit('view:changed', { wire: !!view.wire, explode: !!view.explode, pins: !!view.pins });
-    addEventListener('waypoint', e => { wp = e.detail; Object.assign(view, WP_STATE[wp]); pushView(); });
-    addEventListener('view:toggle', e => { view[e.detail] = view[e.detail] ? 0 : 1; pushView(); });
-    addEventListener('system:select', e => { if (systems[e.detail]) next = e.detail; });
-    emit('system:changed', active); pushView();
-
-    // callout pins (HTML, positioned from 3D every frame)
-    const pinLayer = document.getElementById('pins');
-    let pinEls = [];
-    function makePins(sys) {
-      pinLayer.innerHTML = '';
-      pinEls = sys.pins.map(([obj, label]) => {
-        const el = document.createElement('div'); el.className = 'pin';
-        el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('span').textContent = label;
-        pinLayer.appendChild(el); return { obj, el };
-      });
-    }
-    makePins(systems[active]);
-
-    /* ---------------- camera rail: a spline through four waypoints ---------------- */
-    // Waypoints sit at control points 0, 2, 4 and 6: wide hero, side, close-up, high rear.
-    const rail = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(10, 3.2, 13.5), new THREE.Vector3(1.5, 2.8, 13.5),
-      new THREE.Vector3(-11, 2.2, 10.5), new THREE.Vector3(-9, 1.2, 6),
-      new THREE.Vector3(5.5, 1.8, 9.5), new THREE.Vector3(11, 5, 0),
-      new THREE.Vector3(5.5, 7.5, -11)
-    ], false, 'catmullrom', 0.5);
-    const LOOK = [new THREE.Vector3(-0.6, 0, 0), new THREE.Vector3(0.4, 0, 0), new THREE.Vector3(0.5, 0.3, 0), new THREE.Vector3(0, -0.4, 0)];
-    const SHIFT = [-0.24, -0.24, -0.16, -0.2];            // push the model right of the text (wide screens)
+    /* ---------------- camera rail: one keyframe per section ---------------- */
+    const TUR = V3(ENG.x - 0.45 * ENGK, ENG.y, ENG.z);
+    const K = [
+      { p: V3(36, 4.2, 7.5), l: V3(0, 0.6, 0) },                          // 01 departure: the jet, nose toward you
+      { p: V3(TUR.x - 1.7 * ENGK, TUR.y + 0.5 * ENGK, TUR.z + 1.9 * ENGK), l: V3(TUR.x + 0.1, TUR.y, TUR.z) },   // 03 turbine: 3/4 from behind
+      { p: V3(FC.x + 0.6, FC.y + 2.6, FC.z + 15.5), l: V3(FC.x, FC.y - 1.5, FC.z + 1) }, // 04 fuel cell aircraft: side view
+      { p: V3(RJ.x, RJ.y + 2.2, RJ.z + 11), l: V3(RJ.x, RJ.y, RJ.z) },     // 05 ramjet: side view
+      { p: V3(WT.x + 4, WT.y + 2.6, WT.z + 9), l: WT },                     // 06 wind tunnel: 3/4 front
+      { p: V3(52, 34, 66), l: V3(50, 0, -6) }                               // 07 the whole flight
+    ];
+    const rail = new THREE.CatmullRomCurve3(K.map(k => k.p), false, 'catmullrom', 0.5);
+    // horizontal shift of the view: 0 = object centered (text sits at the bottom). The wind tunnel
+    // section is a long column of tiles, so its model sits to the right of them.
+    const SHIFT = [0, 0, 0, 0, -0.24, 0];
+    const PIN_WP = [null, 'turbine', 'fuelcell', 'ramjet', 'tunnel', null];
     const sections = [...document.querySelectorAll('[data-wp]')];
-    const smooth = x => x * x * (3 - 2 * x);
+    const NK = K.length - 1, smooth = x => x * x * (3 - 2 * x), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
     let targetU = 0;
-    // scroll -> rail parameter (0..1): hold on each waypoint, then glide to the next
     function railFromScroll() {
       const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-      const tops = sections.map(s => Math.min(max, s.getBoundingClientRect().top + scrollY - innerHeight * 0.15));
-      tops[0] = 0;
+      const tops = sections.map(s => Math.min(max, s.getBoundingClientRect().top + scrollY - innerHeight * 0.15)); tops[0] = 0;
       let i = 0; for (let k = 0; k < tops.length; k++) if (y >= tops[k]) i = k;
       if (i >= tops.length - 1) return 1;
       const f = (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i]);
-      return (i + smooth(Math.min(1, Math.max(0, (f - 0.3) / 0.7)))) / (tops.length - 1);
+      return (i + smooth(clamp((f - 0.35) / 0.65, 0, 1))) / NK;
     }
     if (window.ScrollTrigger) ScrollTrigger.create({ start: 0, end: 'max', onUpdate: () => { targetU = railFromScroll(); } });
-    else addEventListener('scroll', () => { targetU = railFromScroll(); }, { passive: true });
+    addEventListener('scroll', () => { targetU = railFromScroll(); }, { passive: true });
     addEventListener('resize', () => { targetU = railFromScroll(); });
     targetU = railFromScroll();
+
+    /* ---------------- view state ---------------- */
+    const view = { wire: 0, pins: -1 };    // pins: -1 = automatic (on at the scene waypoints)
+    const cur = { wire: 1, pins: 0 };
+    let wp = 0;
+    const pushView = () => emit('view:changed', { wire: !!view.wire, pins: view.pins === 1 || (view.pins === -1 && !!PIN_WP[wp]) });
+    addEventListener('waypoint', e => { wp = e.detail; view.pins = -1; pushView(); });
+    addEventListener('view:toggle', e => {
+      if (e.detail === 'wire') view.wire = view.wire ? 0 : 1;
+      else { const on = view.pins === 1 || (view.pins === -1 && !!PIN_WP[wp]); view.pins = on ? 0 : 1; }
+      pushView();
+    });
+    pushView();
+    const pinLayer = document.getElementById('pins');
+    let pinEls = [], pinKey = '';
+    function makePins(name) {
+      if (pinKey === name) return; pinKey = name; pinLayer.innerHTML = '';
+      pinEls = (pinSets[name] || []).map(([obj, label]) => { const el = document.createElement('div'); el.className = 'pin'; el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('span').textContent = label; pinLayer.appendChild(el); return { obj, el }; });
+    }
 
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
     addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-    /* ---------------- intro: fly in from deep space while the assembly builds ---------------- */
-    const INTRO_FROM = new THREE.Vector3(2, 9, 38);
-    let intro = reduce ? 1 : -1, introT0 = 0;    // -1 = waiting for the preloader, 0..1 = playing (3 s of wall-clock time)
+    /* ---------------- intro: fly in while the jet builds from wireframe ---------------- */
+    const INTRO_FROM = V3(130, 14, 24);       // far ahead of the nose: the jet comes toward you
+    let intro = reduce ? 1 : -1, introT0 = 0;
     const endIntro = () => { if (intro < 1) { intro = 1; emit('intro:done'); } };
-    addEventListener('intro:start', () => { if (intro < 0) { intro = 0; introT0 = performance.now(); emit('intro:playing'); } });
+    const startIntro = () => {
+      if (intro >= 0) return;
+      if (scrollY > innerHeight * 0.5) { intro = 1; emit('intro:done'); return; }   // already scrolled: skip
+      intro = 0; introT0 = performance.now(); emit('intro:playing');
+    };
+    addEventListener('intro:start', startIntro);
+    // if the loading screen already finished before the 3D was ready, start right away
+    const ld = document.getElementById('loader');
+    if (!ld || ld.classList.contains('done')) setTimeout(startIntro, 50);
     addEventListener('intro:skip', endIntro);
     ['wheel', 'touchstart', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => { if (intro >= 0 && intro < 1 && performance.now() - introT0 > 300) endIntro(); }, { passive: true }));
 
-    function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; }
+    function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight); } }
     addEventListener('resize', resize); resize();
 
     /* ---------------- render loop ---------------- */
-    let u = targetU, last = performance.now(), t = 0, frameN = 0;
-    const camPos = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3(), v3 = new THREE.Vector3();
+    let u = targetU, last = performance.now(), t = 0, frameN = 0, waiting = false;
+    const camPos = V3(0, 0, 0), look = V3(0, 0, 0), lastCam = V3(0, 0, 0), camV = V3(0, 0, 0), v3 = V3(0, 0, 0), tmp = V3(0, 0, 0);
     const camTxt = document.getElementById('tel-cam');
     const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const approach = (a, b, k) => a + (b - a) * k;
-
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; frameN++;
-      const k = reduce ? 1 : 1 - Math.exp(-dt * 4.5);
-
-      // intro progress
-      if (intro >= 0 && intro < 1) { intro = Math.min(1, (now - introT0) / 3000); if (intro >= 1) emit('intro:done'); }
+      const k = reduce ? 1 : 1 - Math.exp(-dt * 3.2);
+      if (intro >= 0 && intro < 1) { intro = Math.min(1, (now - introT0) / 3200); if (intro >= 1) emit('intro:done'); }
       const ie = intro < 0 ? 0 : ease(Math.max(0, intro));
 
-      // camera along the rail + mouse parallax, blended with the intro fly-in
+      // rail position and look target
       u = approach(u, targetU, k);
-      rail.getPoint(Math.min(1, Math.max(0, u)), camPos);
-      const seg = u * 3, i0 = Math.min(2, Math.floor(seg)), f = seg - i0;
-      look.copy(LOOK[i0]).lerp(LOOK[i0 + 1], f);
+      const s = u * NK, i0 = Math.min(NK - 1, Math.floor(s)), f = s - i0;
+      rail.getPoint(clamp(u, 0, 1), camPos);
+      look.copy(K[i0].l).lerp(K[i0 + 1].l, smooth(f));
       const aspect = innerWidth / innerHeight;
-      if (aspect < 1.2) camPos.sub(look).multiplyScalar(Math.min(1.9, 1.2 / aspect)).add(look);   // tall screens: step back
+      if (aspect < 1.2) camPos.sub(look).multiplyScalar(Math.min(1.8, 1.2 / aspect)).add(look);
       mouse.sx = approach(mouse.sx, mouse.x, reduce ? 1 : 1 - Math.exp(-dt * 3));
       mouse.sy = approach(mouse.sy, mouse.y, reduce ? 1 : 1 - Math.exp(-dt * 3));
-      tmp.set(mouse.sx * 0.8, -mouse.sy * 0.5, 0); camPos.add(tmp);
+      const par = camPos.distanceTo(look) * 0.05;                       // parallax scales with distance
+      tmp.set(mouse.sx * par, -mouse.sy * par * 0.6, 0); camPos.add(tmp);
       if (ie < 1) camPos.lerpVectors(INTRO_FROM, camPos, ie);
       camera.position.copy(camPos); camera.lookAt(look);
-      const W = innerWidth, H = innerHeight, sh = SHIFT[i0] + (SHIFT[i0 + 1] - SHIFT[i0]) * f;
-      if (W > 820) camera.setViewOffset(W, H, sh * W, 0, W, H); else camera.setViewOffset(W, H, 0, H * 0.16, W, H);
+      const Wd = innerWidth, Ht = innerHeight, sh = SHIFT[i0] + (SHIFT[i0 + 1] - SHIFT[i0]) * f;
+      // centered objects sit a little above the middle so the text card underneath never covers them
+      if (Wd > 820) camera.setViewOffset(Wd, Ht, sh * Wd, Ht * 0.15 * (1 - Math.abs(sh) / 0.24), Wd, Ht); else camera.setViewOffset(Wd, Ht, 0, Ht * 0.2, Wd, Ht);
       camera.updateProjectionMatrix();
+      scene.fog.near = s > 4.2 ? 40 : 25; scene.fog.far = 110 + 120 * clamp(s - 4, 0, 1);
+      camV.subVectors(camPos, lastCam).multiplyScalar(dt > 0 ? 1 / dt : 0); lastCam.copy(camPos);
 
-      // system swap: shrink out, switch, grow in
-      if (next !== active) { swap = approach(swap, 0, reduce ? 1 : 1 - Math.exp(-dt * 10)); if (swap < 0.02) { systems[active].g.visible = false; active = next; systems[active].g.visible = true; makePins(systems[active]); emit('system:changed', active); } }
-      else swap = approach(swap, 1, reduce ? 1 : 1 - Math.exp(-dt * 6));
-      const sys = systems[active];
-      sys.g.scale.setScalar((sys === systems.ramjet ? 1.05 : sys === systems.rocket ? 0.92 : 1) * (0.001 + 0.999 * swap));
-      sys.g.rotation.y = -0.25 + mouse.sx * 0.1 + Math.sin(t * 0.25) * 0.04;
-      sys.g.position.y = Math.sin(t * 0.6) * 0.08;                    // gentle float
+      // jet: gentle flight motion; right nacelle turns see-through inside the engine
+      jet.position.y = Math.sin(t * 0.6) * 0.12; jet.rotation.x = Math.sin(t * 0.45) * 0.02 + mouse.sx * 0.02;
+      const cut = smooth(clamp((s - 0.35) / 0.5, 0, 1)) * (1 - smooth(clamp((s - 1.4) / 0.5, 0, 1)));
+      M.nacelle.userData.base = 1 - 0.93 * cut; M.nacelle.depthWrite = cut < 0.5;
+      // the turbine rows spread apart a little for the close-up
+      const ex = smooth(clamp((s - 0.6) / 0.4, 0, 1)) * (1 - smooth(clamp((s - 1.5) / 0.4, 0, 1)));
+      turbineRows.forEach((g, i) => { g.position.y = g.userData.y0 - (i - 1.5) * 0.06 * ex; });
 
-      // wireframe / exploded / pins (the intro starts wire + exploded and builds to solid)
+      // wireframe (intro builds from wire to solid)
       cur.wire = approach(cur.wire, Math.max(view.wire, 1 - ie), k);
-      cur.explode = approach(cur.explode, Math.max(view.explode, 1 - ie), k);
-      cur.pins = approach(cur.pins, ie >= 1 ? view.pins : 0, k);
-      wireMat.opacity = 0.32 * cur.wire;
-      Object.values(M).forEach(m => { m.opacity = m.userData.baseOpacity * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost; });
-      sys.parts.forEach(p => p.position.copy(p.userData.base).addScaledVector(p.userData.dir, cur.explode));
-      if (sys.flow) sys.flow.visible = cur.explode < 0.3;
-      if (!reduce) sys.update && sys.update(dt, t);
+      wireMat.opacity = 0.3 * cur.wire;
+      Object.values(M).forEach(m => { m.opacity = m.userData.base * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost && (m !== M.nacelle || cut < 0.5); });
 
-      // callout pins (never over the text column)
-      const colEl = sections[Math.min(sections.length - 1, Math.round(u * 3))].querySelector('.col');
+      if (!reduce) updaters.forEach(fn => { try { fn(dt, t, s); } catch (e) { console.warn(e); } });
+      dust.update(reduce ? 0 : dt, camV);
+
+      // callout pins for the current waypoint, kept off the text column
+      const pinOn = ie >= 1 && (view.pins === 1 || (view.pins === -1 && PIN_WP[wp]));
+      makePins(PIN_WP[wp] || (view.pins === 1 ? PIN_WP[Math.round(s)] : '') || '');
+      cur.pins = approach(cur.pins, pinOn && Math.abs(s - wp) < 0.35 ? 1 : 0, k);
+      const colEl = sections[wp].querySelector('.col, .scene-card');
       const colRight = colEl ? colEl.getBoundingClientRect().right + 16 : 0;
       for (const { obj, el } of pinEls) {
         obj.getWorldPosition(v3); v3.project(camera);
-        const px = (v3.x + 1) / 2 * W;
-        const on = cur.pins > 0.05 && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && px > colRight && px < W - 40;
+        const px = (v3.x + 1) / 2 * Wd, on = cur.pins > 0.05 && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && px > colRight && px < Wd - 60;
         el.style.opacity = on ? cur.pins.toFixed(2) : '0';
-        if (on) el.style.transform = 'translate(' + ((v3.x + 1) / 2 * W - 4.5).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * H - 4.5).toFixed(1) + 'px)';
+        if (on) el.style.transform = 'translate(' + (px - 4.5).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * Ht - 4.5).toFixed(1) + 'px)';
       }
-
-      // telemetry readout
       if (frameN % 4 === 0 && camTxt) {
         const fmt = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2);
-        camTxt.textContent = 'CAM X ' + fmt(camPos.x) + ' Y ' + fmt(camPos.y) + ' Z ' + fmt(camPos.z) + ' · ' + (D.systems[active] ? D.systems[active].name : '');
+        camTxt.textContent = 'CAM X ' + fmt(camPos.x) + ' Y ' + fmt(camPos.y) + ' Z ' + fmt(camPos.z) + ' · ' + D.waypoints[Math.round(s)];
       }
-      renderer.render(scene, camera);
+      if (key.castShadow) { key.target.position.copy(look); key.position.copy(look).add(tmp.set(30, 40, 30)); }
+      if (composer) composer.render(); else renderer.render(scene, camera);
       if (!document.hidden) requestAnimationFrame(frame); else waiting = true;
     }
-    let waiting = false;
     document.addEventListener('visibilitychange', () => { if (!document.hidden && waiting) { waiting = false; last = performance.now(); requestAnimationFrame(frame); } });
-    if (reduce) { Object.values(systems).forEach(s => s.update && s.update(0, 2)); }
+    if (reduce) updaters.forEach(fn => fn(0, 2, 0));
     requestAnimationFrame(frame);
     root.classList.add('webgl');
     emit('hangar:ready');
