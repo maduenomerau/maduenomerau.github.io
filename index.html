@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manuel Madueno | Aerospace Engineering</title>
-  <meta name="description" content="I'm Manuel Madueno, an aerospace engineering senior at Embry-Riddle. I work across aerospace engineering: ammonia cooling research, turbine and ramjet CFD, stability analysis, wind tunnel labs, and jet engine parts from my internship at MTU Aero Engines.">
+  <meta name="description" content="I'm Manuel Madueno, an aerospace engineering senior at Embry-Riddle. Turbine and ramjet CFD, wind tunnel testing, stability analysis, ammonia cooling research, and jet engine parts from my internship at MTU Aero Engines.">
   <meta name="author" content="Manuel Madueno">
-  <meta name="theme-color" content="#0D1719">
+  <meta name="theme-color" content="#08090C">
   <meta property="og:title" content="Manuel Madueno | Aerospace Engineering">
   <meta property="og:description" content="Aerospace engineering senior at Embry-Riddle. Propulsion, aerodynamics, CFD, FEA and testing.">
   <meta property="og:type" content="website">
@@ -15,292 +15,352 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Lato:wght@300;400;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 
   <style>
     /* =====================================================================
-       COLORS AND FONTS: change these to restyle the whole page.
-       The 3D scene reads the same variables, so it follows along.
+       THEME: colors and fonts. The 3D scene reads these same variables.
        ===================================================================== */
     :root {
-      --bg: #0D1719;          /* deep petrol */
-      --panel: rgba(18, 32, 31, .82);
-      --panel-solid: #12201F;
-      --line: rgba(238, 232, 218, .12);
-      --line-2: rgba(238, 232, 218, .28);
-      --text: #EEE8DA;        /* ivory */
-      --muted: #98A8A5;
-      --cool: #9CC7C1;        /* pale aqua: labels, cold flow */
-      --hot: #D9B46A;         /* brass: accents, metal */
-      --hot-2: #E07A3F;       /* flame */
-      --display: "Fraunces", Georgia, serif;
-      --body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-      --radius: 3px;
+      --bg: #08090C;            /* obsidian */
+      --bg-2: #0E1015;
+      --panel: rgba(13, 15, 20, .80);
+      --line: rgba(255, 255, 255, .09);
+      --line-2: rgba(255, 255, 255, .22);
+      --text: #F4F6F8;          /* crisp white */
+      --muted: #8A94A3;         /* slate */
+      --accent: #7FE3FF;        /* ice cyan */
+      --accent-2: #3FA9F5;      /* electric blue */
+      --warm: #FF8A4C;          /* flame, used only in the 3D */
+      --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --hud: 40px;              /* height of the telemetry bar */
       color-scheme: dark;
     }
 
     /* ---------- base ---------- */
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--hud); }
     img { max-width: 100%; height: auto; display: block; }
-    a { color: var(--hot); }
-    ::selection { background: var(--hot); color: var(--bg); }
-    :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 24px; }
-    .label { font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: var(--bg); padding: 8px 12px; z-index: 100; }
+    a { color: var(--accent); }
+    button { font: inherit; }
+    ::selection { background: var(--accent); color: var(--bg); }
+    :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
+    .mono { font-family: var(--mono); }
+    .tag { font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--text); color: var(--bg); padding: 8px 12px; z-index: 200; }
     .skip:focus { left: 8px; }
-    h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
-    h2 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.04; }
+    h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+    h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; }
     h3 { font-size: 22px; line-height: 1.2; }
-    em.accent { font-style: italic; font-weight: 400; color: var(--hot); }
 
-    /* ---------- hairline frame lines and film grain over the whole screen ---------- */
-    body::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background:
-        linear-gradient(rgba(238, 232, 218, .05), rgba(238, 232, 218, .05)) 7% 0 / 1px 100% no-repeat,
-        linear-gradient(rgba(238, 232, 218, .05), rgba(238, 232, 218, .05)) 93% 0 / 1px 100% no-repeat,
-        linear-gradient(rgba(238, 232, 218, .05), rgba(238, 232, 218, .05)) 0 14% / 100% 1px no-repeat,
-        linear-gradient(rgba(238, 232, 218, .05), rgba(238, 232, 218, .05)) 0 86% / 100% 1px no-repeat; }
-    body::after { content: ""; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .06;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    @media (prefers-reduced-motion: no-preference) {
-      body::after { animation: grain .9s steps(4) infinite; }
-      @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
-    }
-
-    /* ---------- 3D canvas (fixed behind everything) and its fallback ---------- */
+    /* ---------- 3D canvas, callout pins, fallback ---------- */
     #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
     .site-header, main, .site-footer { position: relative; z-index: 2; }
-    /* No WebGL: a quiet static backdrop instead of the 3D hangar */
-    .no-webgl #gl { display: none; }
+    .no-webgl #gl, .no-webgl .sys-controls, .no-webgl .tel-cam { display: none !important; }
     .no-webgl body { background:
-      radial-gradient(60% 50% at 75% 20%, rgba(217, 180, 106, .10), transparent 70%),
-      radial-gradient(50% 40% at 10% 90%, rgba(156, 199, 193, .08), transparent 70%),
-      linear-gradient(rgba(238, 232, 218, .035) 1px, transparent 1px) 0 0 / 48px 48px,
-      linear-gradient(90deg, rgba(238, 232, 218, .035) 1px, transparent 1px) 0 0 / 48px 48px,
-      var(--bg); background-attachment: fixed; }
-    .scene-caption { position: fixed; right: 24px; bottom: 20px; z-index: 3; font: 400 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); pointer-events: none; transition: opacity .4s; display: flex; align-items: center; gap: 10px; }
-    .scene-caption::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 4px rgba(217, 180, 106, .2); }
-    .no-webgl .scene-caption { display: none; }
+      radial-gradient(50% 45% at 72% 30%, rgba(127, 227, 255, .07), transparent 70%),
+      linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 56px 56px, var(--bg); background-attachment: fixed; }
+    #pins { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    @media (max-width: 820px) { #pins { display: none; } }
+    .pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0; opacity: 0; transition: opacity .3s; will-change: transform; }
+    .pin i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(127, 227, 255, .18), 0 0 14px rgba(127, 227, 255, .8); flex: none; }
+    .pin b { width: 34px; border-top: 1px solid rgba(127, 227, 255, .6); }
+    .pin span { font: 500 10.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); background: rgba(8, 9, 12, .78); border: 1px solid rgba(127, 227, 255, .35); padding: 5px 8px; white-space: nowrap; }
 
-    /* ---------- header ---------- */
-    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; border-bottom: 1px solid transparent; transition: background .4s, border-color .4s; }
-    .site-header.scrolled { background: rgba(13, 23, 25, .92); border-bottom-color: var(--line); }
-    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 76px; max-width: 1240px; margin: 0 auto; padding-inline: 24px; transition: height .4s; }
-    .scrolled .bar { height: 64px; }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font: 700 15px/1 var(--body); letter-spacing: .02em; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); color: var(--hot); font: 500 12px/1 var(--mono); }
-    .nav { display: flex; gap: 6px; }
-    .nav a { color: var(--muted); text-decoration: none; font: 700 14px/1 var(--body); padding: 10px 14px; border: 1px solid transparent; border-radius: var(--radius); transition: color .25s, border-color .25s; }
-    .nav a:hover, .nav a.active { color: var(--text); border-color: var(--line-2); }
-    .menu-btn { display: none; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius); color: var(--text); font: 700 13px/1 var(--body); cursor: pointer; }
+    /* ---------- fixed HUD: corner crosshairs + telemetry bar + controls ---------- */
+    .hud-corner { position: fixed; z-index: 4; width: 18px; height: 18px; pointer-events: none; }
+    .hud-corner::before, .hud-corner::after { content: ""; position: absolute; background: var(--line-2); }
+    .hud-corner::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+    .hud-corner::after { top: 50%; left: 0; right: 0; height: 1px; }
+    .hud-corner.tl { top: 76px; left: 14px; } .hud-corner.tr { top: 76px; right: 14px; }
+    .hud-corner.bl { bottom: calc(var(--hud) + 12px); left: 14px; } .hud-corner.br { bottom: calc(var(--hud) + 12px); right: 14px; }
+    .telemetry { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: var(--hud); display: flex; align-items: center; gap: 18px; padding-inline: 18px; background: rgba(8, 9, 12, .9); border-top: 1px solid var(--line); font: 400 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .tel-wp b { color: var(--accent); font-weight: 500; }
+    .tel-bar { flex: 1; height: 1px; background: var(--line); position: relative; min-width: 60px; }
+    .tel-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .tel-pct { min-width: 44px; text-align: right; color: var(--text); }
+    .tel-cam { min-width: 230px; }
+    .sys-controls { display: flex; gap: 4px; }
+    .sys-controls button { background: transparent; border: 1px solid var(--line); color: var(--muted); font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; cursor: pointer; transition: all .2s; }
+    .sys-controls button:hover { color: var(--text); border-color: var(--line-2); }
+    .sys-controls button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    .sys-controls .sep { width: 10px; }
+
+    /* ---------- header + menu ---------- */
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+    .site-header.scrolled { background: rgba(8, 9, 12, .86); border-bottom-color: var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 68px; padding-inline: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font: 600 15px/1 var(--sans); letter-spacing: .01em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line-2); color: var(--accent); font: 500 11px/1 var(--mono); }
+    .nav { display: flex; gap: 2px; }
+    .nav a { color: var(--muted); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 10px 12px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .nav a span { color: var(--accent); margin-right: 6px; }
+    .nav a:hover, .nav a.active { color: var(--text); border-bottom-color: var(--accent); }
+    .menu-btn { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; background: transparent; border: 1px solid var(--line-2); color: var(--text); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
+    .menu-btn:hover { background: var(--text); color: var(--bg); }
+    .menu { position: fixed; top: 12px; right: 12px; bottom: calc(var(--hud) + 12px); width: min(440px, calc(100% - 24px)); z-index: 60; background: #F4F6F8; color: var(--bg); padding: 22px 28px; display: flex; flex-direction: column; overflow: auto; transform: translateX(calc(100% + 24px)); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
+    .menu.open { transform: none; }
+    .menu[hidden] { display: none; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; }
+    .menu .tag { color: #5B6472; }
+    .menu-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(8, 9, 12, .25); background: transparent; color: var(--bg); cursor: pointer; }
+    .menu-close:hover { background: var(--bg); color: var(--text); }
+    .menu h4 { margin: 28px 0 8px; }
+    .menu a, .menu button.mlink { display: flex; align-items: baseline; gap: 12px; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0; color: var(--bg); text-decoration: none; cursor: pointer; transition: transform .3s, color .2s; }
+    .menu .big { font: 700 clamp(24px, 3vw, 30px)/1.15 var(--sans); letter-spacing: -.02em; }
+    .menu .small { font: 600 16px/1.3 var(--sans); padding: 7px 0; border-top: 1px solid rgba(8, 9, 12, .1); }
+    .menu a em, .menu button em { font: 400 10px/1 var(--mono); font-style: normal; letter-spacing: .12em; color: #5B6472; min-width: 34px; }
+    .menu a:hover, .menu button.mlink:hover { color: #0B6FB8; transform: translateX(6px); }
+    .menu-foot { margin-top: auto; padding-top: 22px; }
+
+    /* ---------- preloader + intro ---------- */
+    .loader { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: grid; place-items: center; transition: opacity .8s, visibility .8s; }
+    .loader.done { opacity: 0; visibility: hidden; }
+    .loader-box { width: min(420px, 80vw); font: 400 11px/1.9 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .loader-box .title { color: var(--text); font-size: 13px; margin-bottom: 14px; }
+    .loader-box .row { display: flex; justify-content: space-between; }
+    .loader-box .row b { font-weight: 400; color: var(--accent); }
+    .loader-bar { height: 1px; background: var(--line); margin-top: 16px; }
+    .loader-bar i { display: block; height: 1px; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width .3s; }
+    .skip-intro { position: fixed; right: 18px; bottom: calc(var(--hud) + 18px); z-index: 50; background: rgba(8, 9, 12, .7); border: 1px solid var(--line-2); color: var(--text); font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 10px 12px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s; }
+    .skip-intro.show { opacity: 1; pointer-events: auto; }
 
     /* ---------- buttons ---------- */
-    .btn { display: inline-flex; align-items: center; gap: 12px; font: 700 14px/1 var(--body); color: var(--bg); background: var(--text); border: 1px solid var(--text); padding: 14px 18px; border-radius: var(--radius); cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s; }
+    .btn { display: inline-flex; align-items: center; gap: 12px; font: 600 14px/1 var(--sans); color: var(--bg); background: var(--text); border: 1px solid var(--text); padding: 14px 18px; cursor: pointer; text-decoration: none; transition: background .3s, color .3s, border-color .3s; }
     .btn svg { width: 22px; height: 22px; padding: 3px; border: 1.5px solid currentColor; border-radius: 50%; transition: transform .3s; flex: none; }
     .btn:hover { background: transparent; color: var(--text); }
     .btn:hover svg { transform: translateX(4px); }
-    .btn.ghost { background: rgba(13, 23, 25, .4); color: var(--text); border-color: var(--line-2); }
-    .btn.ghost:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
-
-    /* ---------- hero ---------- */
-    .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px 64px; }
-    .hero-copy { max-width: 640px; }
-    .eyebrow { font: 400 16px/1.3 var(--body); color: var(--text); margin: 0; display: flex; align-items: center; gap: 12px; }
-    .eyebrow::before { content: ""; width: 28px; border-top: 1px solid var(--hot); }
-    .hero h1 { font-size: clamp(54px, 8.4vw, 118px); line-height: .95; letter-spacing: -.03em; margin-top: 18px; }
-    .role { font: 300 clamp(19px, 2.2vw, 25px)/1.3 var(--body); color: var(--muted); margin: 18px 0 0; }
-    .role b { color: var(--text); font-weight: 700; }
-    .value { font-size: 18px; max-width: 34em; margin: 18px 0 0; color: color-mix(in srgb, var(--text) 88%, var(--muted)); }
-    .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
-    .cue { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font: 400 10px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
-    .cue i { width: 1px; height: 44px; background: linear-gradient(var(--text), transparent); transform-origin: top; }
-    .hero { position: relative; isolation: isolate; }
-    /* soft scrim so the hero text stays readable over the 3D model */
-    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: linear-gradient(to right, rgba(13, 23, 25, .82) 0%, rgba(13, 23, 25, .45) 40%, transparent 62%),
-                  linear-gradient(to top, rgba(13, 23, 25, .7) 0%, transparent 40%); }
-    @media (max-width: 760px) { .hero::before { background: linear-gradient(to top, rgba(13, 23, 25, .95) 0%, rgba(13, 23, 25, .7) 45%, transparent 75%); } }
+    .btn.ghost { background: rgba(8, 9, 12, .4); color: var(--text); border-color: var(--line-2); }
+    .btn.ghost:hover { background: var(--text); color: var(--bg); }
 
     /* ---------- sections ---------- */
-    .section { padding-block: 140px 20px; }
-    .shead { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
-    .shead p { margin: 0; color: var(--muted); font-size: 17px; max-width: 42em; }
-    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .section { padding-block: 150px 40px; }
+    .col { max-width: 720px; }                 /* content stays left so the model has room on the right */
+    .sec-index { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .sec-index b { font: 500 11px/1 var(--mono); color: var(--accent); letter-spacing: .14em; }
+    .sec-index::after { content: ""; width: 48px; border-top: 1px solid var(--line-2); }
+    .lead { color: var(--muted); font-size: 17px; margin: 16px 0 0; max-width: 40em; }
+    .panel { background: var(--panel); border: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
-    /* ---------- projects ---------- */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 26px; }
-    .chip { font: 700 13px/1 var(--body); color: var(--muted); background: rgba(13, 23, 25, .5); border: 1px solid var(--line); padding: 11px 15px; border-radius: var(--radius); cursor: pointer; transition: all .25s; }
-    .chip:hover { color: var(--text); border-color: var(--line-2); }
-    .chip[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
-    .chip .n { font: 400 11px var(--mono); opacity: .7; margin-left: 6px; }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; perspective: 1200px; }
-    .card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; transform-style: preserve-3d; transition: transform .25s ease-out, border-color .3s; will-change: transform; }
-    .card:hover { border-color: var(--line-2); }
-    .card[hidden] { display: none; }
-    .card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-    .card-media { aspect-ratio: 16 / 9; background: #fff; overflow: hidden; border-bottom: 1px solid var(--line); }
-    .card-media img { width: 100%; height: 100%; object-fit: contain; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-    .card-media.photo img { object-fit: cover; }
-    .card-media.dark { background: rgba(10, 18, 19, .8); display: grid; place-items: center; }
-    .card-media.dark svg { width: 86%; }
-    .card:hover .card-media img { transform: scale(1.04); }
-    .featured .card-media { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
-    .card-body { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card-body .label { color: var(--cool); }
-    .card-body p { margin: 0; font-size: 15.5px; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
-    .tags li { font: 400 11px/1 var(--mono); border: 1px solid var(--line); padding: 6px 8px; border-radius: 2px; color: var(--muted); }
-    .open { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; color: var(--text); font: 700 14px/1 var(--body); cursor: pointer; padding-left: 0; align-self: flex-start; }
-    .open::after { content: "→"; color: var(--hot); transition: transform .3s; }
-    .card:hover .open::after { transform: translateX(5px); }
-    .open::before { content: ""; position: absolute; inset: 0; z-index: 1; }   /* whole card is clickable */
-    .more { margin-top: 60px; padding: 28px; }
-    .more h3 { margin-bottom: 12px; }
+    /* hero */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 120px 90px; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to right, rgba(8, 9, 12, .85) 0%, rgba(8, 9, 12, .4) 38%, transparent 60%); }
+    .hero h1 { font-size: clamp(50px, 8.2vw, 120px); line-height: .92; letter-spacing: -.04em; margin-top: 4px; font-weight: 700; }
+    .hero h1 .l2 { color: var(--accent); }
+    .hero .role { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 0 0; }
+    .hero .tagline { font-size: clamp(20px, 2.2vw, 26px); margin: 22px 0 0; font-weight: 500; }
+    .hero .mission { color: color-mix(in srgb, var(--text) 82%, var(--muted)); max-width: 36em; margin: 12px 0 0; font-size: 17px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .cue { display: inline-flex; align-items: center; gap: 12px; margin-top: 56px; color: var(--muted); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .cue i { position: relative; width: 1px; height: 38px; background: var(--line-2); overflow: hidden; }
+    .cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--accent); }
 
-    /* ---------- definition lists (skills, more work) ---------- */
-    .dl { margin: 0; }
-    .dl div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
-    .dl div:last-child { border-bottom: 1px solid var(--line); }
-    .dl dt { font: 400 11px/1.9 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cool); }
-    .dl dd { margin: 0; font-size: 16px; }
+    /* spec sheets */
+    .sheets { display: grid; gap: 16px; margin-top: 44px; }
+    .sheet { position: relative; padding: 22px 24px; }
+    .sheet::before, .sheet::after { content: ""; position: absolute; width: 10px; height: 10px; border: 0 solid var(--accent); opacity: .7; }
+    .sheet::before { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+    .sheet::after { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+    .sheet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--line-2); margin-bottom: 14px; }
+    .sheet-head .code { font: 500 11px/1 var(--mono); color: var(--bg); background: var(--accent); padding: 4px 6px; letter-spacing: .08em; }
+    .sheet-head .status { margin-left: auto; }
+    .sheet-head .status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+    .sheet-head .status.ongoing::before { background: var(--warm); }
+    .sheet p.sum { margin: 8px 0 0; color: color-mix(in srgb, var(--text) 84%, var(--muted)); }
+    .specs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 16px 0 0; }
+    .specs3 div { background: rgba(8, 9, 12, .7); padding: 10px 12px; min-width: 0; }
+    .specs3 dt { font: 400 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .specs3 dd { margin: 4px 0 0; font: 600 19px/1.2 var(--sans); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 14px 0 0; padding: 0; }
+    .tools li { font: 400 10.5px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 6px 8px; color: var(--muted); }
+    .sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .sbtn { background: transparent; border: 1px solid var(--line-2); color: var(--text); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 10px 12px; cursor: pointer; transition: all .2s; }
+    .sbtn:hover { background: var(--text); color: var(--bg); }
+    .sbtn.view3d { border-color: rgba(127, 227, 255, .45); color: var(--accent); }
+    .sbtn.view3d:hover { background: var(--accent); color: var(--bg); }
+    .breakdown { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2, .7, .2, 1); }
+    .breakdown > div { overflow: hidden; }
+    .sheet.open .breakdown { grid-template-rows: 1fr; }
+    .bd { display: grid; gap: 16px; padding-top: 18px; }
+    .bd figure { margin: 0; background: #fff; border: 1px solid var(--line); }
+    .bd figure.photo { background: #000; }
+    .bd figure img { width: 100%; max-height: 360px; object-fit: contain; }
+    .bd figure.photo img { object-fit: cover; }
+    .bd figcaption { background: var(--bg); padding: 8px 10px; }
+    .bd h4 { margin: 0 0 4px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .bd p { margin: 0; }
+    .more { margin-top: 28px; padding: 20px 24px; }
+    .dl { margin: 10px 0 0; }
+    .dl div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 14px; padding-block: 11px; border-top: 1px solid var(--line); font-size: 15px; }
+    .dl dt { font: 400 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .dl dd { margin: 0; }
 
-    /* ---------- detail drawer (modal) ---------- */
-    dialog.drawer { width: min(860px, calc(100% - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel-solid); color: var(--text); overflow: auto; }
-    dialog.drawer::backdrop { background: rgba(5, 10, 11, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-    dialog.drawer[open] { animation: drawer-in .45s cubic-bezier(.2,.7,.2,1); }
-    @keyframes drawer-in { from { opacity: 0; transform: translateY(24px); } }
-    .d-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 22px 26px; background: var(--panel-solid); border-bottom: 1px solid var(--line); }
-    .d-head .label { color: var(--cool); }
-    .d-head h3 { font-size: clamp(24px, 3vw, 32px); margin-top: 6px; }
-    .d-close { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: 1px solid var(--line-2); border-radius: var(--radius); color: var(--text); cursor: pointer; font-size: 18px; }
-    .d-close:hover { background: var(--text); color: var(--bg); }
-    .d-media { background: #fff; }
-    .d-media img { width: 100%; max-height: 420px; object-fit: contain; }
-    .d-media.photo img { object-fit: cover; }
-    .d-media.dark { background: rgba(10, 18, 19, .9); padding: 20px; }
-    .d-body { padding: 22px 26px 28px; display: grid; gap: 22px; }
-    .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .kv div { background: var(--panel-solid); padding: 14px; min-width: 0; }
-    .kv b { display: block; font: 600 22px/1.2 var(--display); color: var(--hot); margin-top: 6px; }
-    .d-step h4 { margin: 0 0 6px; font: 400 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--hot); }
-    .d-step p { margin: 0; }
+    /* project tiles: visual first, details one click away */
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+    .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3.3; padding: 16px; overflow: hidden; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); cursor: pointer; isolation: isolate; transition: border-color .3s; }
+    .tile:hover, .tile:focus-visible { border-color: rgba(127, 227, 255, .55); }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; filter: saturate(.85); transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
+    .tile:hover img { transform: scale(1.06); opacity: .75; }
+    .tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .55) 45%, rgba(8, 9, 12, .1) 100%); }
+    .tile.noimg { background: radial-gradient(70% 60% at 70% 20%, rgba(127, 227, 255, .12), transparent 70%), linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 22px 22px, var(--bg-2); }
+    .tile .code { position: absolute; top: 14px; left: 14px; font: 500 10.5px/1 var(--mono); color: var(--bg); background: var(--accent); padding: 4px 6px; letter-spacing: .08em; }
+    .tile .badge3d { position: absolute; top: 14px; right: 14px; font: 500 10px/1 var(--mono); letter-spacing: .12em; color: var(--accent); border: 1px solid rgba(127, 227, 255, .4); padding: 4px 6px; }
+    .tile .big { font: 600 clamp(28px, 3.2vw, 40px)/1 var(--sans); letter-spacing: -.03em; color: var(--accent); }
+    .tile .big small { display: block; font: 400 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+    .tile h3 { font-size: 17px; margin-top: 12px; }
+    .tile .go { margin-top: 10px; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    .tile:hover .go { color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
+    .chips li { font: 400 11px/1 var(--mono); border: 1px solid var(--line); padding: 7px 9px; color: var(--muted); background: rgba(8, 9, 12, .6); }
+    button.rnd { width: 100%; text-align: left; color: var(--text); cursor: pointer; font: inherit; transition: border-color .3s; }
+    button.rnd:hover { border-color: rgba(127, 227, 255, .55); }
 
-    /* ---------- about ---------- */
-    .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 28px; align-items: start; }
-    .bio { padding: 30px; }
-    .bio p { margin: 0 0 14px; }
-    .bio p:first-child { font: 400 22px/1.45 var(--display); color: var(--text); }
-    .portrait { padding: 14px; }
-    .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; filter: saturate(.85) contrast(1.04); }
-    .portrait figcaption { margin-top: 10px; }
-    .specs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin-top: 28px; background: var(--line); border: 1px solid var(--line); }
-    .spec { padding: 18px 16px; background: var(--panel-solid); }
-    .spec .v { font: 600 clamp(26px, 2.8vw, 34px)/1 var(--display); font-variant-numeric: tabular-nums; }
-    .spec .v small { font: 400 .5em var(--body); color: var(--hot); margin-left: 3px; }
-    .spec p { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-    .sub { margin: 72px 0 22px; display: flex; align-items: center; gap: 12px; font: 400 16px/1.3 var(--body); }
-    .sub::before { content: ""; width: 28px; border-top: 1px solid var(--hot); }
-    .timeline { display: grid; gap: 14px; }
-    .job { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; padding: 24px 26px; }
-    .job .when { font: 500 13px/1.4 var(--mono); }
-    .job .where { font-size: 13px; color: var(--muted); }
-    .job h3 { font-size: 21px; }
-    .job .org { color: var(--cool); font-size: 15px; margin: 4px 0 12px; }
-    .job ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 16px; }
-    .job li::marker { color: var(--hot); }
-    .now { display: inline-block; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bg); background: var(--hot); padding: 5px 7px; border-radius: 1px; margin-left: 8px; vertical-align: 5px; }
-    .skills-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-    .skills-grid > .panel { padding: 22px 26px; }
-    .edu h3 { margin: 10px 0 6px; }
-    .gpa { font: 600 64px/1 var(--display); margin: 22px 0 8px; font-variant-numeric: tabular-nums; }
-    .gpa small { font: 400 .3em var(--body); color: var(--muted); }
-    .edu-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-    .edu-tags span { font: 700 12px/1 var(--body); padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 1px; }
+    /* deep-dive overlay */
+    dialog.deep { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(980px, 100%); height: 100%; max-height: 100%; max-width: 100%; padding: 0; border: 0; border-left: 1px solid var(--line-2); background: #0B0D12; color: var(--text); overflow: auto; }
+    dialog.deep::backdrop { background: rgba(4, 5, 7, .7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    dialog.deep[open] { animation: deep-in .55s cubic-bezier(.2, .7, .2, 1); }
+    @keyframes deep-in { from { transform: translateX(40px); opacity: 0; } }
+    .deep-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 22px clamp(20px, 4vw, 40px); background: #0B0D12; border-bottom: 1px solid var(--line); }
+    .deep-head h3 { font-size: clamp(24px, 3.2vw, 38px); margin-top: 6px; }
+    .deep-close { color: var(--text); border-color: var(--line-2); }
+    .deep-close:hover { background: var(--text); color: var(--bg); }
+    .deep-body { padding: 24px clamp(20px, 4vw, 40px) 60px; display: grid; gap: 22px; }
+    .deep-body figure { margin: 0; background: #fff; }
+    .deep-body figure.photo { background: #000; }
+    .deep-body figure img { width: 100%; max-height: 460px; object-fit: contain; }
+    .deep-body figure.photo img { object-fit: cover; }
+    .deep-body .sum { font-size: 19px; color: var(--text); margin: 0; }
+    .deep-body h4 { margin: 0 0 6px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .deep-body p { margin: 0; }
+    .deep-steps { display: grid; gap: 18px; }
+    .deep-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
+    .deep-body .dl div { grid-template-columns: 190px minmax(0, 1fr); }
 
-    /* ---------- contact ---------- */
-    .contact { padding: clamp(30px, 6vw, 72px); }
-    .contact h2 { font-size: clamp(40px, 6vw, 76px); }
-    .contact p { max-width: 36em; margin: 18px 0 0; font-size: 18px; color: color-mix(in srgb, var(--text) 88%, var(--muted)); }
-    .mail { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 32px; }
-    #email { font: 500 clamp(16px, 2.4vw, 22px)/1.3 var(--mono); color: var(--text); overflow-wrap: anywhere; text-decoration: none; border-bottom: 1px solid var(--hot); padding-bottom: 3px; }
-    #email:hover { color: var(--hot); }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-    .links a { font: 700 14px/1 var(--body); color: var(--text); text-decoration: none; border: 1px solid var(--line-2); padding: 12px 14px; border-radius: var(--radius); }
+    /* capabilities */
+    .caps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 44px; }
+    .cap { background: rgba(10, 12, 16, .86); padding: 20px 20px 22px; }
+    .cap .tag { color: var(--accent); }
+    .cap h3 { font-size: 19px; margin: 8px 0 6px; }
+    .cap p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .cap ul { margin: 10px 0 0; padding-left: 16px; font-size: 14.5px; display: grid; gap: 3px; }
+    .cap li::marker { color: var(--accent); }
+    .rnd { margin-top: 22px; padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 22px; align-items: center; }
+    .rnd .eq { font: 500 clamp(18px, 2.2vw, 24px)/1.3 var(--mono); color: var(--accent); }
+    .rnd p { margin: 8px 0 0; font-size: 15px; color: color-mix(in srgb, var(--text) 84%, var(--muted)); }
+    .nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 22px; }
+    .num { background: rgba(10, 12, 16, .86); padding: 16px 14px; }
+    .num .v { font: 600 26px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .num .v small { font: 400 .5em var(--mono); color: var(--accent); margin-left: 3px; }
+    .num p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+    .edu { margin-top: 22px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+    .edu .gpa { font: 600 44px/1 var(--sans); letter-spacing: -.03em; }
+    .edu .gpa small { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .1em; }
+
+    /* experience + contact */
+    .timeline { margin-top: 44px; display: grid; gap: 0; border-left: 1px solid var(--line-2); }
+    .job { position: relative; padding: 0 0 26px 26px; }
+    .job::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--accent); transform: rotate(45deg); }
+    .job:first-child::before { background: var(--accent); }
+    .job .when { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+    .job h3 { font-size: 20px; margin-top: 4px; }
+    .job .org { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+    .job ul { margin: 8px 0 0; padding-left: 16px; font-size: 15px; display: grid; gap: 4px; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
+    .contact { margin-top: 30px; padding: clamp(24px, 4vw, 40px); }
+    .contact h3 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; }
+    .contact p { color: color-mix(in srgb, var(--text) 84%, var(--muted)); margin: 12px 0 0; }
+    .mail { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+    #email { font: 500 clamp(15px, 2vw, 19px)/1.3 var(--mono); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; overflow-wrap: anywhere; }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+    .links a { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; border: 1px solid var(--line-2); padding: 12px 14px; }
     .links a:hover { background: var(--text); color: var(--bg); }
-    .site-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 40px; margin-top: 90px; border-top: 1px solid var(--line); }
+    .site-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 34px; margin-top: 80px; border-top: 1px solid var(--line); }
 
     /* ---------- motion ---------- */
     @media (prefers-reduced-motion: no-preference) {
-      .cue i { animation: cue 2.2s cubic-bezier(.6,0,.2,1) infinite; }
-      @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-      .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+      .cue i::after { animation: cue 2s cubic-bezier(.6, 0, .2, 1) infinite; }
+      @keyframes cue { to { top: 110%; } }
+      .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
       .js .reveal.in { opacity: 1; transform: none; }
-      .js .hero-copy > * { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
-      .js .hero-copy > :nth-child(2) { animation-delay: .1s; }
-      .js .hero-copy > :nth-child(3) { animation-delay: .2s; }
-      .js .hero-copy > :nth-child(4) { animation-delay: .3s; }
-      .js .hero-copy > :nth-child(5) { animation-delay: .4s; }
-      @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
     }
 
     /* ---------- responsive ---------- */
-    @media (max-width: 1000px) {
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 760px) {
-      .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--panel-solid); border-bottom: 1px solid var(--line); padding: 10px 16px 16px; }
-      .nav.open { display: flex; }
-      .menu-btn { display: inline-flex; }
-      .site-header { background: rgba(13, 23, 25, .92); }
-      .hero { padding-bottom: 56px; }
-      .cue { display: none; }
-      .cards, .about, .skills-grid { grid-template-columns: minmax(0, 1fr); }
-      .card.featured { grid-template-columns: minmax(0, 1fr); }
-      .featured .card-media { aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
-      .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .spec:last-child { grid-column: 1 / -1; }
-      .job, .dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-      .kv { grid-template-columns: minmax(0, 1fr); }
-      .section { padding-top: 100px; }
-      .scene-caption { display: none; }
+    @media (max-width: 1100px) { .tel-cam { display: none; } .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 820px) {
+      .nav { display: none; }
+      .hero { justify-content: flex-end; }
+      .hero::before { background: linear-gradient(to top, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .7) 50%, transparent 78%); }
+      .caps, .rnd { grid-template-columns: minmax(0, 1fr); }
+      .tiles { grid-template-columns: minmax(0, 1fr); }
+      .deep-body .dl div { grid-template-columns: minmax(0, 1fr); }
+      .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .num:last-child { grid-column: 1 / -1; }
+      .specs3 { grid-template-columns: minmax(0, 1fr); }
+      .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .telemetry { gap: 10px; padding-inline: 10px; }
+      .tel-wp span, .tel-pct { display: none; }
+      .sys-controls .sep, .sys-controls [data-view] { display: none; }
+      .hud-corner { display: none; }
+      .section { padding-top: 110px; }
+      .skip-intro { bottom: calc(var(--hud) + 12px); }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- The 3D hangar renders here (see the 3D module at the bottom) -->
+  <!-- 3D scene, callout pins and HUD frame -->
   <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="scene-caption" id="scene-caption" aria-hidden="true">Live 3D · two-stage axial turbine · schematic</div>
+  <div id="pins" aria-hidden="true"></div>
+  <span class="hud-corner tl" aria-hidden="true"></span><span class="hud-corner tr" aria-hidden="true"></span>
+  <span class="hud-corner bl" aria-hidden="true"></span><span class="hud-corner br" aria-hidden="true"></span>
+
+  <!-- Preloader: systems check -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-box">
+      <div class="title" id="loader-title">Systems check</div>
+      <div class="row"><span>Geometry</span><b id="ld-1">···</b></div>
+      <div class="row"><span>Materials + lighting</span><b id="ld-2">···</b></div>
+      <div class="row"><span>Camera rail</span><b id="ld-3">···</b></div>
+      <div class="loader-bar"><i id="loader-bar"></i></div>
+    </div>
+  </div>
+  <button type="button" class="skip-intro" id="skip-intro">Skip intro ›</button>
 
   <header class="site-header" id="header">
     <div class="bar">
       <a class="brand" href="#top"><span class="brand-mark">MM</span>Manuel Madueno</a>
-      <nav id="nav" class="nav" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button type="button" id="menu-toggle" class="menu-btn" aria-expanded="false" aria-controls="nav">
-        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>Menu
+      <nav class="nav" id="nav" aria-label="Sections"></nav>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>Menu
       </button>
     </div>
   </header>
 
+  <aside class="menu" id="menu" aria-label="Menu" hidden>
+    <div class="menu-top">
+      <span class="tag">Menu</span>
+      <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">✕</button>
+    </div>
+    <h4 class="tag">Sections</h4>
+    <div id="menu-sections"></div>
+    <h4 class="tag">Key projects</h4>
+    <div id="menu-projects"></div>
+    <div class="menu-foot"><span class="tag" id="menu-foot"></span></div>
+  </aside>
+
   <main id="main">
-    <!-- 1. HERO -->
-    <section class="hero" id="top" data-stage>
+    <!-- WAYPOINT 01: HERO -->
+    <section class="hero" id="top" data-wp="0" data-name="Hero">
       <div class="wrap">
-        <div class="hero-copy">
-          <p class="eyebrow">Senior · Aerospace Engineering · Embry-Riddle</p>
-          <h1>Manuel <em class="accent">Madueno</em></h1>
-          <p class="role">I like things that <b>burn</b>, <b>flow</b> and <b>spin</b>.</p>
-          <p class="value">I build, simulate and test aerospace hardware: turbine stages in ANSYS CFX, a Mach 3.5 ramjet in Fluent, wind tunnel experiments, and 3D-printed jet engine parts from six months at MTU Aero Engines.</p>
+        <div class="col">
+          <div class="sec-index"><b>01 / 04</b><span class="tag">Hero</span></div>
+          <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
+          <p class="role" id="hero-role"></p>
+          <p class="tagline" id="hero-tagline"></p>
           <div class="cta">
             <a class="btn" href="#projects">View projects
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
@@ -309,488 +369,532 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
             </a>
           </div>
-        </div>
-      </div>
-      <a class="cue" href="#projects" aria-label="Scroll to projects">Scroll<i></i></a>
-    </section>
-
-    <!-- 2. SELECTED PROJECTS (cards are built from the PROJECTS list in the script below) -->
-    <section class="section" id="projects" data-stage>
-      <div class="wrap">
-        <div class="shead reveal">
-          <p class="eyebrow">Selected projects</p>
-          <h2>Stuff I've built, simulated and <em class="accent">tested</em></h2>
-          <p>A mix of research, lab work and class projects. Open any card for the challenge, my approach and the outcome. The numbers all come from my own reports.</p>
-        </div>
-        <div class="filters reveal" role="group" aria-label="Filter projects">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-filter="research" aria-pressed="false">Research</button>
-          <button type="button" class="chip" data-filter="propulsion" aria-pressed="false">Propulsion</button>
-          <button type="button" class="chip" data-filter="aero" aria-pressed="false">Aerodynamics</button>
-          <button type="button" class="chip" data-filter="lab" aria-pressed="false">Labs &amp; testing</button>
-        </div>
-        <div class="cards" id="cards"></div>
-        <noscript><p class="label">Turn on JavaScript to see the project cards.</p></noscript>
-
-        <div class="more panel reveal">
-          <h3>More from my classes</h3>
-          <dl class="dl">
-            <div><dt>AE 315L · Fall 2026</dt><dd>Supersonic wind tunnel with schlieren at 25,000 fps: the separation shock in an overexpanded nozzle moved about 0.076 m downstream as NPR went from 1.84 to 2.58</dd></div>
-            <div><dt>AE 315L · Fall 2026</dt><dd>Canard delta wing on a six-component force balance from −4° to 34°: no stall, C<sub>L</sub> = 1.21 at 34° from vortex lift</dd></div>
-            <div><dt>AE 315L · Fall 2026</dt><dd>Flat-plate boundary layer with pitot traverses: grew from 3.06 mm to 6.03 mm between stations and stayed laminar, closer to Blasius than the 1/7 power law</dd></div>
-            <div><dt>EGR 101 · Fall 2023</dt><dd>Two-stage launch vehicle in CATIA V5 (team of 4): 63 ft long, $8,812 per pound of payload to low Earth orbit</dd></div>
-            <div><dt>PS 253 · Spring 2025</dt><dd>Measured Planck's constant with 10 LEDs (team of 4): h = 6.65×10⁻³⁴ J·s, 0.36% off the accepted value</dd></div>
-            <div><dt>EE 328 · Spring 2026</dt><dd>Circuits lab series, from DC to RLC damping: critical R = 4,472 Ω, f₀ = 7,117 Hz</dd></div>
-            <div><dt>COM 219 · Summer 2025</dt><dd>Gave a talk on Formula 1 aerodynamics: wings, diffuser, ground effect and DRS</dd></div>
-            <div><dt>COM 221 · Summer 2025</dt><dd>Technical report on toroidal propellers for UAVs: quieter, but harder to build</dd></div>
-            <div><dt>COM 221 · Summer 2025</dt><dd>Grant proposal for tracking wildfires with drones and satellite data (NASA ROSES-2024, $225k)</dd></div>
-            <div><dt>EGR 115 · Fall 2023</dt><dd>MATLAB program that picks an aircraft type for a route from airport and ticket data</dd></div>
-          </dl>
+          <a class="cue" href="#projects"><i></i>Explore systems</a>
         </div>
       </div>
     </section>
 
-    <!-- 3. ABOUT & SKILLS -->
-    <section class="section" id="about" data-stage>
+    <!-- WAYPOINT 02: ENGINEERING & PROJECTS -->
+    <section class="section" id="projects" data-wp="1" data-name="Projects">
       <div class="wrap">
-        <div class="shead reveal">
-          <p class="eyebrow">About &amp; skills</p>
-          <h2>Where I've been <em class="accent">learning</em></h2>
-        </div>
-
-        <div class="about">
-          <div class="bio panel reveal">
-            <p>I'm an aerospace engineering senior at Embry-Riddle who ended up obsessed with propulsion.</p>
-            <p>Right now I'm researching ammonia as a fuel that cools the engine before it burns, and last year I spent six months in Munich designing 3D-printed jet engine parts at MTU Aero Engines. Before that I worked on Formula SAE aero and on a 2,200 lbf rocket engine at the ERAU Rocket Propulsion Lab.</p>
-            <p>I'm open to internships and full-time roles anywhere in aerospace engineering: aerodynamics, structures, design, analysis, testing and, of course, propulsion.</p>
-          </div>
-          <figure class="portrait panel reveal" style="margin:0">
-            <img src="images/headshot.jpg" alt="Manuel Madueno" width="1024" height="1536" loading="lazy">
-            <figcaption class="label">Daytona Beach, FL</figcaption>
-          </figure>
-        </div>
-
-        <div class="specs reveal" aria-label="Some numbers I'm proud of">
-          <div class="spec"><div class="v">20<small>%</small></div><p>Lighter jet engine part after my topology optimization at MTU</p></div>
-          <div class="spec"><div class="v">+5<small>%</small></div><p>Stiffer at the same time</p></div>
-          <div class="spec"><div class="v">10<small>%</small></div><p>Less drag on our Formula SAE car floor</p></div>
-          <div class="spec"><div class="v">2,200<small>lbf</small></div><p>Rocket engine I helped design at the ERAU Rocket Propulsion Lab</p></div>
-          <div class="spec"><div class="v">0.05<small>°</small></div><p>Off from theory on the NACA 1408 zero-lift angle</p></div>
-        </div>
-
-        <p class="sub reveal">Experience</p>
-        <div class="timeline">
-          <article class="job panel reveal">
-            <div><div class="when">Aug 2026 – Present</div><div class="where">Daytona Beach, FL</div></div>
-            <div>
-              <h3>Undergraduate Research Assistant <span class="now">Now</span></h3>
-              <div class="org">Hypersonic Wind Tunnel Research Lab · Embry-Riddle</div>
-              <ul>
-                <li>I'm studying whether ammonia can work as a regenerative coolant and a hydrogen carrier at the same time, looking at how it cracks and how much heat it can absorb for ground-based scramjet and RDE tests.</li>
-                <li>I'm modeling coupled heat transfer and ammonia cracking in cooling channels in ANSYS Fluent, tracking wall temperature, hydrogen yield and pressure loss.</li>
-                <li>I'm comparing ammonia-derived H₂/NH₃ blends against conventional fuels on combustion performance and system-level trade-offs.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="job panel reveal">
-            <div><div class="when">Summer 2026</div><div class="where">Daytona Beach, FL</div></div>
-            <div>
-              <h3>Turbine Design Intern</h3>
-              <div class="org">Gas Turbine Lab · Embry-Riddle</div>
-              <ul>
-                <li>I built a two-stage axial turbine CFD benchmark from the ground up: mean-line design, blade geometry, meshing and steady-state runs in ANSYS CFX, checked against my own mean-line numbers.</li>
-                <li>I documented every boundary condition, assumption and step, so the next student can rerun it and get the same answer.</li>
-                <li>It's turning into an open-source teaching and research resource, headed for peer review, for the 30–40+ students who take turbomachinery each year.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="job panel reveal">
-            <div><div class="when">Jul 2025 – Dec 2025</div><div class="where">Munich, Germany</div></div>
-            <div>
-              <h3>Structural Design &amp; Analysis Engineering Intern</h3>
-              <div class="org">MTU Aero Engines AG · Additive Manufacturing</div>
-              <ul>
-                <li>I spent six months on the additive manufacturing team designing and analyzing 3D-printed jet engine components.</li>
-                <li>I ran FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads, and with topology optimization I made one part 20% lighter and 5% stiffer.</li>
-                <li>I wrote up my results and proposed design changes that made the parts easier to print and cut down on post-processing.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="job panel reveal">
-            <div><div class="when">Sep 2024 – Apr 2025</div><div class="where">Daytona Beach, FL</div></div>
-            <div>
-              <h3>Aerodynamics Engineer</h3>
-              <div class="org">Formula SAE · Embry-Riddle</div>
-              <ul>
-                <li>I worked on the car's aero package in ANSYS Fluent.</li>
-                <li>I put pressure taps on the floor, processed the data in Python and compared it with the CFD. The floor changes cut drag by 10%.</li>
-                <li>Less drag meant faster laps, and it was great to see the simulations pay off on track.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <p class="sub reveal">Skills &amp; education</p>
-        <div class="skills-grid">
-          <div class="panel reveal">
-            <dl class="dl">
-              <div><dt>Programming / CAD</dt><dd>MATLAB, Python, Excel (mean-line turbine design), CATIA V5, Siemens NX, Autodesk Inventor</dd></div>
-              <div><dt>Simulation</dt><dd>ANSYS (Fluent, CFX, BladeGen, TurboGrid, CFD-Post), Abaqus, Altair HyperWorks, XFOIL, USAF Digital DATCOM</dd></div>
-              <div><dt>Experimental</dt><dd>Wind tunnel manometer dashboard construction, pressure-tap instrumentation, pitot-probe traverses, wake-survey drag measurement, schlieren imaging, six-component force balance, differential pressure transducers, uncertainty propagation, design testing, verification and validation</dd></div>
-              <div><dt>How I work</dt><dd>Driven, detail-oriented and organized. I communicate clearly and I like working on a team.</dd></div>
-            </dl>
-          </div>
-          <div class="edu panel reveal">
-            <span class="label">Education</span>
-            <h3>Embry-Riddle Aeronautical University</h3>
-            <div class="label" style="text-transform:none;letter-spacing:.02em;font-size:13px">B.S. Aerospace Engineering · Aug 2023 – Dec 2027</div>
-            <div class="gpa">3.80<small> / 4.0 GPA</small></div>
-            <div class="edu-tags"><span>Dean's List</span><span>Student-Athlete</span></div>
-          </div>
+        <div class="col">
+          <div class="sec-index reveal"><b>02 / 04</b><span class="tag">Engineering &amp; projects</span></div>
+          <h2 data-flap>Projects</h2>
+          <p class="lead reveal">Pick one to go deeper.</p>
+          <div class="tiles" id="tiles"></div>
+          <button type="button" class="sbtn reveal" style="margin-top:16px" data-deep="more">More from my classes ›</button>
         </div>
       </div>
     </section>
 
-    <!-- 4. CONTACT -->
-    <section class="section" id="contact" data-stage>
+    <!-- WAYPOINT 03: CAPABILITIES & R&D -->
+    <section class="section" id="capabilities" data-wp="2" data-name="Capabilities">
       <div class="wrap">
-        <div class="contact panel reveal">
-          <p class="eyebrow">Contact</p>
-          <h2 style="margin-top:14px">Let's <em class="accent">work together</em>.</h2>
-          <p>I'm open to internships and full-time roles anywhere in aerospace engineering: aerodynamics, structures, design, analysis, testing and, of course, propulsion. I've done CFD, FEA, CAD and wind tunnel work. If your team has a problem worth solving, I'd love to hear from you.</p>
-          <div class="mail">
-            <a id="email" href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a>
-            <button type="button" id="copy" class="btn ghost">Copy email</button>
+        <div class="col">
+          <div class="sec-index reveal"><b>03 / 04</b><span class="tag">Technical capabilities &amp; R&amp;D</span></div>
+          <h2 data-flap>Capabilities</h2>
+          <div class="caps reveal" id="caps"></div>
+          <ul class="chips reveal" id="tools" aria-label="Tools"></ul>
+          <button type="button" class="rnd panel reveal" id="rnd" data-deep="research"></button>
+          <div class="nums reveal" id="nums" aria-label="Some numbers I'm proud of"></div>
+          <div class="edu panel reveal" id="edu"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAYPOINT 04: EXPERIENCE & CONTACT -->
+    <section class="section" id="contact" data-wp="3" data-name="Contact">
+      <div class="wrap">
+        <div class="col">
+          <div class="sec-index reveal"><b>04 / 04</b><span class="tag">Experience &amp; contact</span></div>
+          <h2 data-flap>Flight log</h2>
+          <div class="timeline" id="timeline"></div>
+          <button type="button" class="sbtn reveal" data-deep="experience">Full experience ›</button>
+          <div class="contact panel reveal">
+            <h3>Let's work together.</h3>
+            <p id="contact-text"></p>
+            <div class="mail">
+              <a id="email" href="#"></a>
+              <button type="button" id="copy" class="sbtn">Copy email</button>
+            </div>
+            <div class="links" id="links"></div>
           </div>
-          <div class="links" id="links"></div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap site-footer">
-    <span class="label">© <span id="year">2026</span> Manuel Madueno</span>
-    <span class="label">Rev. Dec 2026</span>
+    <span class="tag">© <span id="year">2026</span> Manuel Madueno</span>
+    <span class="tag">Rev. Dec 2026</span>
   </footer>
 
-  <!-- Project detail drawer -->
-  <dialog class="drawer" id="drawer" aria-labelledby="d-title">
-    <div class="d-head">
-      <div><span class="label" id="d-label"></span><h3 id="d-title"></h3></div>
-      <button type="button" class="d-close" id="d-close" aria-label="Close details">✕</button>
+  <!-- Deep-dive view: a project, the research, the full experience or the class list -->
+  <dialog class="deep" id="deep" aria-labelledby="deep-title">
+    <div class="deep-head">
+      <div><span class="tag" id="deep-tag"></span><h3 id="deep-title"></h3></div>
+      <button type="button" class="menu-close deep-close" id="deep-close" aria-label="Close">✕</button>
     </div>
-    <div class="d-media" id="d-media"></div>
-    <div class="d-body" id="d-body"></div>
+    <div class="deep-body" id="deep-body"></div>
   </dialog>
 
-  <!-- =====================================================================
-       CONTENT + UI (plain JavaScript, works without 3D)
-       ===================================================================== -->
+  <!-- Telemetry bar + 3D controls -->
+  <div class="telemetry" id="telemetry">
+    <span class="tel-wp">WP <b id="tel-wp">01</b> / 04 <span id="tel-name">· Hero</span></span>
+    <span class="tel-bar" aria-hidden="true"><i id="tel-bar"></i></span>
+    <span class="tel-pct" id="tel-pct">000%</span>
+    <span class="tel-cam" id="tel-cam">CAM X +0.00 Y +0.00 Z +0.00</span>
+    <span class="sys-controls" role="group" aria-label="3D view controls">
+      <button type="button" data-system="turbine" aria-pressed="true">Turbine</button>
+      <button type="button" data-system="ramjet" aria-pressed="false">Ramjet</button>
+      <button type="button" data-system="rocket" aria-pressed="false">Rocket</button>
+      <span class="sep"></span>
+      <button type="button" data-view="wire" aria-pressed="false">Wire</button>
+      <button type="button" data-view="explode" aria-pressed="false">Explode</button>
+      <button type="button" data-view="pins" aria-pressed="false">Callouts</button>
+    </span>
+  </div>
+
+  <!-- GSAP + ScrollTrigger (CDN). The page still works if they fail to load. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
   <script>
-  (function () {
-    var root = document.documentElement;
-    root.classList.add('js');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* -------------------------------------------------------------------
-       SITE CONFIG: links shown in the contact section.
-       Leave a value empty ('') to hide that link.
-       ------------------------------------------------------------------- */
-    var CONFIG = {
+  /* =======================================================================
+     PORTFOLIO_DATA: everything on the page comes from here.
+     Swap in your own text, numbers, projects and links.
+     ======================================================================= */
+  var PORTFOLIO_DATA = {
+    name: ['Manuel', 'Madueno'],
+    role: 'Aerospace engineering · Senior · Embry-Riddle',
+    tagline: 'I like things that burn, flow and spin.',
+    mission: 'I build, simulate and test aerospace hardware: turbine stages in ANSYS CFX, a Mach 3.5 ramjet in Fluent, wind tunnel experiments, and 3D-printed jet engine parts from six months at MTU Aero Engines.',
+    location: 'Daytona Beach, FL',
+    email: 'mmaduenopita@gmail.com',
+    links: {
       github: 'https://github.com/maduenomerau',
-      linkedin: ''
-    };
+      linkedin: '',             // add your LinkedIn URL to show the button
+      resume: ''                // e.g. 'Madueno_Resume.pdf' placed next to index.html
+    },
 
-    /* -------------------------------------------------------------------
-       PROJECTS: one entry per card. Edit freely.
-         cat:   space-separated filters (research, propulsion, aero, lab)
-         image: file in images/ ('' for none); photo: true for photos/renders
-         airfoil: true draws the NACA 1408 / 0008 outline instead of an image
-         kv:    up to three [label, value] pairs shown in the drawer
-       ------------------------------------------------------------------- */
-    var PROJECTS = [
+    /* 3D model. Leave url empty to use the built-in procedural assemblies.
+       To use your own: put a .glb/.gltf next to index.html and set url. */
+    model: { url: '', name: 'Custom model' },
+
+    /* The three built-in systems, their captions and callout pins (pins are
+       positioned in the 3D code; the text lives here). */
+    systems: {
+      turbine: { name: 'Two-stage axial turbine', pins: ['Stator N1', 'Rotor R1', 'N2 LE re-angled · hub −24° → −35°', 'Rotor R2 · re-staggered', 'Casing · cooling flows next', 'Mean line · 170 kg/s · 12,000 rpm'] },
+      ramjet:  { name: 'Hydrogen ramjet · AE 403 geometry', pins: ['Spike · 17.5° cone', 'Conical shock · β = 25.2°', 'Terminal shock', 'H₂ burns behind the base', 'CD nozzle · φmax 0.365'] },
+      rocket:  { name: 'Liquid rocket engine', pins: ['Injector', 'Combustion chamber', 'Throat', 'Bell nozzle', '2,200 lbf thrust'] }
+    },
+
+    /* Projects. featured: true puts it in the menu's Key projects list.
+       system links the "View in 3D" button to a model. */
+    projects: [
       {
-        id: 'ammonia', featured: true, cat: 'research propulsion',
-        label: 'Hypersonic Wind Tunnel Research Lab · Since Aug 2026',
-        title: 'Can ammonia cool the engine and then fuel it?',
-        summary: 'Undergrad research on ammonia as a regenerative coolant that cracks into hydrogen on its way to the combustor, for scramjets and rotating detonation engines.',
-        tags: ['ANSYS Fluent', 'Reacting flow', 'Heat transfer', 'Scramjet', 'RDE'],
-        image: '', reaction: true,
-        kv: [['Reaction', '2 NH₃ → N₂ + 3 H₂'], ['ΔH°', '≈ +92 kJ per 2 mol NH₃'], ['Status', 'Ongoing']],
-        challenge: 'Scramjet and RDE walls get brutally hot. What if the fuel did two jobs? Ammonia run through channels in the hot wall soaks up heat, and once it\'s hot enough it cracks into hydrogen and nitrogen, so the wall stays cooler and the engine gets a fuel that burns much more easily than plain ammonia.',
-        approach: 'I\'m building ANSYS Fluent models of the cooling channels that couple the heat transfer with the cracking reaction, so I can see what happens to wall temperature, hydrogen yield and pressure loss as I change the flow and heating conditions. I\'m also comparing hydrogen/ammonia blends with conventional fuels.',
-        outcome: 'Work in progress since August 2026. The end goal is a carbon-free fuel that\'s actually easy to store.'
-      },
-      {
-        id: 'ramjet', cat: 'propulsion',
+        id: 'ramjet', code: 'P-01', featured: true, system: 'ramjet', status: 'Complete',
         label: 'AE 403 Jet Propulsion · Fall 2026',
         title: 'Hydrogen ramjet at Mach 3.5',
         summary: 'An axisymmetric hydrogen ramjet in ANSYS Fluent: five fuel pressures, an unstart limit, and a net-positive engine at φ = 0.365.',
-        tags: ['ANSYS Fluent', 'MATLAB', 'Compressible flow', 'Combustion'],
-        image: 'ae403-ramjet-mach-contour.png', imageAlt: 'Mach number contour of the axisymmetric ramjet at 14 MPa fuel pressure: conical shock off the inlet spike, low-speed combustor, and the nozzle accelerating the exhaust back to supersonic',
-        kv: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']],
-        challenge: 'Find how much hydrogen a ramjet cruising at Mach 3.5 at sea level can burn before the inlet unstarts, and whether it still makes net thrust once the drag of the whole vehicle counts.',
-        approach: 'I ran five Fluent cases from 8 to 20 MPa of fuel pressure, 105,000 iterations each, then pulled every number out of the case and data files with my own MATLAB scripts. I also built a 1-D inlet model (conical shock, normal shock, isentropic diffuser) to check the CFD at the combustor entrance.',
-        outcome: 'Up to 14 MPa the engine stayed started; at 17 and 20 MPa the terminal shock got pushed out of the inlet. At φ = 0.365 it makes 308 N of thrust at an Isp of 2,446 s and is still net-positive (+228.5 N) after the external drag. My 1-D model landed within a few percent of the CFD. Some hydrogen leaves the nozzle unburned, so a longer combustor or better injection is the obvious next step.'
+        specs: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']],
+        tools: ['ANSYS Fluent', 'MATLAB', 'Compressible flow', 'Combustion'],
+        image: 'ae403-ramjet-mach-contour.png', imageAlt: 'Mach number contour of the ramjet at 14 MPa fuel pressure: conical shock off the spike, low-speed combustor, and the nozzle accelerating the exhaust',
+        problem: 'Find how much hydrogen a ramjet cruising at Mach 3.5 at sea level can burn before the inlet unstarts, and whether it still makes net thrust once the drag of the whole vehicle counts.',
+        analysis: 'I ran five Fluent cases from 8 to 20 MPa of fuel pressure, 105,000 iterations each, then pulled every number out of the case and data files with my own MATLAB scripts. I also built a 1-D inlet model (conical shock, normal shock, isentropic diffuser) to check the CFD at the combustor entrance.',
+        results: 'Up to 14 MPa the engine stayed started; at 17 and 20 MPa the terminal shock got pushed out of the inlet. At φ = 0.365 it makes 308 N of thrust at an Isp of 2,446 s and is still net-positive (+228.5 N) after the external drag. My 1-D model landed within a few percent of the CFD. Some hydrogen leaves the nozzle unburned, so a longer combustor or better injection is the obvious next step.'
       },
       {
-        id: 'cfx', cat: 'propulsion',
+        id: 'cfx', code: 'P-02', featured: true, system: 'turbine', status: 'Ongoing',
         label: 'Gas Turbine Lab · Summer 2026',
-        title: 'Second-stage redesign in ANSYS CFX',
-        summary: 'A four-row CFX model of a two-stage axial turbine, used to track down why stage 2 underperforms. Turned into a symposium poster.',
-        tags: ['ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post'],
+        title: 'Second-stage turbine redesign in ANSYS CFX',
+        summary: 'A four-row CFX model of a two-stage axial turbine, used to track down why stage 2 underperforms. Presented as a poster.',
+        specs: [['Stage 2 πt', '1.69'], ['Stage 2 ηtt', '0.750'], ['N2 LE, hub', '−24° → −35°']],
+        tools: ['ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post'],
         image: '',
-        kv: [['Stage 2 πt', '1.69'], ['Stage 2 ηtt', '0.750'], ['N2 LE, hub', '−24° → −35°']],
-        challenge: 'Stage 2 fell well short of my mean-line numbers (pressure ratio 2.01, ηtt 0.893), and at first the rotor looked like the culprit.',
-        approach: 'I set up a steady, four-row, single-passage model in CFX (mixing planes, SST). The blade-loading plots showed a leading-edge spike on rotor R2, worst at the hub, so I treated it as an incidence problem. Re-staggering R2 helped, but it showed me the real culprit was upstream: stator N2 had incidence spikes at every span. I re-angled the N2 leading edge in BladeGen to match my mean-line angles, remeshed in TurboGrid and reran.',
-        outcome: 'Stage 2 now gives a pressure ratio of 1.69 and ηtt = 0.750. The incidence spike is gone and nothing separates at any span, so what\'s still holding the stage back is blade turning and throat area. I put this on a poster for Embry-Riddle\'s Fall 2026 research symposium, and next up is recovering the loading so I can add the cooling flows back in.'
+        problem: 'Stage 2 fell well short of my mean-line numbers (pressure ratio 2.01, ηtt 0.893), and at first the rotor looked like the culprit.',
+        analysis: 'I set up a steady, four-row, single-passage model in CFX (mixing planes, SST). The blade-loading plots showed a leading-edge spike on rotor R2, worst at the hub, so I treated it as an incidence problem. Re-staggering R2 helped, but it showed me the real culprit was upstream: stator N2 had incidence spikes at every span. I re-angled the N2 leading edge in BladeGen to match my mean-line angles, remeshed in TurboGrid and reran.',
+        results: 'Stage 2 now gives a pressure ratio of 1.69 and ηtt = 0.750. The incidence spike is gone and nothing separates at any span, so what\'s still holding the stage back is blade turning and throat area. I put this on a poster for Embry-Riddle\'s Fall 2026 research symposium, and next up is recovering the loading so I can add the cooling flows back in.'
       },
       {
-        id: 'meanline', cat: 'propulsion',
+        id: 'meanline', code: 'P-03', system: 'turbine', status: 'Ongoing',
         label: 'Turbine design · Fall 2026',
         title: 'Two-stage axial turbine, mean-line design',
         summary: 'A mean-line model in Excel for a 170 kg/s, 12,000 RPM two-stage turbine, and two ways to rescue an under-loaded second stage.',
-        tags: ['Excel', 'Velocity triangles', 'Free vortex'],
+        specs: [['Stage 1 ψ', '1.9'], ['Stage 2 ψ', '1.03 → 1.50'], ['Rotor exit Mrel', '1.32']],
+        tools: ['Excel', 'Velocity triangles', 'Free vortex'],
         image: '',
-        kv: [['Stage 1 ψ', '1.9'], ['Stage 2 ψ', '1.03 → 1.50'], ['Rotor exit Mrel', '1.32']],
-        challenge: 'Stage 1 hit a load factor of 1.9 and 70 MW, but stage 2 only reached 1.03, way under the 1.5 target.',
-        approach: 'I built the mean-line model in Excel for 170 kg/s at 1700 K and 12,000 RPM, with velocity triangles and free-vortex radial distributions at every station, then tried two fixes for stage 2.',
-        outcome: 'Dropping the mean radius worked but gave negative reaction at the hub. Adding −220 m/s of exit counter-swirl passed every check, but it pushed the rotor exit transonic (relative Mach 1.32), so next up is an outlet guide vane.'
+        problem: 'Stage 1 hit a load factor of 1.9 and 70 MW, but stage 2 only reached 1.03, way under the 1.5 target.',
+        analysis: 'I built the mean-line model in Excel for 170 kg/s at 1700 K and 12,000 RPM, with velocity triangles and free-vortex radial distributions at every station, then tried two fixes for stage 2.',
+        results: 'Dropping the mean radius worked but gave negative reaction at the hub. Adding −220 m/s of exit counter-swirl passed every check, but it pushed the rotor exit transonic (relative Mach 1.32), so next up is an outlet guide vane.'
       },
       {
-        id: 't34c', cat: 'aero',
+        id: 't34c', code: 'P-04', featured: true, system: null, status: 'Complete',
         label: 'AE 413 Stability & Control · Fall 2026',
         title: 'Roll stability of a modified T-34C',
         summary: 'Hand calculations vs. USAF Digital DATCOM for a trainer\'s roll stability, and exactly where the two disagree (team of four).',
-        tags: ['MATLAB', 'USAF Digital DATCOM', 'Strip theory'],
-        image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Bar chart of each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM; DATCOM\'s wing-body interference term is the largest piece and the hand method leaves it out',
-        kv: [['Clβ, hand', '−0.111 /rad'], ['Clβ, DATCOM', '−0.201 /rad'], ['Gap after fixes', '13%']],
-        challenge: 'In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer. My part was the roll stability: does the airplane roll back toward level after a gust, and do our MATLAB hand calculations agree with DATCOM?',
-        approach: 'I built Clβ from dihedral, sweep and the fin with strip theory and DATCOM factors, then split DATCOM\'s answer into wing, body and tail pieces to see where the two methods disagreed.',
-        outcome: 'My hand estimate was −0.111 /rad, with dihedral doing about 69% of the work, while DATCOM said −0.201 /rad. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method set it to zero. Adding that term and measuring the fin from the same reference DATCOM uses brings my estimate to −0.226 /rad, within 13%.'
+        specs: [['Clβ, hand', '−0.111 /rad'], ['Clβ, DATCOM', '−0.201 /rad'], ['Gap after fixes', '13%']],
+        tools: ['MATLAB', 'USAF Digital DATCOM', 'Strip theory'],
+        image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Bar chart of each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM',
+        problem: 'In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer. My part was the roll stability: does the airplane roll back toward level after a gust, and do our MATLAB hand calculations agree with DATCOM?',
+        analysis: 'I built Clβ from dihedral, sweep and the fin with strip theory and DATCOM factors, then split DATCOM\'s answer into wing, body and tail pieces to see where the two methods disagreed.',
+        results: 'My hand estimate was −0.111 /rad, with dihedral doing about 69% of the work, while DATCOM said −0.201 /rad. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method set it to zero. Adding that term and measuring the fin from the same reference DATCOM uses brings my estimate to −0.226 /rad, within 13%.'
       },
       {
-        id: 'naca4412', cat: 'aero lab',
+        id: 'naca4412', code: 'P-05', featured: true, system: null, status: 'Complete',
         label: 'AE 315L Aerodynamics Lab · Fall 2026',
         title: 'Lift and drag on a NACA 4412',
         summary: 'Wind tunnel lift, moment and drag from −10° to 15°, against a 201-panel potential-flow code.',
-        tags: ['Pressure scanner', 'Wake survey', 'MATLAB', 'Panel method'],
-        image: 'ae314l-naca4412-lift-curve.png', imageAlt: 'Measured lift coefficient of a NACA 4412 from −10 to 15 degrees against the panel-code prediction; the measured curve peaks near 9 degrees and drops after stall while potential flow keeps rising',
-        kv: [['Cl,max', '1.29 at 9°'], ['Cd,min', '0.0111'], ['Best L/D', '≈ 70 at 6°']],
-        challenge: 'Measure lift, moment and drag on a 6 in NACA 4412 and see where potential flow stops telling the truth.',
-        approach: 'I tested nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it all with a 201-panel potential-flow code.',
-        outcome: 'The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code happily kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.'
+        specs: [['Cl,max', '1.29 at 9°'], ['Cd,min', '0.0111'], ['Best L/D', '≈ 70 at 6°']],
+        tools: ['Pressure scanner', 'Wake survey', 'MATLAB', 'Panel method'],
+        image: 'ae314l-naca4412-lift-curve.png', imageAlt: 'Measured lift coefficient of a NACA 4412 against the panel-code prediction; the measured curve stalls near 9 degrees while potential flow keeps rising',
+        problem: 'Measure lift, moment and drag on a 6 in NACA 4412 and see where potential flow stops telling the truth.',
+        analysis: 'I tested nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it all with a 201-panel potential-flow code.',
+        results: 'The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code happily kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.'
       },
       {
-        id: 'cylinder', cat: 'aero lab',
+        id: 'cylinder', code: 'P-06', system: null, status: 'Complete',
         label: 'AE 315L Aerodynamics Lab · Fall 2026',
         title: 'Pressure distribution and drag on a cylinder',
         summary: 'One rotating pressure tap, two tunnel speeds, and a drag coefficient within 1% of the reference curve.',
-        tags: ['MATLAB', 'Pressure taps', 'Uncertainty propagation'],
-        image: 'ae314l-cylinder-cp-distribution.png', imageAlt: 'Measured pressure coefficient around a circular cylinder at 8 and 10 m/s compared with potential flow; the measured curve flattens after separation near 65 degrees',
-        kv: [['Cd', '1.002 ± 0.013'], ['Separation', '≈ 65°'], ['Re', '≈ 2×10⁴']],
-        challenge: 'Get the drag of a 1.4 in cylinder from a single pressure tap and check it against the reference curve.',
-        approach: 'I rotated the cylinder from −10° to 190° at two tunnel speeds, then integrated the Cp in MATLAB to get drag, with uncertainty.',
-        outcome: 'The front followed potential flow really well. Then the flow separated around 65° and the back sat at a flat Cp of about −0.9, which is where basically all the drag comes from. I got Cd = 1.002 ± 0.013 and 1.064 ± 0.014 at Re ≈ 2×10⁴, within 1% and 6% of the reference curve.'
+        specs: [['Cd', '1.002 ± 0.013'], ['Separation', '≈ 65°'], ['Re', '≈ 2×10⁴']],
+        tools: ['MATLAB', 'Pressure taps', 'Uncertainty propagation'],
+        image: 'ae314l-cylinder-cp-distribution.png', imageAlt: 'Measured pressure coefficient around a circular cylinder compared with potential flow; the measured curve flattens after separation near 65 degrees',
+        problem: 'Get the drag of a 1.4 in cylinder from a single pressure tap and check it against the reference curve.',
+        analysis: 'I rotated the cylinder from −10° to 190° at two tunnel speeds, then integrated the Cp in MATLAB to get drag, with uncertainty.',
+        results: 'The front followed potential flow really well. Then the flow separated around 65° and the back sat at a flat Cp of about −0.9, which is where basically all the drag comes from. I got Cd = 1.002 ± 0.013 and 1.064 ± 0.014 at Re ≈ 2×10⁴, within 1% and 6% of the reference curve.'
       },
       {
-        id: 'rocket', cat: 'propulsion lab',
+        id: 'rocket', code: 'P-07', featured: true, system: 'rocket', status: 'Complete',
         label: 'ERAU Rocket Propulsion Lab · Fall 2024',
         title: '2,200 lbf rocket engine',
         summary: 'Engine parts for the lab\'s 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.',
-        tags: ['Autodesk Inventor', 'Design for manufacturing', 'Design reviews'],
+        specs: [['Thrust', '2,200 lbf'], ['CAD', 'Inventor'], ['Stage', 'Static fire']],
+        tools: ['Autodesk Inventor', 'Design for manufacturing', 'Design reviews'],
         image: 'rocket-engine-static-fire.jpg', photo: true, imageAlt: 'Liquid rocket engine firing horizontally on its test stand during a static fire',
-        kv: [['Thrust', '2,200 lbf'], ['CAD', 'Inventor'], ['Stage', 'Static fire']],
-        challenge: 'The lab\'s MOE team was building a 2,200 lbf rocket engine from concept all the way to flight-test prep, and every part had to be something we could actually make.',
-        approach: 'My job was designing and modeling engine parts in Autodesk Inventor, so tolerances and design for manufacturing were a big deal. We went through a lot of design reviews and changed parts based on feedback and test data.',
-        outcome: 'The engine got to static fire.'
+        problem: 'The lab\'s MOE team was building a 2,200 lbf rocket engine from concept all the way to flight-test prep, and every part had to be something we could actually make.',
+        analysis: 'My job was designing and modeling engine parts in Autodesk Inventor, so tolerances and design for manufacturing were a big deal. We went through a lot of design reviews and changed parts based on feedback and test data.',
+        results: 'The engine got to static fire.'
       },
       {
-        id: 'ae307', cat: 'aero',
+        id: 'ae307', code: 'P-08', system: null, status: 'Complete',
         label: 'AE 307 Incompressible Aerodynamics · Spring 2026',
         title: 'Cambered vs. symmetric airfoil',
         summary: 'NACA 1408 vs. NACA 0008 with a viscous/inviscid panel code (team of three).',
-        tags: ['MATLAB', 'mfoil', 'Panel method'],
-        image: '', airfoil: true,
-        kv: [['α₀, NACA 1408', '−1.10°'], ['Theory', '−1.15°'], ['Re', '≈ 3×10⁶']],
-        challenge: 'Compare a NACA 1408 and a NACA 0008 from −5° to 10° at Re ≈ 3×10⁶.',
-        approach: 'In a team of three we used mfoil, a MATLAB viscous/inviscid panel code. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged.',
-        outcome: 'My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).'
+        specs: [['α₀, NACA 1408', '−1.10°'], ['Thin-airfoil theory', '−1.15°'], ['Re', '≈ 3×10⁶']],
+        tools: ['MATLAB', 'mfoil', 'Panel method'],
+        image: 'ae307-naca1408-pressure-distribution.png', imageAlt: 'Pressure distribution over the NACA 1408 airfoil from the panel code',
+        problem: 'Compare a NACA 1408 and a NACA 0008 from −5° to 10° at Re ≈ 3×10⁶.',
+        analysis: 'In a team of three we used mfoil, a MATLAB viscous/inviscid panel code. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged.',
+        results: 'My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).'
       }
-    ];
+    ],
 
-    /* ---------- NACA 4-digit outline (used for the AE 307 card) ---------- */
-    function naca(m, p, t, n, s, ox, oy) {
-      var up = [], lo = [];
-      for (var i = 0; i <= n; i++) {
-        var x = (1 - Math.cos(Math.PI * i / n)) / 2;
-        var yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.1260 * x - 0.3516 * x * x + 0.2843 * x * x * x - 0.1015 * x * x * x * x);
-        var yc = 0, dy = 0;
-        if (m > 0) {
-          if (x < p) { yc = m / (p * p) * (2 * p * x - x * x); dy = 2 * m / (p * p) * (p - x); }
-          else { yc = m / ((1 - p) * (1 - p)) * ((1 - 2 * p) + 2 * p * x - x * x); dy = 2 * m / ((1 - p) * (1 - p)) * (p - x); }
-        }
-        var th = Math.atan(dy);
-        up.push([x - yt * Math.sin(th), yc + yt * Math.cos(th)]);
-        lo.push([x + yt * Math.sin(th), yc - yt * Math.cos(th)]);
-      }
-      return up.reverse().concat(lo.slice(1)).map(function (q, i) {
-        return (i ? 'L' : 'M') + (ox + q[0] * s).toFixed(1) + ' ' + (oy - q[1] * s).toFixed(1);
-      }).join(' ') + 'Z';
-    }
-    function airfoilSVG() {
-      return '<svg viewBox="0 0 400 120" role="img" aria-label="NACA 1408 and NACA 0008 airfoil profiles overlaid">' +
-        '<line x1="14" x2="386" y1="58" y2="58" stroke="rgba(238,232,218,.25)" stroke-dasharray="4 4"/>' +
-        '<path d="' + naca(0, 0, 0.08, 80, 360, 20, 58) + '" fill="none" stroke="#98A8A5" stroke-width="1.6"/>' +
-        '<path d="' + naca(0.01, 0.4, 0.08, 80, 360, 20, 58) + '" fill="none" stroke="#D9B46A" stroke-width="1.8"/>' +
-        '<text x="20" y="108" font-family="IBM Plex Mono, monospace" font-size="10" fill="#98A8A5">NACA 1408 (brass) vs. NACA 0008 · t/c = 8%</text></svg>';
-    }
-    function reactionSVG() {
-      return '<svg viewBox="0 0 400 170" role="img" aria-label="Ammonia flowing through cooling channels in a hot wall and cracking into hydrogen and nitrogen">' +
-        '<text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="11" fill="#98A8A5">COOLANT FLOW · NH₃ heats, then cracks</text>' +
-        '<rect x="12" y="40" width="376" height="96" rx="4" fill="rgba(224,122,63,.14)" stroke="rgba(238,232,218,.2)"/>' +
-        [0, 1, 2, 3, 4].map(function (i) {
-          var x = 30 + i * 72, h = ['NH₃', 'NH₃', 'NH₃ H₂', 'H₂ N₂', 'H₂ H₂'][i];
-          return '<rect x="' + x + '" y="58" width="54" height="60" rx="3" fill="#0D1719" stroke="rgba(238,232,218,.3)"/>' +
-            '<text x="' + (x + 27) + '" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="' + (i > 1 ? '#9CC7C1' : '#EEE8DA') + '">' + h + '</text>';
-        }).join('') +
-        '<path d="M16 152 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#E07A3F" stroke-width="1.5"/>' +
-        '</svg>';
-    }
+    /* Smaller items: [course and term, one line] */
+    more: [
+      ['AE 315L · Fall 2026', 'Supersonic wind tunnel with schlieren at 25,000 fps: the separation shock in an overexpanded nozzle moved about 0.076 m downstream as NPR went from 1.84 to 2.58'],
+      ['AE 315L · Fall 2026', 'Canard delta wing on a six-component force balance from −4° to 34°: no stall, CL = 1.21 at 34° from vortex lift'],
+      ['AE 315L · Fall 2026', 'Flat-plate boundary layer with pitot traverses: grew from 3.06 mm to 6.03 mm between stations and stayed laminar, closer to Blasius than the 1/7 power law'],
+      ['EGR 101 · Fall 2023', 'Two-stage launch vehicle in CATIA V5 (team of 4): 63 ft long, $8,812 per pound of payload to low Earth orbit'],
+      ['PS 253 · Spring 2025', 'Measured Planck\'s constant with 10 LEDs (team of 4): h = 6.65×10⁻³⁴ J·s, 0.36% off the accepted value'],
+      ['EE 328 · Spring 2026', 'Circuits lab series, from DC to RLC damping: critical R = 4,472 Ω, f₀ = 7,117 Hz'],
+      ['COM 219 · Summer 2025', 'Gave a talk on Formula 1 aerodynamics: wings, diffuser, ground effect and DRS'],
+      ['COM 221 · Summer 2025', 'Technical report on toroidal propellers for UAVs: quieter, but harder to build'],
+      ['COM 221 · Summer 2025', 'Grant proposal for tracking wildfires with drones and satellite data (NASA ROSES-2024, $225k)'],
+      ['EGR 115 · Fall 2023', 'MATLAB program that picks an aircraft type for a route from airport and ticket data']
+    ],
+
+    /* Capabilities: discipline tiles, each with one proof number */
+    capabilities: [
+      { k: 'D-01', title: 'Propulsion & turbomachinery', value: '308 N', proof: 'Ramjet thrust at φ = 0.365' },
+      { k: 'D-02', title: 'Aerodynamics & wind tunnel testing', value: '1.29', proof: 'Cl,max of a NACA 4412 at 9°' },
+      { k: 'D-03', title: 'Structures & FEA', value: '−20%', proof: 'Mass on an MTU engine part, 5% stiffer' },
+      { k: 'D-04', title: 'Stability & control', value: '13%', proof: 'Gap to DATCOM after my fixes' }
+    ],
+    tools: ['ANSYS Fluent', 'ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post', 'Abaqus', 'Altair HyperWorks', 'XFOIL', 'USAF Digital DATCOM', 'MATLAB', 'Python', 'Excel', 'CATIA V5', 'Siemens NX', 'Autodesk Inventor', 'Schlieren', 'Force balance', 'Pitot traverses', 'Wake surveys', 'Uncertainty propagation'],
+    howIWork: 'Driven, detail-oriented and organized. I communicate clearly and I like working on a team.',
+
+    /* Current research (R&D block) */
+    research: {
+      tag: 'R&D · Hypersonic Wind Tunnel Research Lab · since Aug 2026',
+      title: 'Can ammonia cool the engine and then fuel it?',
+      text: 'I\'m modeling ammonia running through cooling channels in a hot engine wall in ANSYS Fluent, coupling the heat transfer with the cracking reaction, and tracking wall temperature, hydrogen yield and pressure loss. The target is scramjets and rotating detonation engines, and a carbon-free fuel that\'s easy to store.',
+      eq: '2 NH₃ → N₂ + 3 H₂',
+      note: 'ΔH° ≈ +92 kJ per 2 mol NH₃, so the reaction itself soaks up heat'
+    },
+
+    /* Five numbers I'm proud of: [value, unit, caption] */
+    numbers: [
+      ['20', '%', 'Lighter jet engine part after my topology optimization at MTU'],
+      ['+5', '%', 'Stiffer at the same time'],
+      ['10', '%', 'Less drag on our Formula SAE car floor'],
+      ['2,200', 'lbf', 'Rocket engine I helped design at the ERAU Rocket Propulsion Lab'],
+      ['0.05', '°', 'Off from theory on the NACA 1408 zero-lift angle']
+    ],
+
+    education: { school: 'Embry-Riddle Aeronautical University', degree: 'B.S. Aerospace Engineering · Aug 2023 – Dec 2027', gpa: '3.80', tags: ['Dean\'s List', 'Student-Athlete'] },
+
+    experience: [
+      { when: 'Aug 2026 – Present', role: 'Undergraduate Research Assistant', org: 'Hypersonic Wind Tunnel Research Lab · Embry-Riddle', points: [
+        'I\'m studying whether ammonia can work as a regenerative coolant and a hydrogen carrier at the same time, for ground-based scramjet and RDE tests.',
+        'I\'m modeling coupled heat transfer and ammonia cracking in cooling channels in ANSYS Fluent, tracking wall temperature, hydrogen yield and pressure loss.',
+        'I\'m comparing ammonia-derived H₂/NH₃ blends against conventional fuels on combustion performance and system-level trade-offs.' ] },
+      { when: 'Summer 2026', role: 'Turbine Design Intern', org: 'Gas Turbine Lab · Embry-Riddle', points: [
+        'I built a two-stage axial turbine CFD benchmark from the ground up: mean-line design, blade geometry, meshing and steady-state runs in ANSYS CFX.',
+        'I documented every boundary condition, assumption and step, so the next student can rerun it and get the same answer.',
+        'It\'s turning into an open-source teaching and research resource, headed for peer review, for the 30–40+ students who take turbomachinery each year.' ] },
+      { when: 'Jul 2025 – Dec 2025', role: 'Structural Design & Analysis Engineering Intern', org: 'MTU Aero Engines AG · Additive Manufacturing · Munich', points: [
+        'Six months on the additive manufacturing team designing and analyzing 3D-printed jet engine components.',
+        'FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads; with topology optimization I made one part 20% lighter and 5% stiffer.',
+        'I proposed design changes that made the parts easier to print and cut down on post-processing.' ] },
+      { when: 'Sep 2024 – Apr 2025', role: 'Aerodynamics Engineer', org: 'Formula SAE · Embry-Riddle', points: [
+        'I worked on the car\'s aero package in ANSYS Fluent.',
+        'I put pressure taps on the floor, processed the data in Python and compared it with the CFD. The floor changes cut drag by 10%.' ] }
+    ],
+
+    contactText: 'Open to internships and full-time roles anywhere in aerospace engineering.'
+  };
+  </script>
+
+  <!-- =======================================================================
+       PAGE + UI: builds the sections from PORTFOLIO_DATA, menu, spec sheets,
+       split-flap titles, preloader, telemetry. Works without the 3D.
+       ======================================================================= -->
+  <script>
+  (function () {
+    var D = PORTFOLIO_DATA, root = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasGSAP = !!(window.gsap && window.ScrollTrigger);
+    if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+    root.classList.add('js');
+    var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function mediaHTML(p, big) {
-      if (p.image) return '<img src="images/' + p.image + '" alt="' + esc(p.imageAlt || '') + '"' + (big ? '' : ' loading="lazy"') + '>';
-      if (p.airfoil) return airfoilSVG();
-      if (p.reaction) return reactionSVG();
-      return '';
+    function emit(name, detail) { window.dispatchEvent(new CustomEvent(name, { detail: detail })); }
+
+    /* ---------- split-flap / character scramble ---------- */
+    var FLAP = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·—+';
+    function flap(el, text, dur) {
+      el.setAttribute('aria-label', text);
+      if (reduce) { el.textContent = text; return; }
+      var start = performance.now(), n = text.length, ms = (dur || 1.1) * 1000;
+      var stops = text.split('').map(function (c, i) { return (0.2 + 0.7 * i / Math.max(1, n) + Math.random() * 0.12) * ms; });
+      (function tick(now) {
+        var t = now - start, out = '', done = true;
+        for (var i = 0; i < n; i++) {
+          var c = text[i];
+          if (c === ' ') { out += ' '; continue; }
+          if (t >= stops[i]) out += c;
+          else { done = false; out += t < stops[i] - ms * 0.55 ? ' ' : FLAP[(Math.random() * FLAP.length) | 0]; }
+        }
+        el.textContent = out;
+        if (!done) requestAnimationFrame(tick);
+      })(start);
     }
 
-    /* ---------- build the cards ---------- */
-    var grid = document.getElementById('cards');
-    grid.innerHTML = PROJECTS.map(function (p, i) {
-      var media = mediaHTML(p, false);
-      var mcls = p.image ? (p.photo ? 'card-media photo' : 'card-media') : 'card-media dark';
-      return '<article class="card panel reveal' + (p.featured ? ' featured' : '') + '" data-cat="' + esc(p.cat) + '">' +
-        (media ? '<div class="' + mcls + '">' + media + '</div>' : '') +
-        '<div class="card-body">' +
-          '<span class="label">' + esc(p.label) + '</span>' +
-          '<h3>' + esc(p.title) + '</h3>' +
-          '<p>' + esc(p.summary) + '</p>' +
-          '<ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-          '<button type="button" class="open" data-i="' + i + '" aria-haspopup="dialog">Challenge, approach, outcome</button>' +
-        '</div></article>';
+    /* ---------- hero ---------- */
+    var nameEls = document.querySelectorAll('#hero-name [data-flap]');
+    nameEls[0].textContent = D.name[0]; nameEls[1].textContent = D.name[1];
+    $('hero-name').setAttribute('aria-label', D.name.join(' '));
+    $('hero-role').textContent = D.role;
+    $('hero-tagline').textContent = D.tagline;
+
+    /* ---------- project tiles (visual) ---------- */
+    $('tiles').innerHTML = D.projects.map(function (p, i) {
+      return '<button type="button" class="tile reveal' + (p.image ? '' : ' noimg') + '" data-deep="project" data-i="' + i + '" aria-label="' + esc(p.title + ', explore project') + '">' +
+        (p.image ? '<img src="images/' + p.image + '" alt="" loading="lazy">' : '') +
+        '<span class="code">' + esc(p.code) + '</span>' + (p.system ? '<span class="badge3d">3D</span>' : '') +
+        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span>' +
+        '<h3>' + esc(p.title) + '</h3><span class="go">Explore →</span></button>';
     }).join('');
 
-    /* ---------- filters ---------- */
-    var chips = document.querySelectorAll('.chip');
-    var cards = grid.querySelectorAll('.card');
-    chips.forEach(function (chip) {
-      var f = chip.getAttribute('data-filter');
-      var count = f === 'all' ? cards.length : Array.prototype.filter.call(cards, function (c) {
-        return (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') > -1;
-      }).length;
-      var n = document.createElement('span'); n.className = 'n'; n.textContent = count; chip.appendChild(n);
-      chip.addEventListener('click', function () {
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-        cards.forEach(function (card) {
-          var cats = ' ' + card.getAttribute('data-cat') + ' ';
-          card.hidden = !(f === 'all' || cats.indexOf(' ' + f + ' ') > -1);
-          if (!card.hidden) card.classList.add('in');
-        });
-      });
-    });
+    /* ---------- capabilities, tools, R&D, numbers, education ---------- */
+    $('caps').innerHTML = D.capabilities.map(function (c) {
+      return '<div class="cap"><span class="tag">' + esc(c.k) + '</span><h3>' + esc(c.title) + '</h3>' +
+        '<div class="tile-big" style="font:600 30px/1 var(--sans);color:var(--accent);margin-top:10px;letter-spacing:-.02em">' + esc(c.value) + '</div><p style="margin-top:6px">' + esc(c.proof) + '</p></div>';
+    }).join('');
+    $('tools').innerHTML = D.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var R = D.research;
+    $('rnd').innerHTML = '<div><span class="tag">' + esc(R.tag) + '</span><h3 style="margin-top:8px">' + esc(R.title) + '</h3><span class="go tag" style="display:inline-block;margin-top:10px;color:var(--accent)">Explore research →</span></div>' +
+      '<div><div class="eq">' + esc(R.eq) + '</div></div>';
+    $('nums').innerHTML = D.numbers.map(function (n) { return '<div class="num"><div class="v">' + esc(n[0]) + '<small>' + esc(n[1]) + '</small></div><p>' + esc(n[2]) + '</p></div>'; }).join('');
+    var E = D.education;
+    $('edu').innerHTML = '<div><span class="tag">Education</span><h3 style="font-size:19px;margin-top:6px">' + esc(E.school) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin-top:4px">' + esc(E.degree) + '</div></div>' +
+      '<div class="gpa">' + esc(E.gpa) + ' <small>/ 4.0 GPA</small></div>' +
+      '<div class="tools" style="margin:0">' + E.tags.map(function (t) { return '<li style="list-style:none">' + esc(t) + '</li>'; }).join('') + '</div>';
 
-    /* ---------- detail drawer ---------- */
-    var drawer = document.getElementById('drawer');
-    var dMedia = document.getElementById('d-media');
-    function openDrawer(p) {
-      document.getElementById('d-label').textContent = p.label;
-      document.getElementById('d-title').textContent = p.title;
-      var media = mediaHTML(p, true);
-      dMedia.className = 'd-media' + (p.image ? (p.photo ? ' photo' : '') : ' dark');
-      dMedia.innerHTML = media;
-      dMedia.hidden = !media;
-      document.getElementById('d-body').innerHTML =
-        '<div class="kv">' + p.kv.map(function (k) { return '<div><span class="label">' + esc(k[0]) + '</span><b>' + esc(k[1]) + '</b></div>'; }).join('') + '</div>' +
-        '<div class="d-step"><h4>01 · Challenge</h4><p>' + esc(p.challenge) + '</p></div>' +
-        '<div class="d-step"><h4>02 · Approach</h4><p>' + esc(p.approach) + '</p></div>' +
-        '<div class="d-step"><h4>03 · Outcome</h4><p>' + esc(p.outcome) + '</p></div>' +
-        '<ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
-      if (drawer.showModal) drawer.showModal(); else drawer.setAttribute('open', '');
-      drawer.scrollTop = 0;
+    /* ---------- experience + contact ---------- */
+    $('timeline').innerHTML = D.experience.map(function (j) {
+      return '<div class="job reveal"><div class="when">' + esc(j.when) + '</div><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div></div>';
+    }).join('');
+
+    /* ---------- deep-dive view (projects, research, experience, class list) ---------- */
+    var deep = $('deep'), deepBody = $('deep-body');
+    function dl(rows) { return '<dl class="specs3">' + rows.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>'; }
+    function list(items) { return '<ul class="tools">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }
+    function showDeep(tag, title, html) {
+      $('deep-tag').textContent = tag; $('deep-title').textContent = title; deepBody.innerHTML = html;
+      if (!deep.open) { if (deep.showModal) deep.showModal(); else deep.setAttribute('open', ''); }
+      deep.scrollTop = 0;
     }
-    grid.addEventListener('click', function (e) {
-      var b = e.target.closest('.open');
-      if (b) openDrawer(PROJECTS[+b.getAttribute('data-i')]);
-    });
-    document.getElementById('d-close').addEventListener('click', function () { drawer.close(); });
-    drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.close(); });   // click on the backdrop
-
-    /* ---------- 3D tilt on the cards (mouse only) ---------- */
-    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      cards.forEach(function (card) {
-        card.addEventListener('pointermove', function (e) {
-          var r = card.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-          var k = card.classList.contains('featured') ? 3 : 7;
-          card.style.transform = 'rotateX(' + (-y * k).toFixed(2) + 'deg) rotateY(' + (x * k).toFixed(2) + 'deg) translateZ(0)';
-        });
-        card.addEventListener('pointerleave', function () { card.style.transform = ''; });
-      });
+    function openProject(i) {
+      var p = D.projects[i], n = D.projects.length;
+      if (p.system) emit('system:select', p.system);
+      showDeep(p.code + ' · ' + p.label + ' · ' + p.status, p.title,
+        (p.image ? '<figure class="' + (p.photo ? 'photo' : '') + '"><img src="images/' + p.image + '" alt="' + esc(p.imageAlt || '') + '"></figure>' : '') +
+        '<p class="sum">' + esc(p.summary) + '</p>' + dl(p.specs) + list(p.tools) +
+        '<div class="deep-steps"><div><h4>01 · Problem</h4><p>' + esc(p.problem) + '</p></div>' +
+        '<div><h4>02 · Architecture &amp; analysis</h4><p>' + esc(p.analysis) + '</p></div>' +
+        '<div><h4>03 · Validation &amp; results</h4><p>' + esc(p.results) + '</p></div></div>' +
+        '<div class="deep-nav"><button type="button" class="sbtn" data-deep="project" data-i="' + ((i - 1 + n) % n) + '">‹ ' + esc(D.projects[(i - 1 + n) % n].code) + '</button>' +
+        (p.system ? '<button type="button" class="sbtn view3d" data-close3d="' + p.system + '">View in 3D</button>' : '') +
+        '<button type="button" class="sbtn" data-deep="project" data-i="' + ((i + 1) % n) + '">' + esc(D.projects[(i + 1) % n].code) + ' ›</button></div>');
     }
-
-    /* ---------- contact links ---------- */
-    var links = document.getElementById('links');
-    [['GitHub', CONFIG.github], ['LinkedIn', CONFIG.linkedin]].forEach(function (l) {
+    function openDeep(kind, i) {
+      if (kind === 'project') return openProject(+i);
+      if (kind === 'research') return showDeep(R.tag, R.title,
+        '<div style="font:500 clamp(22px,3vw,34px)/1.3 var(--mono);color:var(--accent)">' + esc(R.eq) + '</div><p class="tag" style="text-transform:none;letter-spacing:.02em">' + esc(R.note) + '</p>' +
+        '<p class="sum">' + esc(R.text) + '</p>' + list(['ANSYS Fluent', 'Reacting flow', 'Heat transfer', 'Scramjet', 'RDE']));
+      if (kind === 'experience') return showDeep('Experience · education', 'Flight log',
+        '<p class="sum">' + esc(D.mission) + '</p>' + D.experience.map(function (j) { return '<div><h4>' + esc(j.when) + '</h4><h3 style="font-size:20px">' + esc(j.role) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin:2px 0 8px">' + esc(j.org) + '</div><ul style="margin:0;padding-left:18px;display:grid;gap:4px">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
+        '<div><h4>How I work</h4><p>' + esc(D.howIWork) + '</p></div>' +
+        '<div><h4>Education</h4><p>' + esc(D.education.school) + ' · ' + esc(D.education.degree) + ' · GPA ' + esc(D.education.gpa) + ' / 4.0 · ' + esc(D.education.tags.join(', ')) + '</p></div>');
+      if (kind === 'more') return showDeep('Smaller projects', 'More from my classes',
+        '<dl class="dl">' + D.more.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>');
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-deep]');
+      if (b) { openDeep(b.getAttribute('data-deep'), b.getAttribute('data-i')); return; }
+      var v = e.target.closest('[data-close3d]');
+      if (v) { emit('system:select', v.getAttribute('data-close3d')); deep.close(); }
+    });
+    $('deep-close').addEventListener('click', function () { deep.close(); });
+    deep.addEventListener('click', function (e) { if (e.target === deep) deep.close(); });
+    $('contact-text').textContent = D.contactText;
+    $('email').textContent = D.email; $('email').href = 'mailto:' + D.email;
+    [['GitHub', D.links.github], ['LinkedIn', D.links.linkedin], ['Resume (PDF)', D.links.resume]].forEach(function (l) {
       if (!l[1]) return;
-      var a = document.createElement('a');
-      a.href = l[1]; a.textContent = l[0]; a.target = '_blank'; a.rel = 'noopener';
-      links.appendChild(a);
+      var a = document.createElement('a'); a.href = l[1]; a.textContent = l[0];
+      if (/^https?:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener'; }
+      $('links').appendChild(a);
     });
-
-    /* ---------- header, mobile menu, active link ---------- */
-    var header = document.getElementById('header');
-    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40); };
-    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    var nav = document.getElementById('nav'), menuBtn = document.getElementById('menu-toggle');
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
-
-    if ('IntersectionObserver' in window) {
-      var navLinks = nav.querySelectorAll('a');
-      var spy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
-      var rev = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); } });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
-    } else {
-      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-    }
-
-    /* ---------- copy email ---------- */
-    var copy = document.getElementById('copy'), email = document.getElementById('email');
-    copy.addEventListener('click', function () {
-      var done = function (msg) { copy.textContent = msg; setTimeout(function () { copy.textContent = 'Copy email'; }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(email.textContent).then(function () { done('Copied!'); }, function () { done('Copy failed'); });
+    $('copy').addEventListener('click', function () {
+      var b = this, done = function (m) { b.textContent = m; setTimeout(function () { b.textContent = 'Copy email'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(D.email).then(function () { done('Copied'); }, function () { done('Copy failed'); });
       else done('Copy failed');
     });
-    document.getElementById('year').textContent = new Date().getFullYear();
+    $('year').textContent = new Date().getFullYear();
+
+    /* ---------- nav + menu (sections and key projects) ---------- */
+    var sections = Array.prototype.slice.call(document.querySelectorAll('[data-wp]'));
+    var secLabel = ['Hero', 'Projects', 'Capabilities', 'Contact'];
+    $('nav').innerHTML = sections.map(function (s, i) { return '<a href="#' + s.id + '"><span>0' + (i + 1) + '</span>' + secLabel[i] + '</a>'; }).join('');
+    $('menu-sections').innerHTML = sections.map(function (s, i) { return '<a class="big" href="#' + s.id + '"><em>0' + (i + 1) + '</em>' + secLabel[i] + '</a>'; }).join('');
+    $('menu-projects').innerHTML = D.projects.filter(function (p) { return p.featured; }).map(function (p) {
+      return '<button type="button" class="mlink small" data-p="' + p.id + '"><em>' + esc(p.code) + '</em>' + esc(p.title) + '</button>';
+    }).join('');
+    $('menu-foot').textContent = D.location + ' · ' + D.email;
+    var menu = $('menu'), menuBtn = $('menu-btn');
+    function setMenu(open) {
+      if (open) menu.hidden = false;
+      requestAnimationFrame(function () { menu.classList.toggle('open', open); });
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) setTimeout(function () { if (!menu.classList.contains('open')) menu.hidden = true; }, 650);
+      else setTimeout(function () { var f = menu.querySelector('a'); if (f) f.focus(); }, 300);
+    }
+    menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+    $('menu-close').addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+      var b = e.target.closest('[data-p]');
+      if (b) {
+        var idx = D.projects.map(function (x) { return x.id; }).indexOf(b.getAttribute('data-p'));
+        setMenu(false);
+        setTimeout(function () { openProject(idx); }, 350);
+      }
+    });
+
+    /* ---------- header + telemetry + waypoints ---------- */
+    var header = $('header'), bar = $('tel-bar'), pct = $('tel-pct');
+    function onScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 30);
+      var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? window.scrollY / max : 0;
+      bar.style.width = (p * 100).toFixed(1) + '%';
+      pct.textContent = ('00' + Math.round(p * 100)).slice(-3) + '%';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    var flapped = {};
+    function setWP(i) {
+      $('tel-wp').textContent = '0' + (i + 1);
+      $('tel-name').textContent = '· ' + secLabel[i];
+      document.querySelectorAll('#nav a').forEach(function (a, k) { a.classList.toggle('active', k === i); });
+      emit('waypoint', i);
+      var h = sections[i].querySelector('h2[data-flap]');
+      if (h && !flapped[i]) { flapped[i] = true; flap(h, h.getAttribute('aria-label') || h.textContent, 0.9); }
+    }
+    document.querySelectorAll('h2[data-flap]').forEach(function (h) { h.setAttribute('aria-label', h.textContent); });
+    if (hasGSAP) {
+      sections.forEach(function (s, i) {
+        ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setWP(i); } });
+      });
+    } else if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) setWP(sections.indexOf(x.target)); }); }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach(function (s) { spy.observe(s); });
+    }
+
+    /* ---------- reveals ---------- */
+    if ('IntersectionObserver' in window) {
+      var rev = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rev.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
+    } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+
+    /* ---------- preloader -> intro ---------- */
+    var loader = $('loader'), lbar = $('loader-bar'), started = performance.now(), finished = false;
+    function step(id, txt, w) { $(id).textContent = txt; lbar.style.width = w + '%'; }
+    step('ld-1', 'OK', 34);
+    window.addEventListener('hangar:progress', function (e) { if (e.detail >= 2) step('ld-2', 'OK', 67); });
+    function finish(ok) {
+      if (finished) return; finished = true;
+      step('ld-3', ok ? 'OK' : 'STATIC', 100);
+      setTimeout(function () {
+        loader.classList.add('done');
+        flap(nameEls[0], D.name[0], 1.0);
+        setTimeout(function () { flap(nameEls[1], D.name[1], 1.1); }, 180);
+        emit('intro:start');
+        setTimeout(function () { loader.remove(); }, 900);
+      }, Math.max(0, 900 - (performance.now() - started)));
+    }
+    window.addEventListener('hangar:ready', function () { finish(true); });
+    window.addEventListener('hangar:failed', function () { finish(false); });
+    setTimeout(function () { finish(!root.classList.contains('no-webgl')); }, 4000);   // never block the page
+    if (reduce) finish(true);
+    var skip = $('skip-intro');
+    window.addEventListener('intro:playing', function () { skip.classList.add('show'); });
+    window.addEventListener('intro:done', function () { skip.classList.remove('show'); });
+    skip.addEventListener('click', function () { emit('intro:skip'); });
+
+    /* ---------- 3D control buttons (the 3D module also listens) ---------- */
+    document.querySelectorAll('.sys-controls [data-system]').forEach(function (b) {
+      b.addEventListener('click', function () { emit('system:select', b.getAttribute('data-system')); });
+    });
+    window.addEventListener('system:changed', function (e) {
+      document.querySelectorAll('.sys-controls [data-system]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-system') === e.detail ? 'true' : 'false'); });
+    });
+    document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) {
+      b.addEventListener('click', function () { emit('view:toggle', b.getAttribute('data-view')); });
+    });
+    window.addEventListener('view:changed', function (e) {
+      document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) { b.setAttribute('aria-pressed', e.detail[b.getAttribute('data-view')] ? 'true' : 'false'); });
+    });
   })();
   </script>
 
-  <!-- =====================================================================
-       3D HANGAR (three.js from a CDN, loaded only if it can run)
-       Each section has an object; the camera flies between them as you
-       scroll and leans toward the mouse. Without WebGL the page falls back
-       to a static backdrop and everything else keeps working.
-       ===================================================================== -->
+  <!-- =======================================================================
+       3D: procedural propulsion assemblies (or your own .glb), camera on a
+       spline rail driven by ScrollTrigger, mouse parallax, wireframe and
+       exploded CAD views with 3D-projected callout pins, and an intro.
+       Falls back to a static backdrop if WebGL or the CDN isn't available.
+       ======================================================================= -->
   <script type="importmap">
   { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -798,485 +902,404 @@
   } }
   </script>
   <script type="module">
+  const D = window.PORTFOLIO_DATA;
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Low-power devices get fewer particles and a lower pixel ratio
   const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 ||
-    !!(navigator.connection && navigator.connection.saveData) || matchMedia('(max-width: 600px)').matches;
-  const fallback = () => root.classList.add('no-webgl');
+    !!(navigator.connection && navigator.connection.saveData) || matchMedia('(max-width: 640px)').matches;
+  const emit = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
+  const fail = () => { root.classList.add('no-webgl'); emit('hangar:failed'); };
 
-  start().catch(fallback);
+  start().catch(err => { console.warn(err); fail(); });
 
   async function start() {
     const THREE = await import('three');
     const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
 
-    // ---------- renderer (bail out to the static backdrop if WebGL is missing) ----------
+    /* ---------------- renderer, scene, lights ---------------- */
     const canvas = document.getElementById('gl');
     let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance' });
-    } catch (e) { fallback(); return; }
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference: 'high-performance' }); }
+    catch (e) { fail(); return; }
     renderer.setPixelRatio(lowPower ? 1 : Math.min(devicePixelRatio, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.0;
 
-    // ---------- colors come from the CSS variables at the top of the page ----------
     const css = n => getComputedStyle(root).getPropertyValue(n).trim();
-    const COL = {
-      bg: new THREE.Color(css('--bg')), ivory: new THREE.Color(css('--text')), brass: new THREE.Color(css('--hot')),
-      flame: new THREE.Color(css('--hot-2')), aqua: new THREE.Color(css('--cool'))
-    };
+    const COL = { bg: new THREE.Color(css('--bg')), text: new THREE.Color(css('--text')), accent: new THREE.Color(css('--accent')), accent2: new THREE.Color(css('--accent-2')), warm: new THREE.Color(css('--warm')) };
     renderer.setClearColor(COL.bg, 1);
-
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(COL.bg, 14, 46);
+    scene.fog = new THREE.Fog(COL.bg, 14, 42);
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-    scene.add(new THREE.HemisphereLight(COL.ivory, COL.bg, 0.5));
-    const key = new THREE.DirectionalLight(0xffe7c2, 2.2); key.position.set(6, 8, 6); scene.add(key);
-    const rim = new THREE.DirectionalLight(COL.aqua, 1.3); rim.position.set(-8, 2, -6); scene.add(rim);
-    const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, 0.1, 140);
+    scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x050608, 0.35));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(6, 9, 7); scene.add(key);
+    const rimA = new THREE.DirectionalLight(COL.accent, 2.6); rimA.position.set(-7, 3, -8); scene.add(rimA);     // cyan rim light
+    const rimB = new THREE.DirectionalLight(COL.accent2, 1.2); rimB.position.set(8, -2, -6); scene.add(rimB);
+    const camera = new THREE.PerspectiveCamera(37, innerWidth / innerHeight, 0.1, 160);
+    emit('hangar:progress', 1);
 
-    // ---------- shared materials and helpers ----------
+    // dark studio floor with a faint CAD grid
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x07080b, roughness: 0.75, metalness: 0.25, envMapIntensity: 0.08 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -3.2; scene.add(floor);
+    const grid = new THREE.GridHelper(80, 80, COL.accent, COL.accent);
+    grid.material.transparent = true; grid.material.opacity = 0.05; grid.position.y = -3.19; scene.add(grid);
+
+    /* ---------------- materials + helpers ---------------- */
     const M = {
-      steel: new THREE.MeshStandardMaterial({ color: 0xaeb8b5, metalness: 0.9, roughness: 0.28 }),
-      brass: new THREE.MeshStandardMaterial({ color: COL.brass, metalness: 0.95, roughness: 0.25 }),
-      dark: new THREE.MeshStandardMaterial({ color: 0x22302f, metalness: 0.7, roughness: 0.45 }),
-      copper: new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.95, roughness: 0.3 }),
-      paint: new THREE.MeshStandardMaterial({ color: 0xe6e0d2, metalness: 0.25, roughness: 0.4 }),
-      glass: new THREE.MeshStandardMaterial({ color: COL.aqua, metalness: 0.9, roughness: 0.05, transparent: true, opacity: 0.45 }),
-      ghost: new THREE.MeshStandardMaterial({ color: 0xaeb8b5, metalness: 0.6, roughness: 0.4, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })
+      titanium: new THREE.MeshStandardMaterial({ color: 0xc9d1d9, metalness: 0.95, roughness: 0.22 }),
+      graphite: new THREE.MeshStandardMaterial({ color: 0x2a2f38, metalness: 0.8, roughness: 0.35 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x14171d, metalness: 0.75, roughness: 0.45 }),
+      copper: new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.95, roughness: 0.28 }),
+      ghost: new THREE.MeshStandardMaterial({ color: 0x9fb3c8, metalness: 0.5, roughness: 0.3, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false })
     };
-    const q = n => Math.max(60, Math.round(n * (lowPower ? 0.45 : 1)));   // particle budget
+    Object.values(M).forEach(m => { m.userData.baseOpacity = m.opacity; m.transparent = true; });
+    const wireMat = new THREE.MeshBasicMaterial({ color: COL.accent, wireframe: true, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    const q = n => Math.max(60, Math.round(n * (lowPower ? 0.45 : 1)));
     const V2 = (x, y) => new THREE.Vector2(x, y);
-
-    // soft round sprite for all particles
     const dot = (() => {
       const c = document.createElement('canvas'); c.width = c.height = 64;
       const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = r; g.fillRect(0, 0, 64, 64);
-      return new THREE.CanvasTexture(c);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.35, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
     })();
     function points(n, size) {
-      const geo = new THREE.BufferGeometry();
-      const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      const mat = new THREE.PointsMaterial({ size, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-      const obj = new THREE.Points(geo, mat); obj.frustumCulled = false;
+      const geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const obj = new THREE.Points(geo, new THREE.PointsMaterial({ size, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      obj.frustumCulled = false; obj.userData.noWire = true;
       return { obj, pos, col, geo };
     }
-    const setCol = (arr, i, c, k) => { arr[i * 3] = c.r * k; arr[i * 3 + 1] = c.g * k; arr[i * 3 + 2] = c.b * k; };
-
-    // NACA 4-digit outline as a THREE.Shape (chord c, centered on mid-chord)
-    function nacaShape(m, p, t, c) {
-      const up = [], lo = [], n = 60;
-      for (let i = 0; i <= n; i++) {
-        const x = (1 - Math.cos(Math.PI * i / n)) / 2;
-        const yt = 5 * t * (0.2969 * Math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1015 * x ** 4);
-        let yc = 0, dy = 0;
-        if (m > 0) {
-          if (x < p) { yc = m / (p * p) * (2 * p * x - x * x); dy = 2 * m / (p * p) * (p - x); }
-          else { yc = m / ((1 - p) ** 2) * ((1 - 2 * p) + 2 * p * x - x * x); dy = 2 * m / ((1 - p) ** 2) * (p - x); }
-        }
-        const th = Math.atan(dy);
-        up.push([x - yt * Math.sin(th), yc + yt * Math.cos(th)]);
-        lo.push([x + yt * Math.sin(th), yc - yt * Math.cos(th)]);
-      }
-      const pts = up.reverse().concat(lo.slice(1));
-      const s = new THREE.Shape();
-      pts.forEach((q2, i) => { const X = (q2[0] - 0.5) * c, Y = q2[1] * c; i ? s.lineTo(X, Y) : s.moveTo(X, Y); });
-      return s;
-    }
-    // wing panel: airfoil extruded along z
-    function wing(chord, span, mat, m = 0.04, p = 0.4, t = 0.12) {
-      const g = new THREE.ExtrudeGeometry(nacaShape(m, p, t, chord), { depth: span, bevelEnabled: false, curveSegments: 4 });
-      g.translate(0, 0, -span / 2); g.computeVertexNormals();
-      return new THREE.Mesh(g, mat);
-    }
-
-    // ======================================================================
-    //  OBJECT 1: two-stage axial turbine (N1 R1 N2 R2), rotors spinning
-    // ======================================================================
-    function buildTurbine() {
-      const g = new THREE.Group();
-      const axial = m => { m.rotation.z = Math.PI / 2; return m; };
-      g.add(axial(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 4.2, 72), M.dark)));
-      const nose = axial(new THREE.Mesh(new THREE.ConeGeometry(1, 1.5, 72), M.steel)); nose.position.x = -2.85; g.add(nose);
-      const shaft = axial(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 2.4, 32), M.steel)); shaft.position.x = 3.3; g.add(shaft);
-      // see-through back half of the casing, plus flange rings
-      g.add(axial(new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 4.2, 96, 1, true, Math.PI / 2, Math.PI), M.ghost)));
-      [-2.1, 0, 2.1].forEach(x => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(2.15, x === 0 ? 0.015 : 0.035, 10, 160), M.steel);
-        ring.rotation.y = Math.PI / 2; ring.position.x = x; g.add(ring);
+    const setCol = (a, i, c, k) => { a[i * 3] = c.r * k; a[i * 3 + 1] = c.g * k; a[i * 3 + 2] = c.b * k; };
+    const anchor = (parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
+    // a "part" is a group that slides along `dir` when the view explodes
+    function part(sys, dir) { const g = new THREE.Group(); g.userData.dir = new THREE.Vector3(...dir); sys.parts.push(g); return g; }
+    // cyan wireframe twin for every mesh (instanced meshes keep their instances)
+    function addWire(obj) {
+      const list = [];
+      obj.traverse(m => { if ((m.isMesh || m.isInstancedMesh) && !m.userData.noWire && !m.userData.isWire) list.push(m); });
+      list.forEach(m => {
+        const w = m.isInstancedMesh ? new THREE.InstancedMesh(m.geometry, wireMat, m.count) : new THREE.Mesh(m.geometry, wireMat);
+        if (m.isInstancedMesh) { w.instanceMatrix.copy(m.instanceMatrix); }
+        w.userData.isWire = true; w.renderOrder = 2; m.add(w);
       });
-      // twisted blade: a thin box from hub (r=1) to tip (r=2), staggered and twisted along the span
-      function bladeGeo(stagger, twist, scale = 1) {
-        const geo = new THREE.BoxGeometry(0.6, 1.0, 0.06, 1, 10, 1);
-        geo.translate(0, 1.5, 0);
+    }
+
+    /* ======================================================================
+       SYSTEM 1: two-stage axial turbine (N1, R1, N2, R2) on a hub
+       ====================================================================== */
+    function buildTurbine() {
+      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
+      const axial = m => { m.rotation.z = Math.PI / 2; return m; };
+      const hub = part(sys, [0, 0, 0]); sys.g.add(hub);
+      hub.add(axial(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 4.2, 72), M.dark)));
+      const nose = part(sys, [-2.0, 0, 0]); sys.g.add(nose);
+      const cone = axial(new THREE.Mesh(new THREE.ConeGeometry(1, 1.5, 72), M.titanium)); cone.position.x = -2.85; nose.add(cone);
+      const tail = part(sys, [2.2, 0, 0]); sys.g.add(tail);
+      const shaft = axial(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 2.4, 32), M.titanium)); shaft.position.x = 3.3; tail.add(shaft);
+      const casing = part(sys, [0, 2.6, -0.6]); sys.g.add(casing);
+      casing.add(axial(new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.15, 4.2, 96, 1, true, Math.PI / 2, Math.PI), M.ghost)));
+      [-2.1, 0, 2.1].forEach(x => { const r = new THREE.Mesh(new THREE.TorusGeometry(2.15, x === 0 ? 0.015 : 0.035, 10, 160), M.titanium); r.rotation.y = Math.PI / 2; r.position.x = x; casing.add(r); });
+      function bladeGeo(stagger, twist) {
+        const geo = new THREE.BoxGeometry(0.6, 1.0, 0.06, 1, 10, 1); geo.translate(0, 1.5, 0);
         const p = geo.attributes.position, v = new THREE.Vector3();
         for (let i = 0; i < p.count; i++) {
           v.fromBufferAttribute(p, i);
           const s = v.y - 1, a = stagger + twist * s, x = v.x, z = v.z * (1.4 - 0.6 * s);
           p.setXYZ(i, x * Math.cos(a) - z * Math.sin(a), v.y, x * Math.sin(a) + z * Math.cos(a));
         }
-        geo.scale(scale, scale, scale); geo.computeVertexNormals();
-        return geo;
+        geo.computeVertexNormals(); return geo;
       }
-      function row(n, x, stagger, twist, mat, parent) {
+      const rows = [];
+      function row(n, x, stagger, twist, mat, dir, spin) {
+        const grp = part(sys, dir); sys.g.add(grp);
+        const spinner = new THREE.Group(); grp.add(spinner);
         const im = new THREE.InstancedMesh(bladeGeo(stagger, twist), mat, n), m4 = new THREE.Matrix4();
         for (let i = 0; i < n; i++) { m4.makeRotationX(i / n * Math.PI * 2); m4.setPosition(x, 0, 0); im.setMatrixAt(i, m4); }
-        parent.add(im);
+        spinner.add(im); rows.push({ spinner, spin });
+        return grp;
       }
-      const rotor = new THREE.Group(); g.add(rotor);
-      row(24, -1.35, -0.85, -0.25, M.steel, g);    // stator N1 (fixed)
-      row(33, -0.45, 0.75, 0.35, M.brass, rotor);  // rotor R1
-      row(24, 0.45, -0.85, -0.25, M.steel, g);     // stator N2 (fixed)
-      row(33, 1.35, 0.75, 0.35, M.brass, rotor);   // rotor R2
-      // a ring of spare blades orbiting the stage
-      const orbit = new THREE.Group(); orbit.rotation.set(0.35, 0, 0.5); g.add(orbit);
-      const spare = new THREE.InstancedMesh(bladeGeo(0.6, 0.35, 0.45), M.brass, 14), m4 = new THREE.Matrix4(), qt = new THREE.Quaternion(), e = new THREE.Euler();
-      for (let i = 0; i < 14; i++) {
-        const a = i / 14 * Math.PI * 2;
-        e.set(a, a * 2, a); qt.setFromEuler(e);
-        m4.compose(new THREE.Vector3(0, Math.cos(a) * 3.6, Math.sin(a) * 3.6), qt, new THREE.Vector3(1, 1, 1));
-        spare.setMatrixAt(i, m4);
-      }
-      orbit.add(spare);
-      return { g, update(dt, t) { rotor.rotation.x += dt * 2.4; orbit.rotation.x += dt * 0.12; } };
+      const n1 = row(24, -1.35, -0.85, -0.25, M.graphite, [-1.4, 0, 0], 0);
+      const r1 = row(33, -0.45, 0.75, 0.35, M.titanium, [-0.55, 0, 0], 1);
+      const n2 = row(24, 0.45, -0.85, -0.25, M.graphite, [0.55, 0, 0], 0);
+      const r2 = row(33, 1.35, 0.75, 0.35, M.titanium, [1.4, 0, 0], 1);
+      const P = D.systems.turbine.pins;
+      sys.pins = [[anchor(n1, -1.35, 2.0, 0.2), P[0]], [anchor(r1, -0.45, -1.9, 0.6), P[1]], [anchor(n2, 0.45, 1.95, 0.4), P[2]], [anchor(r2, 1.35, -1.6, 1.1), P[3]], [anchor(casing, 0.4, 2.15, -0.2), P[4]], [anchor(nose, -3.5, 0.2, 0), P[5]]];
+      sys.update = (dt) => rows.forEach(r => { if (r.spin) r.spinner.rotation.x += dt * 2.4; });
+      return sys;
     }
 
-    // ======================================================================
-    //  OBJECT 2: axisymmetric hydrogen ramjet, cut open (AE 403 geometry)
-    //  Lengths in meters, scaled up; the radius is exaggerated 2.2x so the
-    //  inside is visible.
-    // ======================================================================
+    /* ======================================================================
+       SYSTEM 2: axisymmetric hydrogen ramjet, AE 403 geometry (m), scaled;
+       radius exaggerated 2.2x so the inside reads at this size
+       ====================================================================== */
     function buildRamjet() {
-      const S = 20, E = 2.2, L = x => x * S, Rr = r => r * S * E;
+      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
+      const S = 22, E = 2.2, L = x => x * S, Rr = r => r * S * E;
       const XL = 0.03125, XTH = 0.04767, XB = 0.125, XC = 0.20625, XN = 0.221875, XE = 0.253125, RC = 0.0162, RN = 0.0109375;
       const TC = Math.tan(17.5 * Math.PI / 180), TS = Math.tan(25.19 * Math.PI / 180);
       const rIn = x => x < 0 ? 0 : x < 0.04 ? x * TC : x < XTH ? 0.012613 : x < XB ? 0.012613 + (0.005625 - 0.012613) * (x - XTH) / (XB - XTH) : 0;
       const rOut = x => x < XC ? RC : x < XN ? RC + (RN - RC) * (x - XC) / (XN - XC) : x < XE ? RN + (RC - RN) * (x - XN) / (XE - XN) : RC + (x - XE) * 0.12;
       const speed = x => x < XTH ? 1 : x < XB ? 0.32 - 0.14 * (x - XTH) / (XB - XTH) : x < XC ? 0.18 + 0.1 * (x - XB) / (XC - XB) : x < XN ? 0.28 + 0.5 * (x - XC) / (XN - XC) : x < XE ? 0.78 + 0.8 * (x - XN) / (XE - XN) : 1.6;
-
-      const g = new THREE.Group();
-      const inner = new THREE.Group(); inner.rotation.z = -Math.PI / 2; inner.position.x = -L(0.13); g.add(inner);
-      // center body (spike, diffuser taper, flat base)
+      // lathe axis is local y; turn it to world x
+      const axis = () => { const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.x = -L(0.13); return g; };
+      const body = part(sys, [-1.6, 0, 0]); sys.g.add(body); const bodyA = axis(); body.add(bodyA);
       const cb = [V2(0, 0)];
       for (let x = 0.0005; x <= XB; x += 0.0015) cb.push(V2(Rr(rIn(x)), L(x)));
       cb.push(V2(Rr(0.005625), L(XB)), V2(0, L(XB)));
-      inner.add(new THREE.Mesh(new THREE.LatheGeometry(cb, 72), M.brass));
-      // cowl as a closed shell, 270 degrees so a quarter is cut away
+      bodyA.add(new THREE.Mesh(new THREE.LatheGeometry(cb, 72), M.titanium));
+      const cowlP = part(sys, [0.6, 1.3, 0]); sys.g.add(cowlP); const cowlA = axis(); cowlP.add(cowlA);
       const cw = [];
       for (let x = XL; x <= XE + 1e-6; x += 0.0015) cw.push(V2(Rr(Math.min(rOut(x), RC)), L(x)));
       cw.push(V2(Rr(RC + 0.0016), L(XE)), V2(Rr(RC + 0.0016), L(XL + 0.02)), V2(Rr(RC), L(XL)));
-      const cowl = new THREE.Mesh(new THREE.LatheGeometry(cw, 96, 0, Math.PI * 1.5), M.steel.clone());
-      cowl.material.side = THREE.DoubleSide; inner.add(cowl);
-      // conical shock off the spike tip and the oscillating terminal shock
-      const xs = XL + 0.0035;
-      const coneGeo = new THREE.ConeGeometry(Rr(xs * TS), L(xs), 64, 1, true);
+      const cowlMat = M.graphite.clone(); cowlMat.side = THREE.DoubleSide; cowlMat.userData.baseOpacity = 1; M.cowl = cowlMat;   // joins the wireframe fade
+      cowlA.add(new THREE.Mesh(new THREE.LatheGeometry(cw, 96, 0, Math.PI * 1.5), cowlMat));
+      // shocks and flow (they ride with the assembled duct)
+      const flow = new THREE.Group(); sys.g.add(flow); const flowA = axis(); flow.add(flowA);
+      const xs = XL + 0.0035, coneGeo = new THREE.ConeGeometry(Rr(xs * TS), L(xs), 64, 1, true);
       coneGeo.rotateX(Math.PI); coneGeo.translate(0, L(xs) / 2, 0);
-      inner.add(new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({ color: COL.aqua, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })));
+      const shock = new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({ color: COL.accent, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+      shock.userData.noWire = true; flowA.add(shock);
       const xt = XTH + 0.004;
-      const term = new THREE.Mesh(new THREE.RingGeometry(Rr(rIn(xt)), Rr(RC), 64), new THREE.MeshBasicMaterial({ color: COL.brass, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
-      term.rotation.x = -Math.PI / 2; inner.add(term);
-      // combustor glow
-      const glow = new THREE.PointLight(COL.flame, 3, 3.2, 1.6); glow.position.set(0, L(0.16), 0); inner.add(glow);
-      // flow particles: inside the duct (mostly in the open quarter) and around the outside
-      const N = q(1500), NI = Math.round(N * 0.72), P = points(N, 0.07); inner.add(P.obj);
+      const term = new THREE.Mesh(new THREE.RingGeometry(Rr(rIn(xt)), Rr(RC), 64), new THREE.MeshBasicMaterial({ color: COL.text, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+      term.rotation.x = -Math.PI / 2; term.userData.noWire = true; flowA.add(term);
+      const glow = new THREE.PointLight(COL.warm, 3, 3.4, 1.6); glow.position.set(0, L(0.16), 0); flowA.add(glow);
+      const N = q(1500), NI = Math.round(N * 0.72), Pt = points(N, 0.07); flowA.add(Pt.obj);
       const st = [];
       for (let i = 0; i < N; i++) st.push({ x: -0.04 + Math.random() * 0.33, e: Math.random(), r: 0.019 + Math.random() * 0.03, phi: i < NI ? Math.PI * (1.42 + Math.random() * 0.64) : Math.random() * Math.PI * 2 });
-      return {
-        g,
-        update(dt, t) {
-          term.position.y = L(xt + 0.0025 * Math.sin(t * 5.3));
-          glow.intensity = 2.6 + Math.sin(t * 17) * 0.5 + Math.sin(t * 7.3) * 0.4;
-          for (let i = 0; i < N; i++) {
-            const p = st[i], insideDuct = i < NI;
-            p.x += (insideDuct ? speed(p.x) : 1) * dt * 0.045;
-            if (p.x > 0.29) { p.x = -0.04 - Math.random() * 0.02; p.e = Math.random(); }
-            const r = insideDuct ? rIn(p.x) + p.e * (rOut(p.x) - rIn(p.x)) : p.r;
-            P.pos[i * 3] = Rr(r) * Math.sin(p.phi); P.pos[i * 3 + 1] = L(p.x); P.pos[i * 3 + 2] = Rr(r) * Math.cos(p.phi);
-            // cold H2 core on the axis, burning layer around it, air near the wall
-            const heat = p.x > XB ? Math.min(1, (p.x - XB) / 0.03) : 0;
-            if (!insideDuct) setCol(P.col, i, COL.ivory, 0.18);
-            else if (p.x > XB && p.e < 0.2) setCol(P.col, i, COL.aqua, 0.4 + 0.5 * heat);
-            else if (p.x > XB && p.e < 0.6) setCol(P.col, i, p.e < 0.4 ? COL.flame : COL.brass, 0.4 + 0.8 * heat);
-            else setCol(P.col, i, COL.ivory, p.x < XTH ? 0.55 : 0.32);
-          }
-          P.geo.attributes.position.needsUpdate = true; P.geo.attributes.color.needsUpdate = true;
+      const P = D.systems.ramjet.pins;
+      sys.pins = [[anchor(bodyA, 0, L(0.02), Rr(0.006)), P[0]], [anchor(flowA, Rr(-0.007), L(0.025), Rr(0.009)), P[1]], [anchor(flowA, Rr(-0.011), L(xt), Rr(0.011)), P[2]], [anchor(flowA, Rr(-0.004), L(0.16), Rr(0.004)), P[3]], [anchor(cowlA, Rr(-0.012), L(XN), Rr(0.012)), P[4]]];
+      sys.flow = flow;
+      sys.update = (dt, t) => {
+        term.position.y = L(xt + 0.0025 * Math.sin(t * 5.3));
+        glow.intensity = 2.6 + Math.sin(t * 17) * 0.5 + Math.sin(t * 7.3) * 0.4;
+        for (let i = 0; i < N; i++) {
+          const p = st[i], duct = i < NI;
+          p.x += (duct ? speed(p.x) : 1) * dt * 0.045;
+          if (p.x > 0.29) { p.x = -0.04 - Math.random() * 0.02; p.e = Math.random(); }
+          const r = duct ? rIn(p.x) + p.e * (rOut(p.x) - rIn(p.x)) : p.r;
+          Pt.pos[i * 3] = Rr(r) * Math.sin(p.phi); Pt.pos[i * 3 + 1] = L(p.x); Pt.pos[i * 3 + 2] = Rr(r) * Math.cos(p.phi);
+          const heat = p.x > XB ? Math.min(1, (p.x - XB) / 0.03) : 0;
+          if (!duct) setCol(Pt.col, i, COL.text, 0.14);
+          else if (p.x > XB && p.e < 0.2) setCol(Pt.col, i, COL.accent, 0.4 + 0.5 * heat);       // cold H2 core
+          else if (p.x > XB && p.e < 0.6) setCol(Pt.col, i, COL.warm, 0.35 + 0.8 * heat);       // burning layer
+          else setCol(Pt.col, i, COL.accent, p.x < XTH ? 0.5 : 0.28);                          // air
         }
+        Pt.geo.attributes.position.needsUpdate = true; Pt.geo.attributes.color.needsUpdate = true;
       };
+      sys.g.scale.setScalar(1.05);
+      return sys;
     }
 
-    // ======================================================================
-    //  OBJECT 3: NACA 4412 wing section at 6 deg with streamlines
-    // ======================================================================
-    function buildWing() {
-      const g = new THREE.Group();
-      const w = wing(2.6, 4.6, M.paint, 0.04, 0.4, 0.12); w.rotation.z = -6 * Math.PI / 180; g.add(w);
-      const N = q(700), P = points(N, 0.06); g.add(P.obj);
-      const st = [];
-      for (let i = 0; i < N; i++) st.push({ x: -4 + Math.random() * 8, y0: (Math.random() * 2 - 1) * 1.3, z: (Math.random() * 2 - 1) * 2.2, v: 0.9 + Math.random() * 0.3 });
-      return {
-        g,
-        update(dt) {
-          for (let i = 0; i < N; i++) {
-            const p = st[i], above = p.y0 >= 0;
-            const near = Math.exp(-(p.x * p.x) / 1.6) * Math.exp(-(p.y0 * p.y0) / 0.6);
-            p.x += dt * p.v * (above ? 1.6 + 0.9 * near : 1.6 - 0.4 * near);  // faster over the top
-            if (p.x > 4) p.x = -4;
-            const down = -0.22 / (1 + Math.exp(-p.x * 1.5));                    // downwash behind the wing
-            const y = p.y0 + (above ? 0.42 : -0.12) * near + down + (above ? 0.12 : 0.06);
-            P.pos[i * 3] = p.x; P.pos[i * 3 + 1] = y; P.pos[i * 3 + 2] = p.z;
-            setCol(P.col, i, above ? COL.aqua : COL.ivory, 0.25 + 0.6 * near);
-          }
-          P.geo.attributes.position.needsUpdate = true; P.geo.attributes.color.needsUpdate = true;
-        }
-      };
-    }
-
-    // ======================================================================
-    //  OBJECT 4: ammonia molecule (NH3) that pulses as if it's cracking
-    // ======================================================================
-    function buildMolecule() {
-      const g = new THREE.Group();
-      const n = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), new THREE.MeshStandardMaterial({ color: COL.aqua, metalness: 0.3, roughness: 0.25 }));
-      g.add(n);
-      const hs = [];
-      for (let i = 0; i < 3; i++) {
-        const a = i / 3 * Math.PI * 2, dir = new THREE.Vector3(Math.cos(a) * 0.93, -0.37, Math.sin(a) * 0.93).normalize();
-        const h = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 16), new THREE.MeshStandardMaterial({ color: COL.ivory, metalness: 0.2, roughness: 0.3 }));
-        const bond = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1, 12), M.steel);
-        g.add(h, bond); hs.push({ h, bond, dir });
-      }
-      const place = s => hs.forEach(({ h, bond, dir }) => {
-        h.position.copy(dir).multiplyScalar(s);
-        bond.position.copy(dir).multiplyScalar(s / 2); bond.scale.y = s;
-        bond.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-      });
-      place(1);
-      return { g, update(dt, t) { g.rotation.y += dt * 0.4; g.rotation.x = Math.sin(t * 0.3) * 0.3; const k = Math.max(0, Math.sin(t * 0.9)); place(1 + 0.35 * k * k * k); } };
-    }
-
-    // ======================================================================
-    //  OBJECT 5: liquid rocket engine with plume and shock diamonds
-    // ======================================================================
+    /* ======================================================================
+       SYSTEM 3: liquid rocket engine with plume and shock diamonds
+       ====================================================================== */
     function buildRocket() {
-      const g = new THREE.Group();
-      const inner = new THREE.Group(); inner.rotation.z = -Math.PI / 2; inner.position.x = -2.6; g.add(inner);
+      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
+      const axis = () => { const g = new THREE.Group(); g.rotation.z = -Math.PI / 2; g.position.x = -3.0; return g; };
       const rr = y => y < 1 ? 0.55 : y < 1.45 ? 0.55 + (0.25 - 0.55) * (0.5 - 0.5 * Math.cos(Math.PI * (y - 1) / 0.45)) : 0.25 + 0.47 * Math.sqrt((y - 1.45) / 1.05);
-      const shell = (y0, y1) => {
-        const o = [], i2 = [];
-        for (let y = y0; y <= y1 + 1e-6; y += 0.02) { o.push(V2(rr(y) + 0.05, y)); i2.unshift(V2(rr(y), y)); }
-        return new THREE.LatheGeometry(o.concat(i2, [o[0]]), 80);
-      };
-      inner.add(new THREE.Mesh(shell(0, 1.56), M.copper));
-      inner.add(new THREE.Mesh(shell(1.54, 2.5), M.steel));
-      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.64, 0.16, 64), M.steel); plate.position.y = -0.08; inner.add(plate);
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.6, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), M.dark); dome.scale.y = 0.45; dome.rotation.x = Math.PI; dome.position.y = -0.16; inner.add(dome);
-      [0.35, 0.95].forEach(y => { const tor = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 12, 96), M.brass); tor.rotation.x = Math.PI / 2; tor.position.y = y; inner.add(tor); });
-      // test stand rails
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.08, 0.08), M.dark);
-      [[-1.3, -0.95, 0.5], [-1.3, -0.95, -0.5]].forEach(p => { const r2 = rail.clone(); r2.position.set(...p); g.add(r2); });
-      // plume, glow and shock diamonds
-      const flame = new THREE.PointLight(COL.flame, 4, 5, 1.6); flame.position.set(0, 2.7, 0); inner.add(flame);
-      const N = q(1700), P = points(N, 0.09); inner.add(P.obj);
-      const st = [];
-      for (let i = 0; i < N; i++) st.push({ s: Math.random(), a: Math.random() * Math.PI * 2, f: Math.sqrt(Math.random()), v: 0.7 + Math.random() * 0.6 });
-      const D = points(5, 1.1); inner.add(D.obj);
-      for (let k = 0; k < 5; k++) { D.pos[k * 3] = 0; D.pos[k * 3 + 1] = 3.1 + k * 0.85; D.pos[k * 3 + 2] = 0; }
-      D.geo.attributes.position.needsUpdate = true;
-      return {
-        g,
-        update(dt, t) {
-          flame.intensity = 3.6 + Math.sin(t * 23) * 0.6 + Math.sin(t * 9.1) * 0.5;
-          for (let i = 0; i < N; i++) {
-            const p = st[i];
-            p.s += dt * p.v * 0.55; if (p.s > 1) { p.s = 0; p.a = Math.random() * Math.PI * 2; p.f = Math.sqrt(Math.random()); }
-            const rad = (0.62 + p.s * 1.1) * p.f * (1 + 0.08 * Math.sin(t * 20 + i));
-            P.pos[i * 3] = rad * Math.cos(p.a); P.pos[i * 3 + 1] = 2.5 + p.s * 5.6; P.pos[i * 3 + 2] = rad * Math.sin(p.a);
-            setCol(P.col, i, p.s < 0.12 ? COL.ivory : p.s < 0.45 ? COL.flame : COL.brass, (1 - p.s) * (p.f < 0.5 ? 0.9 : 0.5));
-          }
-          for (let k = 0; k < 5; k++) setCol(D.col, k, COL.ivory, (0.9 - k * 0.15) * (0.8 + 0.2 * Math.sin(t * 30 + k)));
-          P.geo.attributes.position.needsUpdate = true; P.geo.attributes.color.needsUpdate = true; D.geo.attributes.color.needsUpdate = true;
+      const shell = (y0, y1) => { const o = [], i2 = []; for (let y = y0; y <= y1 + 1e-6; y += 0.02) { o.push(V2(rr(y) + 0.05, y)); i2.unshift(V2(rr(y), y)); } return new THREE.LatheGeometry(o.concat(i2, [o[0]]), 80); };
+      const inj = part(sys, [-1.3, 0, 0]); sys.g.add(inj); const injA = axis(); inj.add(injA);
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.64, 0.16, 64), M.titanium); plate.position.y = -0.08; injA.add(plate);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.6, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), M.graphite); dome.scale.y = 0.45; dome.rotation.x = Math.PI; dome.position.y = -0.16; injA.add(dome);
+      const ch = part(sys, [0, 0, 0]); sys.g.add(ch); const chA = axis(); ch.add(chA);
+      chA.add(new THREE.Mesh(shell(0, 1.56), M.copper));
+      const man = part(sys, [0, 1.1, 0]); sys.g.add(man); const manA = axis(); man.add(manA);
+      [0.35, 0.95].forEach(y => { const t = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 12, 96), M.titanium); t.rotation.x = Math.PI / 2; t.position.y = y; manA.add(t); });
+      const noz = part(sys, [1.4, 0, 0]); sys.g.add(noz); const nozA = axis(); noz.add(nozA);
+      nozA.add(new THREE.Mesh(shell(1.54, 2.5), M.graphite));
+      const plume = new THREE.Group(); sys.g.add(plume); const plA = axis(); plume.add(plA);
+      const flame = new THREE.PointLight(COL.warm, 4, 5, 1.6); flame.position.set(0, 2.7, 0); plA.add(flame);
+      const N = q(1700), Pt = points(N, 0.09); plA.add(Pt.obj);
+      const st = []; for (let i = 0; i < N; i++) st.push({ s: Math.random(), a: Math.random() * Math.PI * 2, f: Math.sqrt(Math.random()), v: 0.7 + Math.random() * 0.6 });
+      const Dm = points(5, 1.1); plA.add(Dm.obj);
+      for (let k = 0; k < 5; k++) { Dm.pos[k * 3 + 1] = 3.1 + k * 0.85; } Dm.geo.attributes.position.needsUpdate = true;
+      const P = D.systems.rocket.pins;
+      sys.pins = [[anchor(injA, 0, -0.1, 0.65), P[0]], [anchor(chA, 0, 0.6, 0.62), P[1]], [anchor(chA, 0, 1.45, 0.32), P[2]], [anchor(nozA, 0, 2.3, 0.7), P[3]], [anchor(plA, 0, 4.2, 0.4), P[4]]];
+      sys.flow = plume;
+      sys.update = (dt, t) => {
+        flame.intensity = 3.6 + Math.sin(t * 23) * 0.6 + Math.sin(t * 9.1) * 0.5;
+        for (let i = 0; i < N; i++) {
+          const p = st[i];
+          p.s += dt * p.v * 0.55; if (p.s > 1) { p.s = 0; p.a = Math.random() * Math.PI * 2; p.f = Math.sqrt(Math.random()); }
+          const rad = (0.62 + p.s * 1.1) * p.f * (1 + 0.08 * Math.sin(t * 20 + i));
+          Pt.pos[i * 3] = rad * Math.cos(p.a); Pt.pos[i * 3 + 1] = 2.5 + p.s * 5.2; Pt.pos[i * 3 + 2] = rad * Math.sin(p.a);
+          setCol(Pt.col, i, p.s < 0.12 ? COL.text : p.s < 0.5 ? COL.warm : COL.accent, (1 - p.s) * (p.f < 0.5 ? 0.85 : 0.45));
         }
+        for (let k = 0; k < 5; k++) setCol(Dm.col, k, COL.text, (0.9 - k * 0.15) * (0.8 + 0.2 * Math.sin(t * 30 + k)));
+        Pt.geo.attributes.position.needsUpdate = true; Pt.geo.attributes.color.needsUpdate = true; Dm.geo.attributes.color.needsUpdate = true;
       };
+      sys.g.scale.setScalar(0.92);
+      return sys;
     }
 
-    // ======================================================================
-    //  OBJECT 6: low-wing single-prop trainer, 3 deg dihedral, circling
-    // ======================================================================
-    function buildPlane() {
-      const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-      const prof = [];
-      for (let y = 0; y <= 4.001; y += 0.1) {
-        const r = y < 0.8 ? 0.18 + 0.14 * Math.sin(y / 0.8 * Math.PI / 2) : y < 2 ? 0.32 : 0.32 - 0.24 * ((y - 2) / 2);
-        prof.push(V2(r, y));
-      }
-      const fus = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), M.paint); fus.rotation.z = -Math.PI / 2; body.add(fus);  // nose at x=0, tail at x=4
-      [1, -1].forEach(side => {
-        const w = wing(0.9, 2.8, M.paint, 0.02, 0.4, 0.12);
-        w.position.set(1.35, -0.18, side * 1.4); w.rotation.x = side * 3 * Math.PI / 180;   // 3 deg dihedral
-        body.add(w);
-        const ht = wing(0.5, 1.0, M.paint, 0, 0.4, 0.1); ht.position.set(3.75, 0.05, side * 0.5); body.add(ht);
+    /* ---------------- optional custom .glb / .gltf (PORTFOLIO_DATA.model.url) ---------------- */
+    async function buildCustom() {
+      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+      const gltf = await new GLTFLoader().loadAsync(D.model.url);
+      const sys = { g: new THREE.Group(), parts: [], pins: [], update: null };
+      const model = gltf.scene, box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+      model.position.sub(center); const holder = new THREE.Group(); holder.add(model); holder.scale.setScalar(6 / Math.max(size.x, size.y, size.z));
+      sys.g.add(holder);
+      // generic exploded view: every top-level child slides away from the center
+      model.children.slice().forEach(ch => {
+        const c = new THREE.Box3().setFromObject(ch).getCenter(new THREE.Vector3()), dir = c.lengthSq() > 1e-6 ? c.normalize().multiplyScalar(1.5) : new THREE.Vector3(0, 1, 0);
+        const g = new THREE.Group(); g.userData.dir = dir; model.add(g); g.add(ch); sys.parts.push(g);
       });
-      const fin = wing(0.6, 0.8, M.paint, 0, 0.4, 0.1); fin.rotation.x = Math.PI / 2; fin.position.set(3.7, 0.45, 0); body.add(fin);
-      const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 16), M.glass); canopy.scale.set(1.8, 0.75, 0.75); canopy.position.set(1.45, 0.28, 0); body.add(canopy);
-      const prop = new THREE.Group(); prop.position.set(-0.08, 0, 0); body.add(prop);
-      const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.35, 24), M.brass); spinner.rotation.z = Math.PI / 2; spinner.position.x = -0.12; prop.add(spinner);
-      for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.95, 0.12), M.dark); b.position.y = 0.48; const arm = new THREE.Group(); arm.rotation.x = i / 3 * Math.PI * 2; arm.add(b); prop.add(arm); }
-      body.position.x = -2;   // center the airplane on its group
-      g.rotation.order = 'YXZ';
-      const base = new THREE.Vector3();
-      return {
-        g, base,
-        update(dt, t) {
-          prop.rotation.x += dt * 30;
-          const a = t * 0.22, R = 3.2;
-          g.position.set(base.x + Math.cos(a) * R, base.y + Math.sin(t * 0.5) * 0.25, base.z + Math.sin(a) * R);
-          const vx = -Math.sin(a), vz = Math.cos(a);
-          g.rotation.y = Math.atan2(vz, -vx); g.rotation.x = -0.35;   // nose points along the path, banked into the turn
-        }
-      };
+      return sys;
     }
 
-    // ---------- space dust: calm motes that stretch into speed streaks when the camera flies ----------
-    function buildDust() {
-      const N = q(1400), pos = new Float32Array(N * 6), col = new Float32Array(N * 6), seeds = [];
-      for (let i = 0; i < N; i++) {
-        const x = (Math.random() * 2 - 1) * 26, y = (Math.random() * 2 - 1) * 15, z = -125 + Math.random() * 150;
-        pos.set([x, y, z, x, y, z + 0.06], i * 6);
-        const c = Math.random() < 0.2 ? COL.brass : COL.ivory, k = 0.25 + Math.random() * 0.35;
-        col.set([c.r * k, c.g * k, c.b * k, c.r * k * 0.1, c.g * k * 0.1, c.b * k * 0.1], i * 6);   // bright head, faded tail
-        seeds.push(Math.random());
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-      lines.frustumCulled = false;
-      let len = 0.06;
-      return {
-        g: lines,
-        stretch(v) { len += (Math.min(1.6, 0.06 + Math.abs(v) * 0.08) - len) * 0.15; },   // v = camera speed along z
-        update(dt) {
-          for (let i = 0; i < N; i++) {
-            const o = i * 6;
-            let y = pos[o + 1] + dt * (0.05 + seeds[i] * 0.08); if (y > 15) y = -15;
-            pos[o + 1] = pos[o + 4] = y;
-            pos[o + 5] = pos[o + 2] + len * (0.6 + seeds[i] * 0.8);
-          }
-          geo.attributes.position.needsUpdate = true;
-        }
-      };
+    /* ---------------- assemble the systems ---------------- */
+    const systems = { turbine: buildTurbine(), ramjet: buildRamjet(), rocket: buildRocket() };
+    if (D.model && D.model.url) {
+      try { systems.custom = await buildCustom(); D.systems.custom = { name: D.model.name, pins: [] }; } catch (e) { console.warn('Custom model failed to load', e); }
     }
+    Object.values(systems).forEach(s => { s.parts.forEach(p => { p.userData.base = p.position.clone(); }); addWire(s.g); s.g.visible = false; scene.add(s.g); });
+    emit('hangar:progress', 2);
 
-    // ---------- lay out the flight path: objects line up into the depth of space ----------
-    const turbine = buildTurbine();
-    const ramjet = buildRamjet(); ramjet.g.position.set(0, 0, -32); ramjet.g.scale.setScalar(1.15);
-    const wingObj = buildWing(); wingObj.g.position.set(-6, -2.6, -38); wingObj.g.rotation.y = 0.5;
-    const mol = buildMolecule(); mol.g.position.set(5.8, 2.6, -36);
-    const rocket = buildRocket(); rocket.g.position.set(0, 0, -64);
-    const plane = buildPlane(); plane.base.set(-7, 4.2, -76); plane.g.scale.setScalar(0.8);
-    const dust = buildDust();
-    const objects = [turbine, ramjet, wingObj, mol, rocket, plane, dust];
-    objects.forEach(o => scene.add(o.g));
+    /* ---------------- view state: system, wireframe, exploded, pins ---------------- */
+    // Each waypoint has a default state; the HUD buttons override it until the next waypoint.
+    const WP_STATE = [ { wire: 0, explode: 0, pins: 0 }, { wire: 0, explode: 0, pins: 1 }, { wire: 1, explode: 1, pins: 1 }, { wire: 0, explode: 0, pins: 0 } ];
+    const view = { wire: 0, explode: 0, pins: 0 };      // targets (0/1)
+    const cur = { wire: 1, explode: 1, pins: 0, scale: 0 };   // animated values (intro starts wire + exploded)
+    let wp = 0, active = systems.custom ? 'custom' : 'turbine', next = active, swap = 1;
+    systems[active].g.visible = true;
+    const pushView = () => emit('view:changed', { wire: !!view.wire, explode: !!view.explode, pins: !!view.pins });
+    addEventListener('waypoint', e => { wp = e.detail; Object.assign(view, WP_STATE[wp]); pushView(); });
+    addEventListener('view:toggle', e => { view[e.detail] = view[e.detail] ? 0 : 1; pushView(); });
+    addEventListener('system:select', e => { if (systems[e.detail]) next = e.detail; });
+    emit('system:changed', active); pushView();
 
-    // ---------- the empty space: dark floor fading into fog, a spotlight and a light pool per exhibit ----------
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshStandardMaterial({ color: 0x0a1315, roughness: 0.85, metalness: 0.1, envMapIntensity: 0.15 }));
-    floor.rotation.x = -Math.PI / 2; floor.position.set(0, -3.4, -40); scene.add(floor);
-    const poolMat = new THREE.MeshBasicMaterial({ map: dot, color: COL.ivory, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false });
-    [[0, 0, 7.5], [0, -33, 8.5], [0.5, -65, 8.5]].forEach(([x, z, r]) => {
-      const pool = new THREE.Mesh(new THREE.CircleGeometry(r, 64), poolMat);
-      pool.rotation.x = -Math.PI / 2; pool.position.set(x, -3.38, z); scene.add(pool);
-      const spot = new THREE.SpotLight(0xfff1dc, 60, 22, 0.42, 0.75, 1.4);
-      spot.position.set(x + 1, 11, z + 1); spot.target.position.set(x, -1, z);
-      scene.add(spot, spot.target);
-    });
+    // callout pins (HTML, positioned from 3D every frame)
+    const pinLayer = document.getElementById('pins');
+    let pinEls = [];
+    function makePins(sys) {
+      pinLayer.innerHTML = '';
+      pinEls = sys.pins.map(([obj, label]) => {
+        const el = document.createElement('div'); el.className = 'pin';
+        el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('span').textContent = label;
+        pinLayer.appendChild(el); return { obj, el };
+      });
+    }
+    makePins(systems[active]);
 
-    // ---------- camera path: one keyframe per section (hero, projects, about, contact) ----------
-    // Each step flies the camera forward (toward -z) to the next object.
-    const K = [
-      { p: [6.6, 2.4, 9.4], l: [0, 0, 0] },
-      { p: [3.0, 1.8, -22.2], l: [0.4, 0, -32.5] },
-      { p: [3.6, 1.8, -52.8], l: [1.0, 0, -65] },
-      { p: [15, 8, -16], l: [0, -1, -40] }
-    ];
-    const CAPTIONS = [
-      'Live 3D · two-stage axial turbine · schematic',
-      'Live 3D · hydrogen ramjet, AE 403 geometry · NACA 4412 at 6° · NH₃ · schematic',
-      'Live 3D · liquid rocket engine · trainer with 3° dihedral · schematic',
-      'Live 3D · the whole hangar'
-    ];
-    const caption = document.getElementById('scene-caption');
-    const stages = [...document.querySelectorAll('[data-stage]')];
+    /* ---------------- camera rail: a spline through four waypoints ---------------- */
+    // Waypoints sit at control points 0, 2, 4 and 6: wide hero, side, close-up, high rear.
+    const rail = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(10, 3.2, 13.5), new THREE.Vector3(1.5, 2.8, 13.5),
+      new THREE.Vector3(-11, 2.2, 10.5), new THREE.Vector3(-9, 1.2, 6),
+      new THREE.Vector3(5.5, 1.8, 9.5), new THREE.Vector3(11, 5, 0),
+      new THREE.Vector3(5.5, 7.5, -11)
+    ], false, 'catmullrom', 0.5);
+    const LOOK = [new THREE.Vector3(-0.6, 0, 0), new THREE.Vector3(0.4, 0, 0), new THREE.Vector3(0.5, 0.3, 0), new THREE.Vector3(0, -0.4, 0)];
+    const SHIFT = [-0.24, -0.24, -0.16, -0.2];            // push the model right of the text (wide screens)
+    const sections = [...document.querySelectorAll('[data-wp]')];
     const smooth = x => x * x * (3 - 2 * x);
-    // scroll position -> continuous stage value (0..3). The camera holds on each
-    // object for most of a section and moves during the last stretch.
-    function stageValue() {
-      const y = scrollY + innerHeight * 0.5, tops = stages.map(s => s.getBoundingClientRect().top + scrollY);
-      let i = 0;
-      for (let k = 0; k < tops.length; k++) if (y >= tops[k]) i = k;
-      if (i >= tops.length - 1) return tops.length - 1;
-      const f = (y - tops[i]) / (tops[i + 1] - tops[i]);
-      return i + smooth(Math.min(1, Math.max(0, (f - 0.5) / 0.5)));
+    let targetU = 0;
+    // scroll -> rail parameter (0..1): hold on each waypoint, then glide to the next
+    function railFromScroll() {
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      const tops = sections.map(s => Math.min(max, s.getBoundingClientRect().top + scrollY - innerHeight * 0.15));
+      tops[0] = 0;
+      let i = 0; for (let k = 0; k < tops.length; k++) if (y >= tops[k]) i = k;
+      if (i >= tops.length - 1) return 1;
+      const f = (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i]);
+      return (i + smooth(Math.min(1, Math.max(0, (f - 0.3) / 0.7)))) / (tops.length - 1);
     }
-    const camPos = new THREE.Vector3(...K[0].p), camLook = new THREE.Vector3(...K[0].l);
-    const tPos = new THREE.Vector3(), tLook = new THREE.Vector3(), a3 = new THREE.Vector3(), b3 = new THREE.Vector3();
+    if (window.ScrollTrigger) ScrollTrigger.create({ start: 0, end: 'max', onUpdate: () => { targetU = railFromScroll(); } });
+    else addEventListener('scroll', () => { targetU = railFromScroll(); }, { passive: true });
+    addEventListener('resize', () => { targetU = railFromScroll(); });
+    targetU = railFromScroll();
+
     const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
     addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-    function resize() {
-      renderer.setSize(innerWidth, innerHeight, false);
-      camera.aspect = innerWidth / innerHeight;
-    }
-    addEventListener('resize', () => { resize(); kick(); });
-    resize();
+    /* ---------------- intro: fly in from deep space while the assembly builds ---------------- */
+    const INTRO_FROM = new THREE.Vector3(2, 9, 38);
+    let intro = reduce ? 1 : -1, introT0 = 0;    // -1 = waiting for the preloader, 0..1 = playing (3 s of wall-clock time)
+    const endIntro = () => { if (intro < 1) { intro = 1; emit('intro:done'); } };
+    addEventListener('intro:start', () => { if (intro < 0) { intro = 0; introT0 = performance.now(); emit('intro:playing'); } });
+    addEventListener('intro:skip', endIntro);
+    ['wheel', 'touchstart', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => { if (intro >= 0 && intro < 1 && performance.now() - introT0 > 300) endIntro(); }, { passive: true }));
 
-    // ---------- render loop (paused when the tab is hidden; on demand with reduced motion) ----------
-    let last = performance.now(), t = 0, raf = 0, lastCap = -1;
+    function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; }
+    addEventListener('resize', resize); resize();
+
+    /* ---------------- render loop ---------------- */
+    let u = targetU, last = performance.now(), t = 0, frameN = 0;
+    const camPos = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3(), v3 = new THREE.Vector3();
+    const camTxt = document.getElementById('tel-cam');
+    const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const approach = (a, b, k) => a + (b - a) * k;
+
     function frame(now) {
-      raf = 0;
-      const dt = reduce ? 0 : Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-      const s = stageValue(), i = Math.min(K.length - 2, Math.floor(s)), f = s - i;
-      tPos.copy(a3.set(...K[i].p)).lerp(b3.set(...K[i + 1].p), f);
-      tLook.copy(a3.set(...K[i].l)).lerp(b3.set(...K[i + 1].l), f);
-      // mouse lean (eased so it never jerks)
-      mouse.sx += (mouse.x - mouse.sx) * (reduce ? 1 : 1 - Math.exp(-dt * 4));
-      mouse.sy += (mouse.y - mouse.sy) * (reduce ? 1 : 1 - Math.exp(-dt * 4));
-      // tall or narrow screens: back the camera off so the object still fits
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; frameN++;
+      const k = reduce ? 1 : 1 - Math.exp(-dt * 4.5);
+
+      // intro progress
+      if (intro >= 0 && intro < 1) { intro = Math.min(1, (now - introT0) / 3000); if (intro >= 1) emit('intro:done'); }
+      const ie = intro < 0 ? 0 : ease(Math.max(0, intro));
+
+      // camera along the rail + mouse parallax, blended with the intro fly-in
+      u = approach(u, targetU, k);
+      rail.getPoint(Math.min(1, Math.max(0, u)), camPos);
+      const seg = u * 3, i0 = Math.min(2, Math.floor(seg)), f = seg - i0;
+      look.copy(LOOK[i0]).lerp(LOOK[i0 + 1], f);
       const aspect = innerWidth / innerHeight;
-      if (aspect < 1.25) tPos.sub(tLook).multiplyScalar(Math.min(2.1, 1.25 / aspect)).add(tLook);
-      tPos.x += mouse.sx * 0.9; tPos.y -= mouse.sy * 0.6;
-      const k = reduce ? 1 : 1 - Math.exp(-dt * 5);
-      const zBefore = camPos.z;
-      camPos.lerp(tPos, k); camLook.lerp(tLook, k);
-      if (dt > 0) dust.stretch((camPos.z - zBefore) / dt);
-      camera.position.copy(camPos); camera.lookAt(camLook);
-      // push the objects to the right of the text on wide screens, up on phones
-      const W = innerWidth, H = innerHeight;
-      const shift = [-0.17, -0.12, -0.17, 0], si = shift[i] + (shift[i + 1] - shift[i]) * f;
-      if (W > 760) camera.setViewOffset(W, H, si * W, 0, W, H); else camera.setViewOffset(W, H, 0, H * 0.14, W, H);
+      if (aspect < 1.2) camPos.sub(look).multiplyScalar(Math.min(1.9, 1.2 / aspect)).add(look);   // tall screens: step back
+      mouse.sx = approach(mouse.sx, mouse.x, reduce ? 1 : 1 - Math.exp(-dt * 3));
+      mouse.sy = approach(mouse.sy, mouse.y, reduce ? 1 : 1 - Math.exp(-dt * 3));
+      tmp.set(mouse.sx * 0.8, -mouse.sy * 0.5, 0); camPos.add(tmp);
+      if (ie < 1) camPos.lerpVectors(INTRO_FROM, camPos, ie);
+      camera.position.copy(camPos); camera.lookAt(look);
+      const W = innerWidth, H = innerHeight, sh = SHIFT[i0] + (SHIFT[i0 + 1] - SHIFT[i0]) * f;
+      if (W > 820) camera.setViewOffset(W, H, sh * W, 0, W, H); else camera.setViewOffset(W, H, 0, H * 0.16, W, H);
       camera.updateProjectionMatrix();
-      scene.fog.far = 40 + 70 * Math.max(0, s - 2);
-      turbine.g.rotation.y = -0.35 + mouse.sx * 0.12; turbine.g.rotation.x = 0.1 + mouse.sy * 0.06;
-      ramjet.g.rotation.y = -0.45 + mouse.sx * 0.1 + (s - 1) * 0.4; ramjet.g.rotation.x = 0.28;
-      rocket.g.rotation.y = -0.5 + mouse.sx * 0.1 + (s - 2) * 0.4; rocket.g.rotation.x = 0.12;
-      objects.forEach(o => o.update(dt, t));
-      const ci = Math.round(s);
-      if (ci !== lastCap) { caption.textContent = CAPTIONS[ci]; lastCap = ci; }
+
+      // system swap: shrink out, switch, grow in
+      if (next !== active) { swap = approach(swap, 0, reduce ? 1 : 1 - Math.exp(-dt * 10)); if (swap < 0.02) { systems[active].g.visible = false; active = next; systems[active].g.visible = true; makePins(systems[active]); emit('system:changed', active); } }
+      else swap = approach(swap, 1, reduce ? 1 : 1 - Math.exp(-dt * 6));
+      const sys = systems[active];
+      sys.g.scale.setScalar((sys === systems.ramjet ? 1.05 : sys === systems.rocket ? 0.92 : 1) * (0.001 + 0.999 * swap));
+      sys.g.rotation.y = -0.25 + mouse.sx * 0.1 + Math.sin(t * 0.25) * 0.04;
+      sys.g.position.y = Math.sin(t * 0.6) * 0.08;                    // gentle float
+
+      // wireframe / exploded / pins (the intro starts wire + exploded and builds to solid)
+      cur.wire = approach(cur.wire, Math.max(view.wire, 1 - ie), k);
+      cur.explode = approach(cur.explode, Math.max(view.explode, 1 - ie), k);
+      cur.pins = approach(cur.pins, ie >= 1 ? view.pins : 0, k);
+      wireMat.opacity = 0.32 * cur.wire;
+      Object.values(M).forEach(m => { m.opacity = m.userData.baseOpacity * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost; });
+      sys.parts.forEach(p => p.position.copy(p.userData.base).addScaledVector(p.userData.dir, cur.explode));
+      if (sys.flow) sys.flow.visible = cur.explode < 0.3;
+      if (!reduce) sys.update && sys.update(dt, t);
+
+      // callout pins (never over the text column)
+      const colEl = sections[Math.min(sections.length - 1, Math.round(u * 3))].querySelector('.col');
+      const colRight = colEl ? colEl.getBoundingClientRect().right + 16 : 0;
+      for (const { obj, el } of pinEls) {
+        obj.getWorldPosition(v3); v3.project(camera);
+        const px = (v3.x + 1) / 2 * W;
+        const on = cur.pins > 0.05 && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && px > colRight && px < W - 40;
+        el.style.opacity = on ? cur.pins.toFixed(2) : '0';
+        if (on) el.style.transform = 'translate(' + ((v3.x + 1) / 2 * W - 4.5).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * H - 4.5).toFixed(1) + 'px)';
+      }
+
+      // telemetry readout
+      if (frameN % 4 === 0 && camTxt) {
+        const fmt = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2);
+        camTxt.textContent = 'CAM X ' + fmt(camPos.x) + ' Y ' + fmt(camPos.y) + ' Z ' + fmt(camPos.z) + ' · ' + (D.systems[active] ? D.systems[active].name : '');
+      }
       renderer.render(scene, camera);
-      if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!document.hidden) requestAnimationFrame(frame); else waiting = true;
     }
-    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
-    if (reduce) { addEventListener('scroll', kick, { passive: true }); objects.forEach(o => o.update(0, 2)); }
+    let waiting = false;
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && waiting) { waiting = false; last = performance.now(); requestAnimationFrame(frame); } });
+    if (reduce) { Object.values(systems).forEach(s => s.update && s.update(0, 2)); }
+    requestAnimationFrame(frame);
     root.classList.add('webgl');
-    kick();
+    emit('hangar:ready');
   }
   </script>
 </body>
