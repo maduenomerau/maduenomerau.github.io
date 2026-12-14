@@ -193,13 +193,24 @@
     .sub::before { content: ""; width: 28px; border-top: 1px solid var(--accent); }
 
     /* flight log + contact */
-    .timeline { margin-top: 30px; border-left: 1px solid var(--line-2); }
-    .job { position: relative; padding: 0 0 18px 24px; }
+    .log { margin-top: 30px; padding: 24px 24px 8px 26px; }
+    .timeline { border-left: 1px solid var(--line-2); }
+    .job { position: relative; padding: 0 0 24px 24px; }
     .job::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--accent); transform: rotate(45deg); }
     .job:first-child::before { background: var(--accent); }
     .job .when { font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
     .job h3 { font-size: 18px; margin-top: 3px; }
     .job .org { color: var(--muted); font-size: 14px; }
+    .job ul.pts { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14.5px; line-height: 1.5; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
+    .job ul.pts li::marker { color: var(--accent); }
+    .job ul.tools { margin-top: 12px; }
+    .job .sbtn { margin-top: 10px; padding: 8px 10px; }
+    .skills { margin-top: 14px; padding: 16px 20px; }
+    .skills .dl div { grid-template-columns: 150px minmax(0, 1fr); font-size: 14.5px; }
+    .skills .dl div:first-child { border-top: 0; }
+    .edu .chips { margin-top: 8px; }
+    .hero .summary { margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; color: color-mix(in srgb, var(--text) 82%, var(--muted)); max-width: 560px; }
+    .bar-r { display: flex; gap: 8px; align-items: center; }
     .nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 26px; }
     .num { background: rgba(10, 12, 16, .88); padding: 14px 12px; }
     .num .v { font: 600 24px/1 var(--sans); letter-spacing: -.02em; }
@@ -257,6 +268,10 @@
       .scene-sec { align-items: flex-end; min-height: 115vh; padding-bottom: 60px; }
       .tiles { grid-template-columns: minmax(0, 1fr); }
       .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .log { padding: 18px 16px 4px 18px; }
+      .menu-btn.cv { display: none; }
+      .hero .summary { display: none; }
       .num:last-child { grid-column: 1 / -1; }
       .specs3 { grid-template-columns: minmax(0, 1fr); }
       .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -291,9 +306,12 @@
     <div class="bar">
       <a class="brand" href="#top"><span class="brand-mark">MM</span>Manuel Madueno</a>
       <nav class="nav" id="nav" aria-label="Sections"></nav>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
-        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>Menu
-      </button>
+      <div class="bar-r">
+        <a class="menu-btn cv" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>Menu
+        </button>
+      </div>
     </div>
   </header>
 
@@ -314,9 +332,13 @@
         <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
         <p class="role" id="hero-role"></p>
         <p class="tagline" id="hero-tagline"></p>
+        <p class="summary" id="hero-summary"></p>
         <div class="cta">
           <a class="btn" href="#turbine">Start the flight
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
+          </a>
+          <a class="btn ghost" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>
           </a>
           <a class="btn ghost" href="#contact">Get in touch
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
@@ -347,12 +369,12 @@
     <!-- WP 07: FLIGHT LOG + CONTACT -->
     <section class="section" id="contact" data-wp="5">
       <div class="wrap"><div class="col">
-        <div class="sec-index reveal"><b>06 / 06</b><span class="tag">Flight log &amp; contact</span></div>
+        <div class="sec-index reveal"><b>06 / 06</b><span class="tag">Work experience &amp; contact</span></div>
         <h2 data-flap>Flight log</h2>
-        <div class="timeline" id="timeline"></div>
-        <button type="button" class="sbtn reveal" data-deep="experience">Full experience ›</button>
+        <div class="log panel reveal"><div class="timeline" id="timeline" aria-label="Work experience"></div></div>
         <div class="nums reveal" id="nums" aria-label="Some numbers I'm proud of"></div>
         <div class="edu panel reveal" id="edu"></div>
+        <div class="skills panel reveal" id="skills"></div>
         <div class="contact panel reveal">
           <h3>Let's work together.</h3>
           <p id="contact-text"></p>
@@ -396,7 +418,7 @@
      ======================================================================= */
   var PORTFOLIO_DATA = {
     name: ['Manuel', 'Madueno'],
-    role: 'Aerospace engineering · Senior · Embry-Riddle',
+    role: 'B.S. Aerospace Engineering · Embry-Riddle · Dec 2027 · GPA 3.80',
     tagline: 'I like things that burn, flow and spin.',
     mission: 'I build, simulate and test aerospace hardware: turbine stages in ANSYS CFX, a Mach 3.5 ramjet in Fluent, wind tunnel experiments, and 3D-printed parts from six months at MTU Aero Engines.',
     location: 'Daytona Beach, FL',
@@ -406,7 +428,7 @@
       resume: 'Manuel_Madueno_Resume.pdf',
       github: 'https://github.com/maduenomerau'
     },
-    contactText: 'Open to internships and full-time roles anywhere in aerospace engineering.',
+    contactText: 'I graduate in December 2027 and I\'m open to internships and full-time roles in aerospace engineering, anywhere. Based in Daytona Beach, FL.',
 
     /* Waypoint names (telemetry bar, menu, nav) */
     waypoints: ['Departure', 'Turbine', 'Fuel cell', 'Ramjet', 'Wind tunnel', 'Contact'],
@@ -598,24 +620,34 @@
 
     education: { school: 'Embry-Riddle Aeronautical University', degree: 'B.S. Aerospace Engineering · Aug 2023 – Dec 2027', gpa: '3.80', tags: ['Dean\'s List', 'Student-Athlete'] },
     languages: 'Spanish, English, German',
+    skills: [
+      ['CAD & code', 'CATIA V5 · Siemens NX · Autodesk Inventor · MATLAB · Python'],
+      ['Simulation', 'ANSYS Fluent · ANSYS CFX · BladeGen · TurboGrid · Abaqus · Altair HyperWorks (FEA, topology optimization) · XFOIL'],
+      ['Test', 'Wind tunnel testing: pressure scanners, wake surveys, six-component balance, schlieren · design testing · verification & validation'],
+      ['Languages', 'Spanish · English · German']
+    ],
     howIWork: 'Driven, detail-oriented and organized. I communicate clearly and I like working on a team.',
 
     experience: [
-      { when: 'Aug 2026 – Present', role: 'Undergraduate Research Assistant', org: 'Hypersonic Wind Tunnel Research Lab · Embry-Riddle', points: [
-        'I\'m studying whether ammonia can work as a regenerative coolant and a hydrogen carrier at the same time, for ground-based scramjet and RDE tests.',
-        'I\'m modeling coupled heat transfer and ammonia cracking in cooling channels in ANSYS Fluent, tracking wall temperature, hydrogen yield and pressure loss.',
-        'I\'m comparing ammonia-derived H₂/NH₃ blends against conventional fuels on combustion performance and system-level trade-offs.' ] },
-      { when: 'Summer 2026', role: 'Turbine Design Intern', org: 'Gas Turbine Lab · Embry-Riddle', points: [
-        'I built a two-stage axial turbine CFD benchmark from the ground up: mean-line design, blade geometry, meshing and steady-state runs in ANSYS CFX.',
-        'I documented every boundary condition, assumption and step, so the next student can rerun it and get the same answer.',
-        'It\'s turning into an open-source teaching and research resource, headed for peer review, for the 30–40+ students who take turbomachinery each year.' ] },
-      { when: 'Jul 2025 – Dec 2025', role: 'Structural Design & Analysis Engineering Intern', org: 'MTU Aero Engines AG · Additive Manufacturing · Munich', points: [
-        'Six months on the additive manufacturing team designing and analyzing 3D-printed components, including parts for a hydrogen fuel cell system.',
-        'FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads; with topology optimization I made one part 20% lighter and 5% stiffer.',
-        'I proposed design changes that made the parts easier to print and cut down on post-processing.' ] },
-      { when: 'Sep 2024 – Apr 2025', role: 'Aerodynamics Engineer', org: 'Formula SAE · Embry-Riddle', points: [
-        'I worked on the car\'s aero package in ANSYS Fluent.',
-        'I put pressure taps on the floor, processed the data in Python and compared it with the CFD. The floor changes cut drag by 10%.' ] }
+      { when: 'Aug 2026 – Present', role: 'Undergraduate Research Assistant', org: 'Hypersonic Wind Tunnel Research Lab · Embry-Riddle', deep: 'research', points: [
+        'Investigating ammonia as both a regenerative coolant and a hydrogen carrier for ground-based scramjet and rotating detonation engine (RDE) testing.',
+        'Modeling coupled heat transfer and endothermic ammonia cracking in cooling channels in ANSYS Fluent, tracking wall temperature, hydrogen yield and pressure loss.',
+        'Comparing ammonia-derived H₂/NH₃ blends with conventional fuels on combustion performance and system-level trade-offs.' ],
+        tools: ['ANSYS Fluent', 'Reacting flow', 'Heat transfer'] },
+      { when: 'Summer 2026', role: 'Turbine Design Intern', org: 'Gas Turbine Lab · Embry-Riddle', deep: 'turbine', points: [
+        'Built a two-stage axial turbine CFD benchmark end to end: mean-line design, blade geometry, meshing and steady-state runs in ANSYS CFX.',
+        'Documented every boundary condition, modeling assumption and workflow step so the results can be reproduced and checked against turbomachinery theory.',
+        'Preparing it as an open-source teaching and research resource, headed for peer review, for the 30–40+ students who take turbomachinery each year.' ],
+        tools: ['ANSYS CFX', 'BladeGen', 'TurboGrid', 'Mean-line design'] },
+      { when: 'Jul 2025 – Dec 2025', role: 'Structural Design & Analysis Engineering Intern', org: 'MTU Aero Engines AG · Additive Manufacturing · Munich, Germany', deep: 'fuelcell', points: [
+        'Designed and analyzed 3D-printed jet engine components on the additive manufacturing team, including parts for a hydrogen fuel cell system.',
+        'Ran FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads; topology optimization made one part 20% lighter and 5% stiffer.',
+        'Documented results and proposed design changes for additive manufacturing constraints that improved printability and cut post-processing.' ],
+        tools: ['Altair HyperWorks', 'Abaqus', 'Topology optimization', 'Additive manufacturing'] },
+      { when: 'Sep 2024 – Apr 2025', role: 'Aerodynamics Engineer', org: 'Formula SAE · Embry-Riddle · Daytona Beach, FL', points: [
+        'Optimized the car\'s aerodynamics in ANSYS Fluent.',
+        'Installed pressure taps on the car floor, processed the data in Python and validated the CFD against it; the floor changes cut drag by 10%.' ],
+        tools: ['ANSYS Fluent', 'Python', 'Pressure taps'] }
     ]
   };
   </script>
@@ -660,6 +692,7 @@
     $('hero-name').setAttribute('aria-label', D.name.join(' '));
     $('hero-role').textContent = D.role;
     $('hero-tagline').textContent = D.tagline;
+    $('hero-summary').textContent = D.mission;
 
     /* ---------- scene cards ---------- */
     function specs(rows) { return '<dl class="specs3">' + rows.map(function (s) { return '<div><dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>'; }
@@ -685,10 +718,17 @@
     $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
 
     /* ---------- flight log, numbers, education, contact ---------- */
-    $('timeline').innerHTML = D.experience.map(function (j) { return '<div class="job reveal"><div class="when">' + esc(j.when) + '</div><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div></div>'; }).join('');
+    $('timeline').innerHTML = D.experience.map(function (j) {
+      var link = j.deep === 'research' ? '<button type="button" class="sbtn" data-deep="research">The research ›</button>'
+        : j.deep ? '<button type="button" class="sbtn" data-deep="project" data-id="' + j.deep + '">See the project ›</button>' : '';
+      return '<article class="job"><div class="when">' + esc(j.when) + '</div><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div>' +
+        '<ul class="pts">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        (j.tools ? '<ul class="tools" aria-label="Tools">' + j.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + link + '</article>';
+    }).join('');
+    $('skills').innerHTML = '<span class="tag">Skills</span><dl class="dl" style="margin-top:6px">' + D.skills.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';
     $('nums').innerHTML = D.numbers.map(function (n) { return '<div class="num"><div class="v">' + esc(n[0]) + '<small>' + esc(n[1]) + '</small></div><p>' + esc(n[2]) + '</p></div>'; }).join('');
     var E = D.education;
-    $('edu').innerHTML = '<div><span class="tag">Education</span><h3 style="font-size:17px;margin-top:5px">' + esc(E.school) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin-top:3px">' + esc(E.degree) + '</div></div><div class="gpa">' + esc(E.gpa) + ' <small>/ 4.0 GPA</small></div>';
+    $('edu').innerHTML = '<div><span class="tag">Education</span><h3 style="font-size:17px;margin-top:5px">' + esc(E.school) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin-top:3px">' + esc(E.degree) + '</div><ul class="tools chips">' + E.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div><div class="gpa">' + esc(E.gpa) + ' <small>/ 4.0 GPA</small></div>';
     $('contact-text').textContent = D.contactText;
     $('email').textContent = D.email; $('email').href = 'mailto:' + D.email;
     [['LinkedIn', D.links.linkedin], ['Resume (PDF)', D.links.resume], ['GitHub', D.links.github]].forEach(function (l) {
@@ -733,7 +773,7 @@
         '<p class="sum">' + esc(D.mission) + '</p>' +
         D.experience.map(function (j) { return '<div><h4>' + esc(j.when) + '</h4><h3 style="font-size:20px">' + esc(j.role) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin:2px 0 8px">' + esc(j.org) + '</div><ul style="margin:0;padding-left:18px;display:grid;gap:4px">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
         '<div><h4>Education</h4><p>' + esc(E.school) + ' · ' + esc(E.degree) + ' · GPA ' + esc(E.gpa) + ' / 4.0 · ' + esc(E.tags.join(', ')) + '</p></div>' +
-        '<div><h4>Languages</h4><p>' + esc(D.languages) + '</p></div><div><h4>How I work</h4><p>' + esc(D.howIWork) + '</p></div>');
+        '<div><h4>Skills</h4><dl class="dl">' + D.skills.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl></div><div><h4>How I work</h4><p>' + esc(D.howIWork) + '</p></div>');
       if (kind === 'more') return showDeep('Smaller projects', 'More from my classes', '<dl class="dl">' + D.more.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>');
     }
     document.addEventListener('click', function (e) {
@@ -866,7 +906,7 @@
     const css = n => getComputedStyle(root).getPropertyValue(n).trim();
     const COL = { bg: new THREE.Color(css('--bg')), text: new THREE.Color(css('--text')), accent: new THREE.Color(css('--accent')), accent2: new THREE.Color(css('--accent-2')), warm: new THREE.Color(css('--warm')) };
     // night sky: the moon sits low over the cloud deck, ahead and to the left of the hero shot
-    const MOON = new THREE.Vector3(-0.99, 0.052, 0.108).normalize();
+    const MOON = new THREE.Vector3(-0.99, 0.03, 0.15).normalize();
     const HAZE = new THREE.Color().setRGB(0.0105, 0.0165, 0.034);       // linear: the sky at the horizon
     renderer.setClearColor(HAZE, 1);
     const scene = new THREE.Scene();
@@ -909,7 +949,8 @@
       dark: std(0x14171d, 0.75, 0.45), glass: std(0x0b1220, 0.9, 0.06), printed: std(0x3a3f48, 0.35, 0.55),
       copper: std(0xb87333, 0.95, 0.28), plate: std(0x1c2230, 0.6, 0.4, { emissive: new THREE.Color(0x0e3340), emissiveIntensity: 0.6 }),
       ghost: std(0x9fb3c8, 0.5, 0.3, { transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }),
-      nacelle: phys(0xf3f5f8, { side: THREE.DoubleSide }), cowl: std(0x2a2f38, 0.8, 0.35, { side: THREE.DoubleSide }), fuselageFC: std(0xe9edf1, 0.35, 0.28, { side: THREE.DoubleSide })
+      nacelle: phys(0xf3f5f8, { side: THREE.DoubleSide }), cowl: std(0x2a2f38, 0.8, 0.35, { side: THREE.DoubleSide }), fuselageFC: std(0xe9edf1, 0.35, 0.28, { side: THREE.DoubleSide }),
+      coreCowl: std(0xb4bcc6, 0.6, 0.36, { side: THREE.DoubleSide }), coreL: std(0xb4bcc6, 0.6, 0.36, { side: THREE.DoubleSide })
     };
     Object.values(M).forEach(m => { m.userData.base = m.opacity; m.transparent = true; });
     const glowMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
@@ -973,12 +1014,12 @@
     function section(af, x, y, z, chord, vertical) { return af.map(([u, v]) => vertical ? V3(x - u * chord, y, z + v * chord) : V3(x - u * chord, y + v * chord, z)); }
     // a row of twisted blades around the local y axis (radial = x, axial = y)
     // each blade is a lofted cambered airfoil: tapered and twisted from hub to tip
-    const BLADE_AF = naca(0.06, 0.4, 0.1, 12);
-    function bladeRow(n, y, rHub, rTip, chord, stagger, twist, mat) {
+    const BLADE_AF = naca(0.06, 0.4, 0.1, 12), BLADE_AF_LO = naca(0.06, 0.4, 0.1, 6);   // the small core blades use fewer points
+    function bladeRow(n, y, rHub, rTip, chord, stagger, twist, mat, afb = BLADE_AF) {
       const span = rTip - rHub, secs = [];
       for (let j = 0; j <= 5; j++) {
         const s = j / 5, r = rHub + span * s, c = chord * (1 - 0.25 * s), a = stagger + twist * s;
-        secs.push(BLADE_AF.map(([u, w]) => { const yy = (u - 0.45) * c, zz = w * c; return V3(r, yy * Math.cos(a) - zz * Math.sin(a), yy * Math.sin(a) + zz * Math.cos(a)); }));
+        secs.push(afb.map(([u, w]) => { const yy = (u - 0.45) * c, zz = w * c; return V3(r, yy * Math.cos(a) - zz * Math.sin(a), yy * Math.sin(a) + zz * Math.cos(a)); }));
       }
       const geo = loft(secs);
       const im = new THREE.InstancedMesh(geo, mat, n), m4 = new THREE.Matrix4();
@@ -998,13 +1039,18 @@
     const updaters = [];      // functions(dt, t, s)
 
     /* ======================================================================
-       1. WIDEBODY AIRLINER (nose +x), inspired by the current long-range
-          twin class, not a copy of any aircraft. Detailed engine on the
-          left wing (+z side) for the fly-in.
+       1. WIDEBODY AIRLINER (nose +x) with A350-900 proportions:
+          66.8 m long, 64.75 m span, 1 unit ≈ 3.04 m. High-bypass turbofans
+          in the Trent XWB class (3.0 m, 22-blade fan). Generic livery.
+          The left engine (+z side) is detailed inside for the fly-in.
        ====================================================================== */
     const jet = new THREE.Group(); scene.add(jet);
-    const ENGK = 1.35;                        // engine scale (internals are modeled at radius 0.5)
-    const ENG = V3(0.2, -1.95, 5.2);          // engine center (airliner coords)
+    const ENGK = 1;                           // engine scale (internals are modeled at fan radius 0.49 ≈ 1.5 m)
+    const ENG = V3(1.25, -1.17, 3.25);        // engine center (airliner coords): close-coupled under the wing
+    const nb = n => lowPower ? Math.max(12, Math.round(n * 0.6)) : n;   // blade counts on small devices
+    // radius along a profile [[r, y], ...] sorted by descending y
+    const rAt = (prof, y) => { for (let i = 0; i < prof.length - 1; i++) { const [r0, y0] = prof[i], [r1, y1] = prof[i + 1]; if (y <= y0 && y >= y1) return r0 + (r1 - r0) * (y0 - y) / (y0 - y1); } return y > prof[0][1] ? prof[0][0] : prof[prof.length - 1][0]; };
+    const smoothProf = pts => new THREE.SplineCurve(pts.map(([r, y]) => V2(r, y))).getPoints(pts.length * 8);
 
     // paint: panel seams, window row, doors, grey belly, cockpit mask and a cyan/navy cheatline
     function skinTexture(rows) {
@@ -1018,118 +1064,145 @@
       for (const [a, b, col] of [[0.014, 0.03, '#1b2a40'], [0.03, 0.036, '#7FE3FF'], [0.47, 0.486, '#1b2a40'], [0.464, 0.47, '#7FE3FF']]) { g.fillStyle = col; g.fillRect(X(a), Y(rows.cheat[1]), X(b) - X(a), Y(rows.cheat[0]) - Y(rows.cheat[1])); }
       g.fillStyle = '#0c1420';
       for (const u of [0.974, 0.526]) for (let v = rows.win[0]; v <= rows.win[1]; v += rows.win[2]) {
-        const w = S * 0.0062, h = S * 0.0068; g.beginPath(); g.roundRect ? g.roundRect(X(u) - w / 2, Y(v) - h / 2, w, h, 4) : g.rect(X(u) - w / 2, Y(v) - h / 2, w, h); g.fill();
+        const w = S * 0.0075, h = S * 0.0072; g.beginPath(); g.roundRect ? g.roundRect(X(u) - w / 2, Y(v) - h / 2, w, h, 4) : g.rect(X(u) - w / 2, Y(v) - h / 2, w, h); g.fill();
       }
       g.strokeStyle = 'rgba(70, 80, 95, .7)'; g.lineWidth = 3;
       for (const u of [0.966, 0.534]) for (const v of rows.doors) g.strokeRect(X(u) - S * 0.012, Y(v + 0.012), S * 0.024, S * 0.024);
       if (rows.mask) { g.fillStyle = '#0a0f17'; g.beginPath(); g.ellipse(X(0.75), Y(rows.mask), X(0.2), S * 0.016, 0, 0, Math.PI * 2); g.fill(); }
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tex;
     }
-    M.skin.map = skinTexture({ cheat: [0.1, 0.88], win: [0.22, 0.82, 0.0105], doors: [0.86, 0.6, 0.27], mask: 0.925 });
+    M.skin.map = skinTexture({ cheat: [0.1, 0.88], win: [0.25, 0.83, 0.0092], doors: [0.865, 0.62, 0.3], mask: 0.93 });
     M.skin.needsUpdate = true;
     {
-      // fuselage: lathe from tail (y=0) to nose (y=22)
+      // fuselage: lathe from tail (y=0) to nose (y=22), 5.96 m wide; the tail cone sweeps up
       const prof = [];
       for (let y = 0; y <= 22.0001; y += 0.1) {
-        const r = y < 4.2 ? 0.3 + 1.0 * Math.sin(y / 4.2 * Math.PI / 2) : y < 18.6 ? 1.3 : 1.3 * Math.pow(Math.max(0.0003, 1 - Math.pow((y - 18.6) / 3.4, 2)), 0.55);
+        const r = y < 5 ? 0.28 + 0.72 * Math.sin(y / 5 * Math.PI / 2) : y < 19.3 ? 1 : Math.pow(Math.max(0.0003, 1 - Math.pow((y - 19.3) / 2.7, 2)), 0.55);
         prof.push(V2(r, y));
       }
       prof.push(V2(0, 22));
       const fus = axisX(); fus.position.x = -11; jet.add(fus);
-      fus.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 96), M.skin));
+      const fg = new THREE.LatheGeometry(prof, 96), fp = fg.attributes.position;
+      for (let i = 0; i < fp.count; i++) { const y = fp.getY(i); if (y < 5) fp.setX(i, fp.getX(i) - 0.62 * Math.pow(1 - y / 5, 1.6)); }   // local -x is world up
+      fg.computeVertexNormals();
+      fus.add(new THREE.Mesh(fg, M.skin));
+      const apu = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 12), M.graphite); apu.scale.set(0.15, 1, 1); apu.position.set(-11, 0.62, 0); jet.add(apu);   // APU exhaust
       // belly fairing
-      const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), M.paint); belly.scale.set(5.2, 0.75, 1.45); belly.position.set(0.8, -0.95, 0); jet.add(belly);
-      // wing: root, kink and tip stations, then a curved sharklet
-      const W = [[1.2, 3.0, 6.0, -0.9], [5.2, 0.6, 3.9, -0.55], [14.4, -5.0, 1.4, 0.25]];   // [z, LE x, chord, y]
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), M.paint); belly.scale.set(4.4, 0.55, 1.05); belly.position.set(0.8, -0.6, 0); jet.add(belly);
+      // wing: side of body, kink (engine) and tip stations, ~32° of sweep and 6° of dihedral, then the curved A350-style winglet
+      const W = [[0.9, 2.7, 4.0, -0.62], [3.4, 0.95, 2.62, -0.37], [10.35, -3.9, 0.62, 0.32]];   // [z, LE x, chord, y]
       const at = z => { const k = z < W[1][0] ? 0 : 1, a = W[k], b = W[k + 1], f = Math.min(1, Math.max(0, (z - a[0]) / (b[0] - a[0]))); return [a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, a[3] + (b[3] - a[3]) * f]; };
       const af = naca(0.03, 0.4, 0.12, 30);
       for (const s of [1, -1]) {
         jet.add(new THREE.Mesh(loft(W.map(([z, x, c, y]) => section(af, x, y, s * z, c))), M.paint));
-        jet.add(new THREE.Mesh(loft([section(af, -5.0, 0.25, s * 14.4, 1.4), section(af, -5.5, 0.6, s * 14.75, 1.0), section(af, -6.05, 1.45, s * 14.95, 0.6), section(af, -6.55, 2.2, s * 15.0, 0.3)]), M.paint));
+        jet.add(new THREE.Mesh(loft([section(af, -3.9, 0.32, s * 10.35, 0.62), section(af, -4.1, 0.48, s * 10.58, 0.48), section(af, -4.36, 0.9, s * 10.76, 0.34), section(af, -4.66, 1.42, s * 10.82, 0.2)]), M.paint));
         // flap-track fairings under the trailing edge
-        for (const z of [3.4, 7.2, 10.0, 12.2]) {
-          const [x, c, y] = at(z), ft = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 1.3, 4, 12), M.paint);
-          ft.rotation.z = Math.PI / 2; ft.position.set(x - c + 0.35, y - 0.2, s * z); jet.add(ft);
+        for (const z of [2.1, 4.6, 6.4, 8.1]) {
+          const [x, c, y] = at(z), ft = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.8, 4, 12), M.paint);
+          ft.rotation.z = Math.PI / 2; ft.position.set(x - c + 0.22, y - 0.13, s * z); jet.add(ft);
         }
         // navigation lights + strobes at the tips, red on the left (+z), green on the right
-        const nav = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), new THREE.MeshBasicMaterial({ color: s > 0 ? 0xff3030 : 0x30ff70, toneMapped: false }));
-        nav.position.set(-4.95, 0.28, s * 14.42); nav.userData.noWire = true; jet.add(nav);
-        const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
-        strobe.position.set(-5.3, 0.3, s * 14.5); strobe.userData.noWire = true; jet.add(strobe);
+        const nav = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: s > 0 ? 0xff3030 : 0x30ff70, toneMapped: false }));
+        nav.position.set(-3.93, 0.35, s * 10.4); nav.userData.noWire = true; jet.add(nav);
+        const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+        strobe.position.set(-4.5, 0.4, s * 10.5); strobe.userData.noWire = true; jet.add(strobe);
         updaters.push((dt, t) => { strobe.visible = (t % 1.3) < 0.06 || ((t - 0.15) % 1.3 + 1.3) % 1.3 < 0.06; });
       }
-      // conventional tail: navy fin, horizontal stabilizer with dihedral
+      // tail: navy fin (≈ 9 m above the crown) and a swept stabilizer at the upswept tail cone
       const afS = naca(0, 0, 0.1, 24);
-      jet.add(new THREE.Mesh(loft([section(afS, -6.6, 0.9, 0, 4.8, true), section(afS, -9.2, 4.5, 0, 2.9, true), section(afS, -10.6, 7.0, 0, 1.8, true)]), M.tail));
-      for (const s of [1, -1]) jet.add(new THREE.Mesh(loft([section(afS, -8.0, 0.55, s * 0.55, 3.4), section(afS, -11.0, 1.0, s * 6.2, 1.2)]), M.paint));
+      jet.add(new THREE.Mesh(loft([section(afS, -6.4, 0.45, 0, 3.7, true), section(afS, -8.0, 2.2, 0, 2.4, true), section(afS, -9.35, 3.95, 0, 1.3, true)]), M.tail));
+      for (const s of [1, -1]) jet.add(new THREE.Mesh(loft([section(afS, -8.3, 0.4, s * 0.45, 1.8), section(afS, -9.9, 0.6, s * 3.1, 0.8)]), M.paint));
       // red beacons top and bottom, white tail light
-      const beacons = [V3(1.2, 1.33, 0), V3(-1.5, -1.36, 0)].map(p => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff2020, toneMapped: false })); b.position.copy(p); b.userData.noWire = true; jet.add(b); return b; });
-      const tailLight = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); tailLight.position.set(-11.02, 0.32, 0); tailLight.userData.noWire = true; jet.add(tailLight);
+      const beacons = [V3(1.2, 1.02, 0), V3(-1.6, -1.08, 0)].map(p => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff2020, toneMapped: false })); b.position.copy(p); b.userData.noWire = true; jet.add(b); return b; });
+      const tailLight = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); tailLight.position.set(-10.98, 0.9, 0); tailLight.userData.noWire = true; jet.add(tailLight);
       updaters.push((dt, t) => { const on = (t % 1.1) < 0.12; beacons.forEach(b => { b.visible = on; }); });
       // antennas
-      for (const [x, y, flip] of [[4.0, 1.3, 1], [-3.0, 1.31, 1], [2.0, -1.28, -1]]) { const a = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.28, 0.03), M.graphite); a.position.set(x, y + flip * 0.12, 0); a.rotation.z = flip * -0.35; jet.add(a); }
+      for (const [x, y, flip] of [[4.0, 1.0, 1], [-3.0, 1.0, 1], [2.0, -0.99, -1]]) { const a = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.2, 0.025), M.graphite); a.position.set(x, y + flip * 0.09, 0); a.rotation.z = flip * -0.35; jet.add(a); }
 
-      // nacelles under the wing, with pylons, inlet lips and exhaust nozzles
-      const nacProf = [];
-      for (let y = -1.6; y <= 1.6001; y += 0.05) { const f = (y + 1.6) / 3.2; nacProf.push(V2(0.5 + 0.17 * Math.sin(Math.PI * Math.min(1, f * 1.12)) - 0.03 * f, y)); }
-      for (let y = 1.6; y >= -1.6001; y -= 0.05) nacProf.push(V2(y < -1.2 ? 0.5 - (-(y) - 1.2) * 0.25 : 0.5, y));
+      // separate-flow nacelles: long fan cowl, then the core cowl, core nozzle and exhaust plug behind it
+      const FANCOWL = smoothProf([[0.535, -0.75], [0.575, -0.45], [0.615, -0.1], [0.637, 0.3], [0.64, 0.6], [0.622, 0.88], [0.588, 1.04], [0.55, 1.11], [0.522, 1.08], [0.506, 0.98], [0.498, 0.82], [0.494, 0.5], [0.487, 0.1], [0.478, -0.35], [0.47, -0.75], [0.535, -0.75]]);
+      const CORECOWL = smoothProf([[0.27, 0.66], [0.3, 0.6], [0.326, 0.4], [0.34, 0.0], [0.336, -0.4], [0.322, -0.8], [0.302, -1.1], [0.286, -1.3]]);
       for (const s of [1, -1]) {
         const ng = new THREE.Group(); ng.position.set(ENG.x, ENG.y, s * ENG.z); ng.scale.setScalar(ENGK); jet.add(ng);
         const n = axisX(); ng.add(n);
-        n.add(new THREE.Mesh(new THREE.LatheGeometry(nacProf, 80), s > 0 ? M.nacelle : M.paint));
-        const lip = new THREE.Mesh(new THREE.TorusGeometry(0.535, 0.04, 12, 80), M.titanium); lip.rotation.x = Math.PI / 2; lip.position.y = 1.6; n.add(lip);
-        const noz = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.025, 10, 64), M.titanium); noz.rotation.x = Math.PI / 2; noz.position.y = -1.6; n.add(noz);
-        const [wx, , wy] = at(s * 0 + ENG.z);
-        jet.add(new THREE.Mesh(loft([section(afS, ENG.x + 2.0, ENG.y + 0.62 * ENGK, s * ENG.z, 3.9, true), section(afS, wx - 0.2, wy - 0.05, s * ENG.z, 4.6, true)]), M.paint));
-        if (s < 0) {   // the other engine: fan, spinner and exhaust cone, spinning
+        n.add(new THREE.Mesh(new THREE.LatheGeometry(FANCOWL, 96), s > 0 ? M.nacelle : M.paint));
+        n.add(new THREE.Mesh(new THREE.LatheGeometry(CORECOWL, 72), s > 0 ? M.coreL : M.coreCowl));
+        const lip = new THREE.Mesh(new THREE.TorusGeometry(0.532, 0.026, 12, 96), M.titanium); lip.rotation.x = Math.PI / 2; lip.position.y = 1.1; n.add(lip);
+        const fanNoz = new THREE.Mesh(new THREE.TorusGeometry(0.503, 0.012, 8, 96), M.titanium); fanNoz.rotation.x = Math.PI / 2; fanNoz.position.y = -0.75; n.add(fanNoz);
+        const coreNoz = new THREE.Mesh(new THREE.TorusGeometry(0.286, 0.01, 8, 64), M.titanium); coreNoz.rotation.x = Math.PI / 2; coreNoz.position.y = -1.3; n.add(coreNoz);
+        const plug = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.73, 40), M.titanium); plug.rotation.x = Math.PI; plug.position.y = -1.485; n.add(plug);
+        const ogv = bladeRow(nb(44), 0.5, 0.33, 0.492, 0.09, 0.12, 0, M.graphite, BLADE_AF_LO); n.add(ogv);   // fan outlet guide vanes in the bypass duct
+        const split = new THREE.Mesh(new THREE.TorusGeometry(0.284, 0.012, 8, 64), M.titanium); split.rotation.x = Math.PI / 2; split.position.y = 0.655; n.add(split);
+        // pylon from the nacelle crown into the wing
+        const [wx, wc, wy] = at(ENG.z);
+        jet.add(new THREE.Mesh(loft([section(afS, ENG.x + 0.6, ENG.y + 0.56, s * ENG.z, 2.6, true), section(afS, wx + 0.15, wy - 0.06, s * ENG.z, wc * 1.12, true)]), M.paint));
+        if (s < 0) {   // the other engine: fan and spinner, turning
           const spin = new THREE.Group(); n.add(spin);
-          spin.add(bladeRow(22, 1.3, 0.16, 0.5, 0.26, 0.95, 0.55, M.titanium));
-          const sp = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.4, 32), M.titanium); sp.position.y = 1.52; spin.add(sp);
-          const ec = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 32), M.graphite); ec.rotation.x = Math.PI; ec.position.y = -1.85; n.add(ec);
-          updaters.push(dt => { spin.rotation.y += dt * 9; });
+          spin.add(bladeRow(22, 0.82, 0.15, 0.488, 0.3, 0.95, 0.55, M.titanium));
+          const sp = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 32), M.titanium); sp.position.y = 0.96; spin.add(sp);
+          updaters.push(dt => { spin.rotation.y += dt * 5; });
         }
       }
     }
 
-    /* ---------- the detailed engine inside the left nacelle (axis y = flight direction) ---------- */
+    /* ---------- the detailed turbofan inside the left nacelle (axis y = flight direction) ----------
+       Two spools, like a real high-bypass engine: the low-pressure spool (fan, booster, 6-stage LP
+       turbine) turns slower than the high-pressure spool (10-row HP compressor and the two-stage
+       turbine I designed). */
     const engHolder = new THREE.Group(); engHolder.position.copy(ENG); engHolder.scale.setScalar(ENGK); jet.add(engHolder);
     const eng = axisX(); engHolder.add(eng);
-    const spool = new THREE.Group(); eng.add(spool);                       // everything that spins
+    const spool = new THREE.Group(); eng.add(spool);                       // LP spool
+    const hpSpool = new THREE.Group(); eng.add(hpSpool);                   // HP spool
     const turbineRows = [];
     {
-      // fan (wide-chord, swept) + spinner
-      const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.4, 32), M.titanium); spinner.position.y = 1.52; spool.add(spinner);
-      spool.add(bladeRow(22, 1.3, 0.16, 0.49, 0.26, 0.95, 0.55, M.titanium));
-      // splitter + core casing (see-through)
-      const core = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.3, 2.0, 48, 1, true), M.ghost); core.position.y = 0.15; eng.add(core);
-      // booster + high-pressure compressor: rotors spin, stators stay; each rotor sits on a disc
+      const CASE = [[0.27, 0.66], [0.235, 0.4], [0.205, 0.15], [0.195, -0.09], [0.255, -0.19], [0.262, -0.32], [0.272, -0.6], [0.302, -1.15]];
+      const HUB = [[0.15, 0.78], [0.155, 0.4], [0.155, 0.0], [0.162, -0.3], [0.172, -0.6], [0.2, -1.13]];
+      const core = n => { n.userData.noShadow = true; return n; };
+      // fan (22 wide-chord swept blades) + spinner
+      const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 32), M.titanium); spinner.position.y = 0.96; spool.add(spinner);
+      spool.add(bladeRow(22, 0.82, 0.15, 0.488, 0.3, 0.95, 0.55, M.titanium));
+      // core flow path (see-through casing) and the hub drum
+      eng.add(core(new THREE.Mesh(new THREE.LatheGeometry(smoothProf(CASE), 64), M.ghost)));
+      eng.add(core(new THREE.Mesh(new THREE.LatheGeometry(smoothProf(HUB), 48), M.dark)));
+      // booster (4 stages) and HP compressor (5 stages): rotors on their spool, stators fixed
       for (let k = 0; k < 8; k++) {
-        const y = 1.05 - k * 0.11, tip = 0.3 - k * 0.01, rotor = k % 2 === 0;
-        const row = bladeRow(rotor ? 34 : 40, y, 0.19, tip, 0.065, rotor ? 0.8 : -0.8, rotor ? 0.3 : -0.2, rotor ? M.titanium : M.graphite);
+        const y = 0.56 - k * 0.045, rotor = k % 2 === 0;
+        const row = core(bladeRow(nb(rotor ? 30 : 34), y, rAt(HUB, y), rAt(CASE, y) - 0.005, 0.04, rotor ? 0.8 : -0.8, rotor ? 0.3 : -0.2, rotor ? M.titanium : M.graphite, BLADE_AF_LO));
         (rotor ? spool : eng).add(row);
-        if (rotor) { const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 40), M.titanium); disc.position.y = y; spool.add(disc); }
+      }
+      for (let k = 0; k < 10; k++) {
+        const y = 0.2 - k * 0.03, rotor = k % 2 === 0;
+        const row = core(bladeRow(nb(rotor ? 36 : 40), y, rAt(HUB, y), rAt(CASE, y) - 0.004, 0.028, rotor ? 0.8 : -0.8, rotor ? 0.3 : -0.2, rotor ? M.titanium : M.graphite, BLADE_AF_LO));
+        (rotor ? hpSpool : eng).add(row);
+        if (rotor) { const disc = core(new THREE.Mesh(new THREE.CylinderGeometry(rAt(HUB, y), rAt(HUB, y), 0.014, 32), M.titanium)); disc.position.y = y; hpSpool.add(disc); }
       }
       // annular combustor with fuel nozzles and a flickering glow
-      const comb = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.035, 14, 48), M.copper); comb.rotation.x = Math.PI / 2; comb.scale.set(1, 1, 2.6); comb.position.y = 0.02; eng.add(comb);
-      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, nz = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.12, 6), M.titanium); nz.position.set(Math.cos(a) * 0.245, 0.14, Math.sin(a) * 0.245); eng.add(nz); }
-      const flame = new THREE.Mesh(new THREE.TorusGeometry(0.245, 0.022, 10, 48), glowMat(COL.warm)); flame.rotation.x = Math.PI / 2; flame.scale.set(1, 1, 2.6); flame.position.y = 0.02; flame.userData.noWire = true; eng.add(flame);
-      const fl = new THREE.PointLight(COL.warm, 1.2, 1.2, 1.5); fl.position.y = 0.02; eng.add(fl);
-      updaters.push((dt, t) => { fl.intensity = 1 + 0.4 * Math.sin(t * 19) + 0.3 * Math.sin(t * 7); flame.material.opacity = 0.6 + 0.3 * Math.sin(t * 23); });
-      // two-stage turbine (N1 R1 N2 R2), the part I designed in my project
-      [[-0.3, false], [-0.4, true], [-0.5, false], [-0.6, true]].forEach(([y, rotor]) => {
+      const comb = new THREE.Mesh(new THREE.TorusGeometry(0.215, 0.026, 14, 48), M.copper); comb.rotation.x = Math.PI / 2; comb.scale.set(1, 1, 2.2); comb.position.y = -0.2; eng.add(comb);
+      for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2, nz = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.07, 6), M.titanium); nz.position.set(Math.cos(a) * 0.215, -0.11, Math.sin(a) * 0.215); eng.add(nz); }
+      const flame = new THREE.Mesh(new THREE.TorusGeometry(0.215, 0.017, 10, 48), glowMat(COL.warm)); flame.rotation.x = Math.PI / 2; flame.scale.set(1, 1, 2.2); flame.position.y = -0.2; flame.userData.noWire = true; eng.add(flame);
+      const fl = new THREE.PointLight(COL.warm, 1.0, 0.9, 1.5); fl.position.y = -0.2; eng.add(fl);
+      updaters.push((dt, t) => { fl.intensity = 0.9 + 0.35 * Math.sin(t * 19) + 0.25 * Math.sin(t * 7); flame.material.opacity = 0.6 + 0.3 * Math.sin(t * 23); });
+      // two-stage turbine (N1 R1 N2 R2), the part I designed in my project, on the HP spool
+      [[-0.36, false], [-0.42, true], [-0.48, false], [-0.54, true]].forEach(([y, rotor]) => {
         const g = new THREE.Group(); g.userData.y0 = y; g.position.y = y;
-        g.add(bladeRow(rotor ? 33 : 24, 0, 0.19, 0.3, 0.08, rotor ? 0.75 : -0.85, rotor ? 0.35 : -0.25, rotor ? M.titanium : M.graphite));
-        if (rotor) g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.04, 40), M.titanium));
-        (rotor ? spool : eng).add(g); turbineRows.push(g);
+        g.add(bladeRow(rotor ? 33 : 24, 0, rAt(HUB, y), rAt(CASE, y) - 0.005, 0.05, rotor ? 0.75 : -0.85, rotor ? 0.35 : -0.25, rotor ? M.titanium : M.graphite));
+        if (rotor) g.add(new THREE.Mesh(new THREE.CylinderGeometry(rAt(HUB, y), rAt(HUB, y), 0.025, 40), M.titanium));
+        (rotor ? hpSpool : eng).add(g); turbineRows.push(g);
       });
-      // shaft, hub drum, exhaust cone
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.6, 16), M.titanium); shaft.position.y = 0.25; spool.add(shaft);
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 1.95, 32, 1, true), M.dark); hub.position.y = 0.15; eng.add(hub);
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.6, 32), M.graphite); cone.rotation.x = Math.PI; cone.position.y = -1.0; eng.add(cone);
-      updaters.push(dt => { spool.rotation.y += dt * 6; });
+      // 6-stage LP turbine driving the fan, growing in radius toward the exhaust
+      for (let k = 0; k < 12; k++) {
+        const y = -0.65 - k * 0.042, rotor = k % 2 === 1;
+        (rotor ? spool : eng).add(core(bladeRow(nb(rotor ? 48 : 52), y, rAt(HUB, y), rAt(CASE, y) - 0.005, 0.034, rotor ? 0.75 : -0.85, rotor ? 0.35 : -0.25, rotor ? M.titanium : M.graphite, BLADE_AF_LO)));
+      }
+      // LP shaft through the middle, HP shaft around it
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.0, 16), M.titanium); shaft.position.y = -0.2; spool.add(shaft);
+      const hpShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.85, 20, 1, true), M.graphite); hpShaft.position.y = -0.17; hpSpool.add(hpShaft);
+      updaters.push(dt => { spool.rotation.y += dt * 5; hpSpool.rotation.y += dt * 11; });
       const T = D.pins.turbine;
-      pinSets.turbine = turbineRows.map((g, i) => [anchor(eng, 0.31, -0.3 - 0.1 * i, (i % 2 ? -1 : 1) * 0.05), T[i]]);
+      // callouts fanned around the casing so the four labels don't stack (local -x is up)
+      pinSets.turbine = turbineRows.map((g, i) => { const a = Math.PI * (0.22 + 0.27 * i); return [anchor(eng, 0.27 * Math.cos(a), -0.36 - 0.06 * i, 0.27 * Math.sin(a)), T[i]]; });
     }
+
 
     /* ======================================================================
        2. HYDROGEN FUEL CELL AIRCRAFT (generic) + casing lever
@@ -1555,13 +1628,13 @@
 
     [jet, fcPlane, lever, missile, tunnel].forEach(addWire);
     // solid parts cast and receive shadows
-    scene.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && !o.userData.isWire && !o.userData.noWire && o.material && o.material.isMeshStandardMaterial && o.material !== M.ghost) { o.castShadow = o.receiveShadow = true; } });
+    scene.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && !o.userData.isWire && !o.userData.noWire && o.material && o.material.isMeshStandardMaterial && o.material !== M.ghost && !o.userData.noShadow) { o.castShadow = o.receiveShadow = true; } });
     emit('hangar:progress', 2);
 
     /* ---------------- camera rail: one keyframe per section ---------------- */
     const TUR = V3(ENG.x - 0.45 * ENGK, ENG.y, ENG.z);
     const K = [
-      { p: V3(36, 4.2, 7.5), l: V3(0, 0.6, 0) },                          // 01 departure: the jet, nose toward you
+      { p: V3(27.5, 3.3, 5.8), l: V3(0, -1.3, 0) },                         // 01 departure: the jet, nose toward you
       { p: V3(TUR.x - 1.7 * ENGK, TUR.y + 0.5 * ENGK, TUR.z + 1.9 * ENGK), l: V3(TUR.x + 0.1, TUR.y, TUR.z) },   // 03 turbine: 3/4 from behind
       { p: V3(FC.x + 0.6, FC.y + 2.6, FC.z + 15.5), l: V3(FC.x, FC.y - 1.5, FC.z + 1) }, // 04 fuel cell aircraft: side view
       { p: V3(RJ.x, RJ.y + 2.2, RJ.z + 11), l: V3(RJ.x, RJ.y, RJ.z) },     // 05 ramjet: side view
@@ -1666,15 +1739,15 @@
       // jet: gentle flight motion; right nacelle turns see-through inside the engine
       jet.position.y = Math.sin(t * 0.6) * 0.12; jet.rotation.x = Math.sin(t * 0.45) * 0.02 + mouse.sx * 0.02;
       const cut = smooth(clamp((s - 0.35) / 0.5, 0, 1)) * (1 - smooth(clamp((s - 1.4) / 0.5, 0, 1)));
-      M.nacelle.userData.base = 1 - 0.93 * cut; M.nacelle.depthWrite = cut < 0.5;
+      M.nacelle.userData.base = M.coreL.userData.base = 1 - 0.93 * cut;
       // the turbine rows spread apart a little for the close-up
       const ex = smooth(clamp((s - 0.6) / 0.4, 0, 1)) * (1 - smooth(clamp((s - 1.5) / 0.4, 0, 1)));
-      turbineRows.forEach((g, i) => { g.position.y = g.userData.y0 - (i - 1.5) * 0.06 * ex; });
+      turbineRows.forEach((g, i) => { g.position.y = g.userData.y0 - (i - 1.5) * 0.035 * ex; });
 
       // wireframe (intro builds from wire to solid)
       cur.wire = approach(cur.wire, Math.max(view.wire, 1 - ie), k);
       wireMat.opacity = 0.3 * cur.wire;
-      Object.values(M).forEach(m => { m.opacity = m.userData.base * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost && (m !== M.nacelle || cut < 0.5); });
+      Object.values(M).forEach(m => { m.opacity = m.userData.base * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost && ((m !== M.nacelle && m !== M.coreL) || cut < 0.5); });
 
       if (!reduce) updaters.forEach(fn => { try { fn(dt, t, s); } catch (e) { console.warn(e); } });
       dust.update(reduce ? 0 : dt, camV);
