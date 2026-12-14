@@ -1,34 +1,26 @@
 # Manuel Madueno: personal website
 
-A static website (HTML, CSS, JavaScript). There's nothing to install or build.
+A single-page site: everything (content, styles and scripts) lives in `index.html`. There's nothing to install or build.
 
 ## Files
 
 ```
-index.html      the page (all text content lives here)
-css/styles.css  colors, fonts, layout
-js/main.js      menu, dark/light toggle, airfoil drawing, copy-email button
-favicon.svg     browser tab icon
-images/         put your photos here
+index.html    the whole page: content, styles, project data and the 3D scene
+favicon.svg   browser tab icon
+images/       figures and photos used on the page
 ```
+
+## Edit it
+
+- **Colors and fonts:** the `:root` block at the top of the `<style>` section. The 3D scene reads the same colors.
+- **Projects:** the `PROJECTS` list in the first `<script>`. Each entry has a title, label, summary, tags, an optional image, three key numbers, and the challenge / approach / outcome text shown in the details drawer.
+- **Contact links:** the `CONFIG` object in the same script (leave a value empty to hide it).
+- **3D scene:** the `<script type="module">` at the bottom. It loads three.js from a CDN; without WebGL the page falls back to a static backdrop.
 
 ## View it locally
 
-Double-click `index.html` to open it in your browser.
+The 3D scene needs a local web server (opening the file directly works for the content, but browsers block the 3D modules). From this folder, any static server works.
 
-## Add photos
+## Put it online
 
-1. Copy the image into `images/`, for example `images/rocket-engine.jpg`.
-2. In `index.html`, find the project or job and add:
-   `<img src="images/rocket-engine.jpg" alt="Short description of the photo">`
-
-## Put it online (free)
-
-**Netlify Drop (easiest, about 1 minute):** go to https://app.netlify.com/drop and drag this whole folder onto the page. You get a link like `something.netlify.app`, and you can rename it in the site settings.
-
-**GitHub Pages:**
-1. Create a GitHub repository named `<your-username>.github.io`.
-2. Upload every file in this folder to it, keeping the folder structure.
-3. The site will be live at `https://<your-username>.github.io` within a few minutes.
-
-Either option can use a custom domain later (for example `manuelmadueno.com`).
+The site is hosted on GitHub Pages from the `main` branch of this repository.
