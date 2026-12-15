@@ -41,6 +41,7 @@
     /* ---------- base ---------- */
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: var(--hud); }
     img { max-width: 100%; height: auto; display: block; }
     a { color: var(--accent); }
@@ -99,7 +100,7 @@
     .nav a span { color: var(--accent); margin-right: 6px; }
     .nav a:hover, .nav a.active { color: var(--text); border-bottom-color: var(--accent); }
     .menu-btn { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; background: transparent; border: 1px solid var(--line-2); color: var(--text); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .25s, color .25s; }
-    .menu-btn:hover { background: var(--text); color: var(--bg); }
+    .menu-btn:hover { border-color: var(--text); }
     .menu { position: fixed; top: 12px; right: 12px; bottom: calc(var(--hud) + 12px); width: min(440px, calc(100% - 24px)); z-index: 60; background: #F4F6F8; color: var(--bg); padding: 22px 28px; display: flex; flex-direction: column; overflow: auto; transform: translateX(calc(100% + 24px)); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
     .menu.open { transform: none; }
     .menu[hidden] { display: none; }
@@ -131,16 +132,34 @@
     .skip-intro.show { opacity: 1; pointer-events: auto; }
 
     /* ---------- buttons ---------- */
-    .btn { display: inline-flex; align-items: center; gap: 12px; font: 600 14px/1 var(--sans); color: var(--bg); background: var(--text); border: 1px solid var(--text); padding: 14px 18px; cursor: pointer; text-decoration: none; transition: background .3s, color .3s; }
-    .btn svg { width: 22px; height: 22px; padding: 3px; border: 1.5px solid currentColor; border-radius: 50%; transition: transform .3s; flex: none; }
-    .btn:hover { background: transparent; color: var(--text); }
-    .btn:hover svg { transform: translateX(4px); }
-    .btn.ghost { background: rgba(8, 9, 12, .4); color: var(--text); border-color: var(--line-2); }
-    .btn.ghost:hover { background: var(--text); color: var(--bg); }
-    .sbtn { background: rgba(8, 9, 12, .5); border: 1px solid var(--line-2); color: var(--text); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 11px 13px; cursor: pointer; transition: all .2s; text-decoration: none; display: inline-block; }
-    .sbtn:hover { background: var(--text); color: var(--bg); }
-    .sbtn.hot { border-color: rgba(127, 227, 255, .5); color: var(--accent); }
-    .sbtn.hot:hover { background: var(--accent); color: var(--bg); }
+    /* ---------- actions: three kinds, each with one job ----------
+       .btn  the one solid command on a screen, its corner clipped like an instrument tag
+       .qlink a quiet text link with a hairline underline (secondary, e.g. the resume)
+       .act  an editorial action: mono label, an underline that draws in, an arrow that steps forward
+       .sbtn only for real controls (copy, view toggles), never for navigation */
+    .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; min-height: 50px; padding: 0 24px 0 18px; font: 600 15px/1 var(--sans); color: var(--bg); background: none; border: 0; text-decoration: none; cursor: pointer; }
+    .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--text); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); transition: background-color .2s; }
+    .btn .k { font: 500 10px/1 var(--mono); letter-spacing: .12em; color: rgba(8, 9, 12, .5); padding-right: 14px; border-right: 1px solid rgba(8, 9, 12, .18); align-self: stretch; display: flex; align-items: center; }
+    .btn .ar { font: 400 16px/1 var(--mono); transition: transform .2s; }
+    .btn:hover::before { background: var(--accent); }
+    .btn:hover .ar { transform: translateX(3px); }
+    .qlink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font: 500 15px/1.2 var(--sans); text-decoration: none; }
+    .qlink .l { text-decoration: underline 1px var(--line-2); text-underline-offset: 7px; transition: text-decoration-color .2s; }
+    .qlink small { display: inline-block; font: 500 10px/1 var(--mono); letter-spacing: .12em; color: var(--muted); }
+    .qlink:hover .l { text-decoration-color: var(--accent); }
+    .act { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0; background: none; border: 0; color: var(--accent); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: color .2s; }
+    .act .l { padding: 4px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s ease-out; }
+    .act .ar { font-size: 13px; transition: transform .2s; }
+    .act:hover .l, .act:focus-visible .l { background-size: 100% 1px; }
+    .act:hover .ar { transform: translateX(3px); }
+    .act.back:hover .ar { transform: translateX(-3px); }
+    .act.muted { color: color-mix(in srgb, var(--text) 78%, var(--muted)); }
+    .act.muted:hover { color: var(--text); }
+    .btn:focus-visible, .qlink:focus-visible, .act:focus-visible, .hdr-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .sbtn { background: rgba(8, 9, 12, .5); border: 1px solid var(--line-2); color: var(--text); font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; min-height: 38px; padding: 0 12px; cursor: pointer; transition: border-color .2s, color .2s; text-decoration: none; display: inline-flex; align-items: center; }
+    .sbtn:hover { border-color: var(--accent); color: var(--accent); }
+    .hdr-link { display: inline-flex; align-items: center; min-height: 38px; padding: 0 6px; color: var(--muted); font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; text-decoration: underline 1px transparent; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
+    .hdr-link:hover { color: var(--text); text-decoration-color: var(--accent); }
 
     /* ---------- hero ---------- */
     .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px 64px; }
@@ -158,7 +177,7 @@
     .hero h1 .l2 { color: var(--accent); }
     .hero .role { font: 500 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 0 0; }
     .hero .tagline { font-size: clamp(20px, 2.2vw, 26px); margin: 18px 0 0; font-weight: 500; }
-    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .cta { display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
     .cue { display: inline-flex; align-items: center; gap: 12px; margin-top: 54px; color: var(--muted); text-decoration: none; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
     .cue i { position: relative; width: 1px; height: 38px; background: var(--line-2); overflow: hidden; }
     .cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--accent); }
@@ -174,7 +193,7 @@
     .specs3 div { background: rgba(8, 9, 12, .7); padding: 10px 12px; min-width: 0; }
     .specs3 dt { font: 400 10px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
     .specs3 dd { margin: 4px 0 0; font: 600 18px/1.2 var(--sans); color: var(--accent); font-variant-numeric: tabular-nums; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 14px; }
     .panel { background: var(--panel); border: 1px solid var(--line); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
     .section { padding-block: 140px 40px; }
 
@@ -190,8 +209,10 @@
     .tile .big { font: 600 clamp(24px, 2.6vw, 32px)/1 var(--sans); letter-spacing: -.03em; color: var(--accent); }
     .tile .big small { display: block; font: 400 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
     .tile h3 { font-size: 15.5px; margin-top: 10px; }
-    .tile .go { margin-top: 8px; font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-    .tile:hover .go { color: var(--accent); }
+    .tile .go { margin-top: 8px; font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+    .tile .go i { font-style: normal; display: inline-block; transition: transform .2s; }
+    .tile:hover .go, .tile:focus-visible .go { color: var(--accent); }
+    .tile:hover .go i { transform: translateX(3px); }
     .sub { margin: 40px 0 0; display: flex; align-items: center; gap: 12px; }
     .sub::before { content: ""; width: 28px; border-top: 1px solid var(--accent); }
 
@@ -207,7 +228,7 @@
     .job ul.pts { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14.5px; line-height: 1.5; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
     .job ul.pts li::marker { color: var(--accent); }
     .job ul.tools { margin-top: 12px; }
-    .job .sbtn { margin-top: 10px; padding: 8px 10px; }
+    .job .act { margin-top: 4px; }
     .skills { margin-top: 14px; padding: 16px 20px; }
     .skills .dl div { grid-template-columns: 150px minmax(0, 1fr); font-size: 14.5px; }
     .skills .dl div:first-child { border-top: 0; }
@@ -229,7 +250,7 @@
     .contact p { color: color-mix(in srgb, var(--text) 84%, var(--muted)); margin: 10px 0 0; }
     .mail { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
     #email { font: 500 clamp(15px, 2vw, 19px)/1.3 var(--mono); color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; overflow-wrap: anywhere; }
-    .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .links { display: flex; gap: 4px 26px; flex-wrap: wrap; margin-top: 12px; }
     .site-footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 34px; margin-top: 80px; border-top: 1px solid var(--line); }
 
     /* ---------- deep-dive view ---------- */
@@ -251,7 +272,7 @@
     .deep-body p { margin: 0; }
     .tools { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
     .tools li { font: 400 10.5px/1 var(--mono); letter-spacing: .06em; border: 1px solid var(--line); padding: 6px 8px; color: var(--muted); }
-    .deep-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid var(--line); }
+    .deep-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
     .dl { margin: 0; }
     .dl div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; padding-block: 11px; border-top: 1px solid var(--line); font-size: 15px; }
     .dl dt { font: 400 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -261,7 +282,7 @@
     @media (prefers-reduced-motion: no-preference) {
       .cue i::after { animation: cue 2s cubic-bezier(.6, 0, .2, 1) infinite; }
       @keyframes cue { to { top: 110%; } }
-      .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
+      .js .reveal { opacity: 0; transform: translateY(8px); transition: opacity .35s ease-out, transform .35s ease-out; }
       .js .reveal.in { opacity: 1; transform: none; }
     }
 
@@ -275,7 +296,7 @@
       .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .skills .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
       .log { padding: 18px 16px 4px 18px; }
-      .menu-btn.cv { display: none; }
+      .hdr-link.cv { display: none; }
       .hero .summary { display: none; }
       .num:last-child { grid-column: 1 / -1; }
       .specs3 { grid-template-columns: minmax(0, 1fr); }
@@ -312,7 +333,7 @@
       <a class="brand" href="#top"><span class="brand-mark">MM</span>Manuel Madueno</a>
       <nav class="nav" id="nav" aria-label="Sections"></nav>
       <div class="bar-r">
-        <a class="menu-btn cv" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="hdr-link cv" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
           <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>Menu
         </button>
@@ -338,15 +359,9 @@
         <p class="tagline" id="hero-tagline"></p>
         <p class="summary" id="hero-summary"></p>
         <div class="cta">
-          <a class="btn" href="#turbine">Start the flight
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
-          </a>
-          <a class="btn ghost" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>
-          </a>
-          <a class="btn ghost" href="#contact">Get in touch
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 11h11.6l-4.3-4.3 1.4-1.4L20.4 12l-6.7 6.7-1.4-1.4 4.3-4.3H5z"/></svg>
-          </a>
+          <a class="btn" href="#turbine"><span class="k" aria-hidden="true">02</span>Start the flight<span class="ar" aria-hidden="true">→</span></a>
+          <a class="qlink" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener"><span class="l">Resume</span><small>PDF · 86 KB</small></a>
+          <a class="act muted" href="#contact"><span class="l">Get in touch</span><span class="ar" aria-hidden="true">→</span></a>
         </div>
         <a class="cue" href="#turbine"><i></i>Scroll to fly in</a>
       </div></div>
@@ -366,7 +381,7 @@
         <div class="tiles" id="tunnel-tiles"></div>
         <p class="sub tag reveal">More projects</p>
         <div class="tiles" id="more-tiles"></div>
-        <button type="button" class="sbtn reveal" style="margin-top:14px" data-deep="more">More from my classes ›</button>
+        <button type="button" class="act reveal" style="margin-top:10px" data-deep="more"><span class="l">More from my classes</span><span class="ar" aria-hidden="true">→</span></button>
       </div></div>
     </section>
 
@@ -705,9 +720,10 @@
     document.querySelectorAll('[data-scene]').forEach(function (el) {
       var s = D.scenes[el.getAttribute('data-scene')];
       var act = '';
-      if (s.deep) act += '<button type="button" class="sbtn hot" data-deep="project" data-id="' + s.deep + '">Explore project ›</button>';
-      if (s.research) act += '<button type="button" class="sbtn" data-deep="research">Now: ammonia research ›</button>';
-      (s.actions || []).forEach(function (a) { act += '<a class="sbtn" href="' + a[1] + '">' + esc(a[0]) + ' ↓</a>'; });
+      var arrow = function (g) { return '<span class="ar" aria-hidden="true">' + (g || '→') + '</span>'; };
+      if (s.deep) act += '<button type="button" class="act" data-deep="project" data-id="' + s.deep + '"><span class="l">Explore project</span>' + arrow() + '</button>';
+      if (s.research) act += '<button type="button" class="act muted" data-deep="research"><span class="l">Now: ammonia research</span>' + arrow() + '</button>';
+      (s.actions || []).forEach(function (a) { act += '<a class="act muted" href="' + a[1] + '"><span class="l">' + esc(a[0]) + '</span>' + arrow('↓') + '</a>'; });
       el.innerHTML = '<div class="sec-index"><b>' + esc(s.idx) + '</b><span class="tag">' + esc(s.tag) + '</span></div>' +
         '<h2 data-flap>' + esc(s.title) + '</h2><p class="lead">' + esc(s.line) + '</p>' +
         (s.specs ? specs(s.specs) : '') + (s.note ? '<p class="tag note">' + esc(s.note) + '</p>' : '') +
@@ -718,15 +734,15 @@
     function tile(p) {
       return '<button type="button" class="tile reveal' + (p.image ? '' : ' noimg') + '" data-deep="project" data-id="' + p.id + '" aria-label="' + esc(p.title + ', explore') + '">' +
         (p.image ? '<img src="images/' + p.image + '" alt="" loading="lazy">' : '') + '<span class="code">' + esc(p.code) + '</span>' +
-        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><span class="go">Explore →</span></button>';
+        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><span class="go">Explore <i aria-hidden="true">→</i></span></button>';
     }
     $('tunnel-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'tunnel'; }).map(tile).join('');
     $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
 
     /* ---------- work experience, numbers, education, contact ---------- */
     $('timeline').innerHTML = D.experience.map(function (j) {
-      var link = j.deep === 'research' ? '<button type="button" class="sbtn" data-deep="research">The research ›</button>'
-        : j.deep ? '<button type="button" class="sbtn" data-deep="project" data-id="' + j.deep + '">See the project ›</button>' : '';
+      var link = j.deep === 'research' ? '<button type="button" class="act" data-deep="research"><span class="l">The research</span><span class="ar" aria-hidden="true">→</span></button>'
+        : j.deep ? '<button type="button" class="act" data-deep="project" data-id="' + j.deep + '"><span class="l">See the project</span><span class="ar" aria-hidden="true">→</span></button>' : '';
       return '<article class="job"><div class="when">' + esc(j.when) + '</div><h3>' + esc(j.role) + '</h3><div class="org">' + esc(j.org) + '</div>' +
         '<ul class="pts">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         (j.tools ? '<ul class="tools" aria-label="Tools">' + j.tools.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + link + '</article>';
@@ -737,9 +753,10 @@
     $('edu').innerHTML = '<div><span class="tag">Education</span><h3 style="font-size:17px;margin-top:5px">' + esc(E.school) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin-top:3px">' + esc(E.degree) + '</div><ul class="tools chips">' + E.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div><div class="gpa">' + esc(E.gpa) + ' <small>/ 4.0 GPA</small></div>';
     $('contact-text').textContent = D.contactText;
     $('email').textContent = D.email; $('email').href = 'mailto:' + D.email;
-    [['LinkedIn', D.links.linkedin], ['Resume (PDF)', D.links.resume], ['GitHub', D.links.github]].forEach(function (l) {
+    [['LinkedIn', D.links.linkedin, '↗'], ['Resume (PDF)', D.links.resume, '↓'], ['GitHub', D.links.github, '↗']].forEach(function (l) {
       if (!l[1]) return;
-      var a = document.createElement('a'); a.className = 'sbtn' + (l[0] === 'LinkedIn' ? ' hot' : ''); a.href = l[1]; a.textContent = l[0];
+      var a = document.createElement('a'); a.className = 'act' + (l[0] === 'LinkedIn' ? '' : ' muted'); a.href = l[1];
+      a.innerHTML = '<span class="l">' + esc(l[0]) + '</span><span class="ar" aria-hidden="true">' + l[2] + '</span>';
       if (/^https?:/.test(l[1])) { a.target = '_blank'; a.rel = 'noopener'; } else a.setAttribute('download', '');
       $('links').appendChild(a);
     });
@@ -765,9 +782,9 @@
         '<div><h4>01 · Problem</h4><p>' + esc(p.problem) + '</p></div>' +
         '<div><h4>02 · Architecture &amp; analysis</h4><p>' + esc(p.analysis) + '</p></div>' +
         '<div><h4>03 · Validation &amp; results</h4><p>' + esc(p.results) + '</p></div>' +
-        '<div class="deep-nav"><button type="button" class="sbtn" data-deep="project" data-id="' + prev.id + '">‹ ' + esc(prev.code) + '</button>' +
-        (p.featured ? '<a class="sbtn hot" href="' + p.featured + '" data-closedeep>See it in 3D</a>' : '') +
-        '<button type="button" class="sbtn" data-deep="project" data-id="' + next.id + '">' + esc(next.code) + ' ›</button></div>');
+        '<div class="deep-nav"><button type="button" class="act muted back" data-deep="project" data-id="' + prev.id + '"><span class="ar" aria-hidden="true">←</span><span class="l">' + esc(prev.code) + '</span></button>' +
+        (p.featured && p.featured.charAt(0) === '#' ? '<a class="act" href="' + p.featured + '" data-closedeep><span class="l">See it in 3D</span><span class="ar" aria-hidden="true">→</span></a>' : '') +
+        '<button type="button" class="act muted" data-deep="project" data-id="' + next.id + '"><span class="l">' + esc(next.code) + '</span><span class="ar" aria-hidden="true">→</span></button></div>');
     }
     var R = D.research;
     function openDeep(kind, id) {
@@ -861,14 +878,12 @@
       pct.textContent = ('00' + Math.round(p * 100)).slice(-3) + '%';
     }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    var flapped = {};
     document.querySelectorAll('h2[data-flap]').forEach(function (h) { h.setAttribute('aria-label', h.textContent); });
     function setWP(i) {
       $('tel-wp').textContent = '0' + (i + 1); $('tel-name').textContent = '· ' + W[i];
       document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + sections[i].id); });
       emit('waypoint', i);
-      var h = sections[i].querySelector('h2[data-flap]');
-      if (h && !flapped[i]) { flapped[i] = true; flap(h, h.getAttribute('aria-label'), 0.9); }
+      // section titles stay put: no letter scramble delaying them
     }
     if (hasGSAP) sections.forEach(function (s, i) { ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setWP(i); } }); });
     else if ('IntersectionObserver' in window) {
@@ -876,7 +891,7 @@
       sections.forEach(function (s) { spy.observe(s); });
     }
     if ('IntersectionObserver' in window) {
-      var rev = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rev.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      var rev = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); rev.unobserve(x.target); } }); }, { rootMargin: '0px 0px 10% 0px' });   // reveal just before it scrolls in
       document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
     } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
 
@@ -890,8 +905,8 @@
       $('ld-3').textContent = ok ? 'OK' : 'STATIC'; lbar.style.width = '100%'; lpct.textContent = '100%';
       setTimeout(function () {
         loader.classList.add('done');
-        flap(nameEls[0], D.name[0], 1.0);
-        setTimeout(function () { flap(nameEls[1], D.name[1], 1.1); }, 180);
+        flap(nameEls[0], D.name[0], 0.6);
+        setTimeout(function () { flap(nameEls[1], D.name[1], 0.6); }, 120);
         emit('intro:start');
         setTimeout(function () { loader.remove(); }, 900);
       }, Math.max(0, 900 - (performance.now() - started)));
