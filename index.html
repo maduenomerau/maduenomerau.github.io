@@ -273,11 +273,23 @@
     .deep-close { color: var(--text) !important; border-color: var(--line-2) !important; }
     .deep-close:hover { background: var(--text) !important; color: var(--bg) !important; }
     .deep-body { padding: 24px clamp(20px, 4vw, 40px) 60px; display: grid; gap: 22px; }
-    .deep-body figure { margin: 0; background: #fff; }
-    .deep-body figure.photo { background: #000; }
-    .deep-body figure img { width: 100%; max-height: 460px; object-fit: contain; }
-    .deep-body figure.photo img { object-fit: cover; }
-    .lab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .deep-body figure { margin: 0; }
+    .cs-fig { background: #f4f6f8; border: 1px solid var(--line); }
+    .cs-fig.photo { background: #050608; }
+    .cs-fig img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+    .cs-fig.lead img { max-height: 560px; }
+    .cs-fig figcaption { padding: 9px 12px 10px; font-size: 13px; line-height: 1.5; color: var(--muted); background: #0B0D12; border-top: 1px solid var(--line); }
+    .cs-sec { display: grid; gap: 18px; padding-top: 6px; border-top: 1px solid var(--line); }
+    .cs-sec h4 { margin-top: 14px !important; }
+    .cs-sec p { font-size: 16px; line-height: 1.65; }
+    .cs-sec.with-fig { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 26px; }
+    .cs-sec .cs-fig.photo img { aspect-ratio: 4 / 3; object-fit: cover; max-height: none; }
+    .cs-sec .cs-fig.photo.tall img { aspect-ratio: 4 / 5; object-position: 50% 35%; }
+    .cs-sec.with-fig.flip .cs-text { order: 2; }
+    .cs-figs { display: grid; gap: 12px; padding-top: 14px; }
+    @media (max-width: 760px) { .cs-sec.with-fig { grid-template-columns: minmax(0, 1fr); } .cs-sec.with-fig.flip .cs-text { order: 0; } }
+    .lab-intro { margin: 14px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: color-mix(in srgb, var(--text) 84%, var(--muted)); }
+    .lab { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 18px; }
     .lab figure { margin: 0; background: var(--bg-2); border: 1px solid var(--line); }
     .lab img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .lab figcaption { padding: 8px 10px; font: 400 10.5px/1.4 var(--mono); letter-spacing: .06em; color: var(--muted); }
@@ -405,9 +417,8 @@
       <div class="wrap"><div class="col">
         <div class="sec-index reveal"><b>05 / 06</b><span class="tag">Wind tunnel testing</span></div>
         <h2 data-flap>Wind tunnel testing</h2>
-        <p class="tag reveal" style="text-transform:none;letter-spacing:.02em;font-size:13px;margin-top:12px">Everything I've put in a tunnel. Pick one to go deeper.</p>
+        <p class="lab-intro reveal">Everything I've put in a tunnel at Embry-Riddle: pressure scanners, wake surveys, a six-component balance, schlieren, and a set of manometers I built for teaching. Pick one to read the whole project.</p>
         <div class="tiles" id="tunnel-tiles"></div>
-        <div class="lab reveal" id="tunnel-lab"></div>
         <p class="sub tag reveal">More projects</p>
         <div class="tiles" id="more-tiles"></div>
         <button type="button" class="act reveal" style="margin-top:10px" data-deep="more"><span class="l">More from my classes</span><span class="ar" aria-hidden="true">→</span></button>
@@ -533,10 +544,10 @@
         summary: 'I designed a two-stage axial turbine from the mean line up, then rebuilt the second stage in ANSYS CFX to find out why it underperformed. It became a poster for Embry-Riddle\'s Fall 2026 research symposium.',
         specs: [['Stage 1 ψ', '1.9'], ['Stage 2 πt (CFX)', '1.69'], ['N2 LE, hub', '−24° → −35°']],
         tools: ['Excel', 'ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post'],
-        image: 'turbine-poster.jpg', imageAlt: 'Research poster: Aerodynamic Redesign of the Second Stage of a Two-Stage Axial Turbine, with blade-loading plots before and after the stator correction and CFX Mach and velocity fields',
+        image: 'turbine-poster.jpg', photo: true, imageCaption: 'The research poster: blade loading before and after the stator correction, and the CFX Mach and velocity fields.', imageAlt: 'Research poster: Aerodynamic Redesign of the Second Stage of a Two-Stage Axial Turbine, with blade-loading plots before and after the stator correction and CFX Mach and velocity fields',
         gallery: [
-          { src: 'turbine-poster-symposium.jpg', alt: 'Manuel presenting the turbine poster at the Embry-Riddle research symposium', caption: 'Presenting the poster at Embry-Riddle\'s research symposium. Faculty mentor: Dr. Luis Ferrer-Vidal Espana-Heredia; supported by ERAU\'s Office of Undergraduate Research (SURF).' },
-          { src: 'turbine-workstation-cfx.jpg', alt: 'Workstation with the Excel mean-line model, a CFX blade-to-blade velocity field and the results spreadsheet', caption: 'The working setup: Excel mean-line model, CFX blade-to-blade velocity field, and the results tables.' }
+          { at: 'results', photo: true, tall: true, src: 'turbine-poster-symposium.jpg', alt: 'Manuel presenting the turbine poster at the Embry-Riddle research symposium', caption: 'Presenting the poster at Embry-Riddle\'s research symposium. Faculty mentor: Dr. Luis Ferrer-Vidal Espana-Heredia; supported by ERAU\'s Office of Undergraduate Research (SURF).' },
+          { at: 'analysis', photo: true, src: 'turbine-workstation-cfx.jpg', alt: 'Workstation with the Excel mean-line model, a CFX blade-to-blade velocity field and the results spreadsheet', caption: 'The working setup: Excel mean-line model, CFX blade-to-blade velocity field, and the results tables.' }
         ],
         problem: 'A two-stage turbine taking 170 kg/s at 12,000 RPM. Stage 1 hit a load factor of 1.9 and 70 MW, but stage 2 only reached 1.03, way under the 1.5 target, and in CFD it fell short of the mean line (pressure ratio 2.01, ηtt 0.893).',
         analysis: 'In my Excel mean-line model, with velocity triangles and free-vortex distributions at every station, I tried two fixes for stage 2: a smaller mean radius (negative reaction at the hub) and −220 m/s of exit counter-swirl (passed every check, but pushed the rotor exit transonic, relative Mach 1.32). In CFX I set up a steady four-row, single-passage model (mixing planes, SST). Blade loading showed a leading-edge spike on rotor R2, but the real culprit was upstream: stator N2 had incidence spikes at every span, so I re-angled its leading edge in BladeGen (hub −24° → −35°) and remeshed in TurboGrid.',
@@ -562,7 +573,7 @@
         summary: 'An axisymmetric hydrogen ramjet projectile in ANSYS Fluent: five fuel pressures, an unstart limit, and a net-positive engine at φ = 0.365.',
         specs: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']],
         tools: ['ANSYS Fluent', 'MATLAB', 'Compressible flow', 'Combustion'],
-        image: 'ae403-ramjet-mach-contour.png', imageAlt: 'Mach number contour of the ramjet at 14 MPa fuel pressure: conical shock off the spike, low-speed combustor, and the nozzle accelerating the exhaust',
+        imageCaption: 'Mach number at 14 MPa fuel pressure: conical shock off the spike, low-speed combustor, and the nozzle accelerating the exhaust.', image: 'ae403-ramjet-mach-contour.png', imageAlt: 'Mach number contour of the ramjet at 14 MPa fuel pressure: conical shock off the spike, low-speed combustor, and the nozzle accelerating the exhaust',
         problem: 'Find how much hydrogen a ramjet cruising at Mach 3.5 at sea level can burn before the inlet unstarts, and whether it still makes net thrust once the drag of the whole vehicle counts.',
         analysis: 'I ran five Fluent cases from 8 to 20 MPa of fuel pressure, 105,000 iterations each, then pulled every number out of the case and data files with my own MATLAB scripts. I also built a 1-D inlet model (conical shock, normal shock, isentropic diffuser) to check the CFD at the combustor entrance.',
         results: 'Up to 14 MPa the engine stayed started; at 17 and 20 MPa the terminal shock got pushed out of the inlet. At φ = 0.365 it makes 308 N of thrust at an Isp of 2,446 s and is still net-positive (+228.5 N) after the external drag. My 1-D model landed within a few percent of the CFD. Some hydrogen leaves the nozzle unburned, so a longer combustor or better injection is the obvious next step.'
@@ -573,7 +584,7 @@
         summary: 'Wind tunnel lift, moment and drag from −10° to 15°, against a 201-panel potential-flow code.',
         specs: [['Cl,max', '1.29 at 9°'], ['Cd,min', '0.0111'], ['Best L/D', '≈ 70 at 6°']],
         tools: ['Pressure scanner', 'Wake survey', 'MATLAB', 'Panel method'],
-        image: 'ae314l-naca4412-lift-curve.png', imageAlt: 'Measured lift coefficient of a NACA 4412 against the panel-code prediction',
+        imageAt: 'results', imageCaption: 'Measured lift coefficient against the 201-panel potential-flow code.', image: 'ae314l-naca4412-lift-curve.png', imageAlt: 'Measured lift coefficient of a NACA 4412 against the panel-code prediction',
         problem: 'Measure lift, moment and drag on a 6 in NACA 4412 and see where potential flow stops telling the truth.',
         analysis: 'I tested nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it with a 201-panel potential-flow code.',
         results: 'The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.'
@@ -584,8 +595,8 @@
         summary: 'An overexpanded nozzle in the blow-down supersonic tunnel at three pressure ratios, filmed at 25,000 fps.',
         specs: [['NPR', '1.84 → 2.58'], ['Shock moved', '≈ 0.076 m'], ['ṁ', '0.211 → 0.296 kg/s']],
         tools: ['Schlieren', 'High-speed camera', 'Pressure scanner', 'MATLAB'],
-        gallery: [{ src: 'swt-schlieren-setup.jpg', alt: 'Schlieren setup: two mirrors, the instrumented planar nozzle and a high-speed camera, with the compressed-air tank behind', caption: 'The setup: the planar nozzle with its wall pressure ports between the two schlieren mirrors, the high-speed camera, and the air supply.' }],
-        image: 'ae315l-swt-nozzle-wall-pressure.png', imageAlt: 'Wall static pressure along the converging-diverging nozzle for the three runs; the pressure jump from the separation shock moves downstream as the nozzle pressure ratio increases',
+        gallery: [{ at: 'analysis', photo: true, src: 'swt-schlieren-setup.jpg', alt: 'Schlieren setup: two mirrors, the instrumented planar nozzle and a high-speed camera, with the compressed-air tank behind', caption: 'The setup: the planar nozzle with its wall pressure ports between the two schlieren mirrors, the high-speed camera, and the air supply.' }],
+        imageAt: 'results', imageCaption: 'Wall static pressure along the nozzle for the three runs; the jump from the separation shock moves downstream as NPR rises.', image: 'ae315l-swt-nozzle-wall-pressure.png', imageAlt: 'Wall static pressure along the converging-diverging nozzle for the three runs; the pressure jump from the separation shock moves downstream as the nozzle pressure ratio increases',
         problem: 'See how the separation shock inside an overexpanded converging–diverging nozzle moves and changes as the nozzle pressure ratio goes up.',
         analysis: 'I ran the planar nozzle at three pressures, read 16 wall ports with a pressure scanner, averaged only the steady part of each run with 95% confidence intervals, and compared it with schlieren frames taken at 25,000 fps.',
         results: 'NPR went from 1.84 to 2.58. In every run the flow separated inside the nozzle, and the separation moved downstream from ports 9–10 to 13–14 (about 0.076 m). Mass flow rose 41%, right with the stagnation pressure, and the bigger shock switched from the bottom wall to the top wall between NPR 1.84 and 2.18.'
@@ -596,7 +607,7 @@
         summary: 'Forces and moments on a canard delta wing from −4° to 34°, at two speeds and two yaw angles.',
         specs: [['CL at 34°', '1.21'], ['Best L/D', '3.16 ± 0.49'], ['Stall', 'None to 34°']],
         tools: ['Six-component balance', 'Tare runs', 'Uncertainty propagation', 'MATLAB'],
-        image: 'ae315l-mwt-canard-delta-lift.png', imageAlt: 'Lift coefficient of the canard delta wing versus angle of attack for two speeds and two yaw angles; lift keeps rising to 34 degrees',
+        imageAt: 'results', imageCaption: 'Lift coefficient vs. angle of attack at two speeds and two yaw angles: no stall up to 34°.', image: 'ae315l-mwt-canard-delta-lift.png', imageAlt: 'Lift coefficient of the canard delta wing versus angle of attack for two speeds and two yaw angles; lift keeps rising to 34 degrees',
         problem: 'Measure all six forces and moments on a canard delta wing at high angle of attack and see what yaw and Reynolds number do.',
         analysis: 'I removed the aerodynamic tares using the image and inverted runs, propagated the uncertainty with the perturbation method, and compared 75 and 100 ft/s (Re ≈ 3.8×10⁵ and 5.0×10⁵) at 0° and 10° of yaw.',
         results: 'Lift kept climbing to 34° without stalling (CL = 1.19 and 1.21 at 0° yaw), which is the vortex lift of a delta wing. With 10° of yaw the curve flattened to about 1.03 and the rolling moment grew, so one leading-edge vortex probably breaks down earlier. Best L/D was 3.16 ± 0.49 at 16°, and Reynolds number had only a small effect.'
@@ -607,7 +618,7 @@
         summary: 'One rotating pressure tap, two tunnel speeds, and a drag coefficient within 1% of the reference curve.',
         specs: [['Cd', '1.002 ± 0.013'], ['Separation', '≈ 65°'], ['Re', '≈ 2×10⁴']],
         tools: ['MATLAB', 'Pressure taps', 'Uncertainty propagation'],
-        image: 'ae314l-cylinder-cp-distribution.png', imageAlt: 'Measured pressure coefficient around a circular cylinder compared with potential flow',
+        imageAt: 'results', imageCaption: 'Measured pressure coefficient around the cylinder against potential flow.', image: 'ae314l-cylinder-cp-distribution.png', imageAlt: 'Measured pressure coefficient around a circular cylinder compared with potential flow',
         problem: 'Get the drag of a 1.4 in cylinder from a single pressure tap and check it against the reference curve.',
         analysis: 'I rotated the cylinder from −10° to 190° at two tunnel speeds, then integrated the Cp in MATLAB to get drag, with uncertainty.',
         results: 'The front followed potential flow really well. Then the flow separated around 65° and the back sat at a flat Cp of about −0.9, which is where basically all the drag comes from. I got Cd = 1.002 ± 0.013 and 1.064 ± 0.014 at Re ≈ 2×10⁴, within 1% and 6% of the reference curve.'
@@ -618,10 +629,23 @@
         summary: 'Pitot traverses through a flat-plate boundary layer at two stations.',
         specs: [['δ', '3.06 → 6.03 mm'], ['τw', '0.0815 → 0.0646 Pa'], ['Regime', 'Laminar']],
         tools: ['Pitot probe', 'MATLAB', 'Blasius'],
-        image: 'ae314l-boundary-layer-profile.png', imageAlt: 'Measured boundary-layer velocity profile against the laminar and turbulent theory curves',
+        imageAt: 'results', imageCaption: 'Measured boundary-layer profiles against the laminar and turbulent theory curves.', image: 'ae314l-boundary-layer-profile.png', imageAlt: 'Measured boundary-layer velocity profile against the laminar and turbulent theory curves',
         problem: 'Measure how a laminar boundary layer grows along a flat plate and compare it with theory.',
         analysis: 'I traversed a pitot probe through the boundary layer at 3.0 in and 21.5 in from the leading edge, 25 heights per station and 20,000 samples per point, then wrote a MATLAB script to tare-correct everything and build the velocity profiles.',
         results: 'Between the two stations the layer grew from 3.06 mm to 6.03 mm and the wall shear dropped from 0.0815 Pa to 0.0646 Pa. Both stations stayed under Re = 5×10⁵, so the flow was still laminar, and the profiles sat closer to Blasius than to the 1/7 power law.'
+      },
+      {
+        id: 'cascade', code: 'T-06', group: 'tunnel', status: 'Built', where: 'Wind tunnel · teaching',
+        label: 'Embry-Riddle · teaching demonstrator', title: 'Manometers to see the pressure across a blade',
+        summary: 'I built a set of water manometers for a small wind tunnel so students can see the pressure difference across the blades with their own eyes.',
+        specs: [['Shows', 'Δp across blades'], ['Readout', '0.1 in H₂O / div'], ['Built for', 'Students']],
+        tools: ['U-tube manometers', 'Pressure taps', 'Test-section build'],
+        imageAt: 'analysis', imageCaption: 'The acrylic test section with the blades, and the manometer board underneath.', image: 'tunnel-manometer-dashboard.jpg', photo: true, imageAlt: 'Acrylic wind tunnel test section with a board of water U-tube manometers below it',
+        gallery: [{ at: 'results', photo: true, src: 'tunnel-manometers.jpg', alt: 'Close-up of the U-tube manometers', caption: 'Water U-tube manometers, one per pressure line.' }],
+        headings: ['The idea', 'The build', 'What students see'],
+        problem: 'A pressure difference across a blade is what makes a turbine or a compressor work, but students usually only see it as a plot.',
+        analysis: 'I built water U-tube manometers on a board under the acrylic test section, each connected by a line to a pressure tap, so the differences between the columns read directly as pressure differences across the blades.',
+        results: 'With the tunnel running, the columns settle at different heights: the pressure difference across the blades becomes something students can see and read.'
       },
       {
         id: 't34c', code: 'P-04', group: 'more', featured: 'deep', status: 'Complete',
@@ -629,8 +653,8 @@
         summary: 'Hand calculations vs. USAF Digital DATCOM for a trainer\'s roll stability, and exactly where the two disagree (team of four).',
         specs: [['Clβ, hand', '−0.111 /rad'], ['Clβ, DATCOM', '−0.201 /rad'], ['Gap after fixes', '13%']],
         tools: ['MATLAB', 'USAF Digital DATCOM', 'Strip theory'],
-        gallery: [{ src: 'ae413-t34c-datcom-3d.jpg', alt: '3D model of the modified T-34C built from the DATCOM input', caption: 'The modified T-34C as our DATCOM input defines it: body stations, NACA 23016 wing with flaps and ailerons, tails. Rendered from the input file.' }],
-        image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM',
+        gallery: [{ at: 'problem', src: 'ae413-t34c-datcom-3d.jpg', alt: '3D model of the modified T-34C built from the DATCOM input', caption: 'The modified T-34C as our DATCOM input defines it: body stations, NACA 23016 wing with flaps and ailerons, tails. Rendered from the input file.' }],
+        imageAt: 'results', imageCaption: 'Each component\'s contribution to Clβ: our hand calculation against DATCOM.', image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM',
         problem: 'In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer. My part was the roll stability: does the airplane roll back toward level after a gust, and do our MATLAB hand calculations agree with DATCOM?',
         analysis: 'I built Clβ from dihedral, sweep and the fin with strip theory and DATCOM factors, then split DATCOM\'s answer into wing, body and tail pieces to see where the two methods disagreed.',
         results: 'My hand estimate was −0.111 /rad, with dihedral doing about 69% of the work, while DATCOM said −0.201 /rad. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method set it to zero. Adding that term and measuring the fin from the same reference brings my estimate to −0.226 /rad, within 13%.'
@@ -641,7 +665,7 @@
         summary: 'Engine parts for the lab\'s 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.',
         specs: [['Thrust', '2,200 lbf'], ['CAD', 'Inventor'], ['Stage', 'Static fire']],
         tools: ['Autodesk Inventor', 'Design for manufacturing', 'Design reviews'],
-        image: 'rocket-engine-static-fire.jpg', photo: true, imageAlt: 'Liquid rocket engine firing horizontally on its test stand during a static fire',
+        imageCaption: 'The engine on its test stand during a static fire.', image: 'rocket-engine-static-fire.jpg', photo: true, imageAlt: 'Liquid rocket engine firing horizontally on its test stand during a static fire',
         problem: 'The lab\'s MOE team was building a 2,200 lbf rocket engine from concept all the way to flight-test prep, and every part had to be something we could actually make.',
         analysis: 'My job was designing and modeling engine parts in Autodesk Inventor, so tolerances and design for manufacturing were a big deal. We went through a lot of design reviews and changed parts based on feedback and test data.',
         results: 'The engine got to static fire.'
@@ -652,7 +676,7 @@
         summary: 'NACA 1408 vs. NACA 0008 with a viscous/inviscid panel code (team of three).',
         specs: [['α₀, NACA 1408', '−1.10°'], ['Thin-airfoil theory', '−1.15°'], ['Re', '≈ 3×10⁶']],
         tools: ['MATLAB', 'mfoil', 'Panel method'],
-        image: 'ae307-naca1408-pressure-distribution.png', imageAlt: 'Pressure distribution over the NACA 1408 airfoil from the panel code',
+        imageAt: 'results', imageCaption: 'Pressure distribution over the NACA 1408 from the panel code.', image: 'ae307-naca1408-pressure-distribution.png', imageAlt: 'Pressure distribution over the NACA 1408 airfoil from the panel code',
         problem: 'Compare a NACA 1408 and a NACA 0008 from −5° to 10° at Re ≈ 3×10⁶.',
         analysis: 'In a team of three we used mfoil, a MATLAB viscous/inviscid panel code. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged.',
         results: 'My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).'
@@ -663,17 +687,12 @@
         summary: 'Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.',
         specs: [['Drag', '−10%'], ['CFD', 'ANSYS Fluent'], ['Data', 'Python']],
         tools: ['ANSYS Fluent', 'Python', 'Pressure taps'],
-        image: 'fsae-floor-pressure-lines.jpg', photo: true, imageAlt: 'Clear pressure lines taped and labeled on the car\'s carbon floor',
-        gallery: [{ src: 'fsae-pressure-tap-connector.jpg', alt: 'Multi-port connector gathering the floor pressure lines', caption: 'The multi-port connector that gathers the floor pressure lines.' }],
+        imageAt: 'analysis', imageTall: true, imageCaption: 'Pressure lines routed and labeled on the car\'s carbon floor.', image: 'fsae-floor-pressure-lines.jpg', photo: true, imageAlt: 'Clear pressure lines taped and labeled on the car\'s carbon floor',
+        gallery: [{ at: 'results', photo: true, src: 'fsae-pressure-tap-connector.jpg', alt: 'Multi-port connector gathering the floor pressure lines', caption: 'The multi-port connector that gathers the floor pressure lines.' }],
         problem: 'Make the car more aerodynamically efficient, and check the CFD against the real car instead of trusting it blindly.',
         analysis: 'I worked on the car\'s aerodynamics in ANSYS Fluent, then installed pressure taps on the car floor, routed and labeled the lines, collected the readings and processed them in Python to compare with the CFD.',
         results: 'The floor changes cut drag by 10%.'
       }
-    ],
-
-    lab: [
-      { src: 'tunnel-manometer-dashboard.jpg', alt: 'Acrylic wind tunnel test section with a board of water U-tube manometers below it', caption: 'Test section with the water-manometer dashboard.' },
-      { src: 'tunnel-manometers.jpg', alt: 'Close-up of the U-tube manometers reading the test-section taps', caption: 'U-tube manometers reading the wall taps.' }
     ],
 
     research: {
@@ -802,7 +821,6 @@
         '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><p class="sum">' + esc(p.summary) + '</p><span class="go">Explore <i aria-hidden="true">→</i></span></button>';
     }
     $('tunnel-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'tunnel'; }).map(tile).join('');
-    $('tunnel-lab').innerHTML = (D.lab || []).map(function (l) { return '<figure><img src="images/' + l.src + '" alt="' + esc(l.alt) + '" loading="lazy"><figcaption>' + esc(l.caption) + '</figcaption></figure>'; }).join('');
     $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
 
     /* ---------- work experience, numbers, education, contact ---------- */
@@ -840,23 +858,34 @@
       if (!deep.open) { if (deep.showModal) deep.showModal(); else deep.setAttribute('open', ''); }
       deep.scrollTop = 0;
     }
+    /* a project reads like a case study: summary, numbers and tools, a lead figure, then each
+       section with the figure that belongs to it beside the text (alternating sides) */
+    function fig(f, cls) {
+      return '<figure class="cs-fig ' + (f.photo ? 'photo' : 'chart') + (f.tall ? ' tall' : '') + (cls ? ' ' + cls : '') + '"><img src="images/' + f.src + '" alt="' + esc(f.alt || '') + '" loading="lazy">' +
+        (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure>';
+    }
     function openProject(id) {
       var i = byId[id], p = D.projects[i], n = D.projects.length, prev = D.projects[(i - 1 + n) % n], next = D.projects[(i + 1) % n];
+      var h = p.headings || ['Problem', 'Architecture & analysis', 'Validation & results'], keys = ['problem', 'analysis', 'results'];
+      var figs = (p.gallery || []).slice();
+      var main = p.image ? { src: p.image, alt: p.imageAlt, caption: p.imageCaption || p.imageAlt, photo: p.photo, tall: p.imageTall, at: p.imageAt || 'lead' } : null;
+      if (main) figs.unshift(main);
+      var lead = figs.filter(function (f) { return f.at === 'lead'; });
+      var body = keys.map(function (k, j) {
+        var here = figs.filter(function (f) { return f.at === k; });
+        return '<section class="cs-sec' + (here.length ? ' with-fig' : '') + (j % 2 ? ' flip' : '') + '"><div class="cs-text"><h4>0' + (j + 1) + ' · ' + esc(h[j]) + '</h4><p>' + esc(p[k]) + '</p></div>' +
+          (here.length ? '<div class="cs-figs">' + here.map(function (f) { return fig(f); }).join('') + '</div>' : '') + '</section>';
+      }).join('');
       showDeep(p.code + ' · ' + p.label + ' · ' + p.status, p.title,
-        (p.image ? '<figure class="' + (p.photo ? 'photo' : '') + '"><img src="images/' + p.image + '" alt="' + esc(p.imageAlt || '') + '"></figure>' : '') +
-        (p.gallery ? '<div class="gallery">' + p.gallery.map(function (gi) { return '<figure class="' + (gi.photo ? 'photo' : '') + '"><img src="images/' + gi.src + '" alt="' + esc(gi.alt) + '" loading="lazy"><figcaption>' + esc(gi.caption || '') + '</figcaption></figure>'; }).join('') + '</div>' : '') +
         '<p class="sum">' + esc(p.summary) + '</p>' + specs(p.specs) + list(p.tools) +
-        (function () { var h = p.headings || ['Problem', 'Architecture & analysis', 'Validation & results'];
-          return '<div><h4>01 · ' + esc(h[0]) + '</h4><p>' + esc(p.problem) + '</p></div>' +
-            '<div><h4>02 · ' + esc(h[1]) + '</h4><p>' + esc(p.analysis) + '</p></div>' +
-            '<div><h4>03 · ' + esc(h[2]) + '</h4><p>' + esc(p.results) + '</p></div>'; })() +
+        lead.map(function (f) { return fig(f, 'lead'); }).join('') + body +
         '<div class="deep-nav"><button type="button" class="act muted back" data-deep="project" data-id="' + prev.id + '"><span class="ar" aria-hidden="true">←</span><span class="l">' + esc(prev.code) + '</span></button>' +
         (p.featured && p.featured.charAt(0) === '#' ? '<a class="act" href="' + p.featured + '" data-closedeep><span class="l">See it in 3D</span><span class="ar" aria-hidden="true">→</span></a>' : '') +
         '<button type="button" class="act muted" data-deep="project" data-id="' + next.id + '"><span class="l">' + esc(next.code) + '</span><span class="ar" aria-hidden="true">→</span></button></div>');
     }
     var R = D.research;
     function openDeep(kind, id) {
-      if (kind === 'project') return openProject(id);
+      if (kind === 'project') { window.location.href = 'projects/' + encodeURIComponent(id) + '.html'; return; }   // every project has its own page
       if (kind === 'research') return showDeep(R.tag, R.title,
         '<div style="font:500 clamp(22px,3vw,34px)/1.3 var(--mono);color:var(--accent)">' + esc(R.eq) + '</div><p class="tag" style="text-transform:none;letter-spacing:.02em">' + esc(R.note) + '</p>' +
         '<p class="sum">' + esc(R.text) + '</p>' + list(['ANSYS Fluent', 'Reacting flow', 'Heat transfer', 'Scramjet', 'RDE']));

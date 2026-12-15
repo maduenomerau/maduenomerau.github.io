@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="440" fill="#0B0D12"/>
+<text x="74" y="28" fill="#F4F6F8" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600">Roll stability derivative Clβ vs. α (DATCOM)</text>
+<line x1="74" y1="382.0" x2="736" y2="382.0" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="386.0" fill="#8A94A3" text-anchor="end">-0.30</text>
+<line x1="74" y1="327.3" x2="736" y2="327.3" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="331.3" fill="#8A94A3" text-anchor="end">-0.25</text>
+<line x1="74" y1="272.7" x2="736" y2="272.7" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="276.7" fill="#8A94A3" text-anchor="end">-0.20</text>
+<line x1="74" y1="218.0" x2="736" y2="218.0" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="222.0" fill="#8A94A3" text-anchor="end">-0.15</text>
+<line x1="74" y1="163.3" x2="736" y2="163.3" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="167.3" fill="#8A94A3" text-anchor="end">-0.10</text>
+<line x1="74" y1="108.7" x2="736" y2="108.7" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="112.7" fill="#8A94A3" text-anchor="end">-0.05</text>
+<line x1="74" y1="54.0" x2="736" y2="54.0" stroke="#ffffff" stroke-opacity="0.22"/>
+<text x="64" y="58.0" fill="#8A94A3" text-anchor="end">0.00</text>
+<line x1="74.0" y1="54" x2="74.0" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="74.0" y="402" fill="#8A94A3" text-anchor="middle">-8</text>
+<line x1="156.8" y1="54" x2="156.8" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="156.8" y="402" fill="#8A94A3" text-anchor="middle">-4</text>
+<line x1="239.5" y1="54" x2="239.5" y2="382" stroke="#ffffff" stroke-opacity="0.22"/>
+<text x="239.5" y="402" fill="#8A94A3" text-anchor="middle">0</text>
+<line x1="322.2" y1="54" x2="322.2" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="322.2" y="402" fill="#8A94A3" text-anchor="middle">4</text>
+<line x1="405.0" y1="54" x2="405.0" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="405.0" y="402" fill="#8A94A3" text-anchor="middle">8</text>
+<line x1="487.8" y1="54" x2="487.8" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="487.8" y="402" fill="#8A94A3" text-anchor="middle">12</text>
+<line x1="570.5" y1="54" x2="570.5" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="570.5" y="402" fill="#8A94A3" text-anchor="middle">16</text>
+<line x1="653.2" y1="54" x2="653.2" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="653.2" y="402" fill="#8A94A3" text-anchor="middle">20</text>
+<line x1="736.0" y1="54" x2="736.0" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="736.0" y="402" fill="#8A94A3" text-anchor="middle">24</text>
+<text x="405.0" y="428" fill="#8A94A3" text-anchor="middle">Angle of attack α (deg)</text>
+<text x="18" y="218.0" fill="#8A94A3" text-anchor="middle" transform="rotate(-90 18 218.0)">Clβ (1/rad)</text>
+<path d="M74.0,207.3 L115.4,220.6 L156.8,233.3 L198.1,246.1 L239.5,259.4 L260.2,266.2 L270.5,269.5 L280.9,273.3 L301.6,280.6 L322.2,288.1 L342.9,295.7 L363.6,303.5 L384.3,311.4 L394.7,315.3 L405.0,319.4 L446.4,334.3 L487.8,346.1 L570.5,357.6 L653.2,346.8 L736.0,236.1" fill="none" stroke="#7FE3FF" stroke-width="2"/>
+<circle cx="74.0" cy="207.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="115.4" cy="220.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="156.8" cy="233.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="198.1" cy="246.1" r="2.6" fill="#7FE3FF"/>
+<circle cx="239.5" cy="259.4" r="2.6" fill="#7FE3FF"/>
+<circle cx="260.2" cy="266.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="270.5" cy="269.5" r="2.6" fill="#7FE3FF"/>
+<circle cx="280.9" cy="273.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="301.6" cy="280.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="322.2" cy="288.1" r="2.6" fill="#7FE3FF"/>
+<circle cx="342.9" cy="295.7" r="2.6" fill="#7FE3FF"/>
+<circle cx="363.6" cy="303.5" r="2.6" fill="#7FE3FF"/>
+<circle cx="384.3" cy="311.4" r="2.6" fill="#7FE3FF"/>
+<circle cx="394.7" cy="315.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="405.0" cy="319.4" r="2.6" fill="#7FE3FF"/>
+<circle cx="446.4" cy="334.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="487.8" cy="346.1" r="2.6" fill="#7FE3FF"/>
+<circle cx="570.5" cy="357.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="653.2" cy="346.8" r="2.6" fill="#7FE3FF"/>
+<circle cx="736.0" cy="236.1" r="2.6" fill="#7FE3FF"/>
+<path d="M74.0,207.4 L115.4,220.7 L156.8,233.5 L198.1,246.4 L239.5,259.9 L260.2,266.7 L270.5,269.9 L280.9,273.8 L301.6,281.1 L322.2,288.5 L342.9,296.1 L363.6,303.8 L384.3,311.6 L394.7,315.5 L405.0,319.6 L446.4,333.5 L487.8,344.0 L570.5,353.0 L653.2,326.0 L736.0,225.9" fill="none" stroke="#3FA9F5" stroke-width="2"/>
+<circle cx="74.0" cy="207.4" r="2.6" fill="#3FA9F5"/>
+<circle cx="115.4" cy="220.7" r="2.6" fill="#3FA9F5"/>
+<circle cx="156.8" cy="233.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="198.1" cy="246.4" r="2.6" fill="#3FA9F5"/>
+<circle cx="239.5" cy="259.9" r="2.6" fill="#3FA9F5"/>
+<circle cx="260.2" cy="266.7" r="2.6" fill="#3FA9F5"/>
+<circle cx="270.5" cy="269.9" r="2.6" fill="#3FA9F5"/>
+<circle cx="280.9" cy="273.8" r="2.6" fill="#3FA9F5"/>
+<circle cx="301.6" cy="281.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="322.2" cy="288.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="342.9" cy="296.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="363.6" cy="303.8" r="2.6" fill="#3FA9F5"/>
+<circle cx="384.3" cy="311.6" r="2.6" fill="#3FA9F5"/>
+<circle cx="394.7" cy="315.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="405.0" cy="319.6" r="2.6" fill="#3FA9F5"/>
+<circle cx="446.4" cy="333.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="487.8" cy="344.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="570.5" cy="353.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="653.2" cy="326.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="736.0" cy="225.9" r="2.6" fill="#3FA9F5"/>
+<path d="M74.0,207.6 L115.4,221.0 L156.8,233.9 L198.1,246.9 L239.5,260.2 L260.2,267.0 L270.5,270.2 L280.9,274.0 L301.6,281.2 L322.2,288.5 L342.9,296.0 L363.6,303.4 L384.3,311.0 L394.7,314.9 L405.0,318.0 L446.4,328.5 L487.8,336.0 L570.5,337.5 L653.2,286.1 L736.0,227.1" fill="none" stroke="#FF8A4C" stroke-width="2"/>
+<circle cx="74.0" cy="207.6" r="2.6" fill="#FF8A4C"/>
+<circle cx="115.4" cy="221.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="156.8" cy="233.9" r="2.6" fill="#FF8A4C"/>
+<circle cx="198.1" cy="246.9" r="2.6" fill="#FF8A4C"/>
+<circle cx="239.5" cy="260.2" r="2.6" fill="#FF8A4C"/>
+<circle cx="260.2" cy="267.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="270.5" cy="270.2" r="2.6" fill="#FF8A4C"/>
+<circle cx="280.9" cy="274.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="301.6" cy="281.2" r="2.6" fill="#FF8A4C"/>
+<circle cx="322.2" cy="288.5" r="2.6" fill="#FF8A4C"/>
+<circle cx="342.9" cy="296.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="363.6" cy="303.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="384.3" cy="311.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="394.7" cy="314.9" r="2.6" fill="#FF8A4C"/>
+<circle cx="405.0" cy="318.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="446.4" cy="328.5" r="2.6" fill="#FF8A4C"/>
+<circle cx="487.8" cy="336.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="570.5" cy="337.5" r="2.6" fill="#FF8A4C"/>
+<circle cx="653.2" cy="286.1" r="2.6" fill="#FF8A4C"/>
+<circle cx="736.0" cy="227.1" r="2.6" fill="#FF8A4C"/>
+<line x1="566" y1="68" x2="588" y2="68" stroke="#7FE3FF" stroke-width="2"/><text x="596" y="72" fill="#C9D1DA">M = 0.15</text>
+<line x1="566" y1="86" x2="588" y2="86" stroke="#3FA9F5" stroke-width="2"/><text x="596" y="90" fill="#C9D1DA">M = 0.227</text>
+<line x1="566" y1="104" x2="588" y2="104" stroke="#FF8A4C" stroke-width="2"/><text x="596" y="108" fill="#C9D1DA">M = 0.3</text>
+<text x="74" y="44" fill="#8A94A3">Negative = stable in roll · at α = 2°, Clβ = −0.201 /rad</text>
+</svg>

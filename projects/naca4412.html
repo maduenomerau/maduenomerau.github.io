@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lift and drag on a NACA 4412 | Manuel Madueno Pita</title>
+  <meta name="description" content="Wind tunnel lift, moment and drag from −10° to 15°, against a 201-panel potential-flow code.">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">T-01 · AE 315L Aerodynamics Lab · Fall 2026 · Complete</p>
+        <h1>Lift and drag on a NACA 4412</h1>
+        <p class="lead">Wind tunnel lift, moment and drag from −10° to 15°, against a 201-panel potential-flow code.</p>
+        <dl class="facts">
+          
+          
+          <div><dt>Context</dt><dd>AE 315L Aerodynamics Lab · Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>Pressure scanner · Wake survey · MATLAB · Panel method</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>Cl,max</dt><dd>1.29 at 9°</dd></div><div><dt>Cd,min</dt><dd>0.0111</dd></div><div><dt>Best L/D</dt><dd>≈ 70 at 6°</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>The problem</h2>
+        <p>Measure lift, moment and drag on a 6 in NACA 4412 and see where potential flow stops telling the truth.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>02</span>What I did</h2>
+        <p>I tested nine angles from −10° to 15°, reading 18 surface ports with a pressure scanner and traversing a pitot probe through the wake (41 points, 5,000 samples each). In MATLAB I integrated the Cp for lift and moment and the wake momentum deficit for drag, then compared it with a 201-panel potential-flow code.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>03</span>Results</h2>
+        <p>The lift curve stayed linear up to about 6° with a slope of 0.095 /deg, against 0.116 /deg from the code. Then it stalled at Cl = 1.29 at 9°, while the code kept climbing to 2.15 at 15°. Drag bottomed out at Cd = 0.0111 ± 0.0007 at 0°, and potential flow predicts zero drag at every angle, so all of it is viscous.</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae314l-naca4412-lift-curve.png" alt="Measured lift coefficient of a NACA 4412 against the panel-code prediction" loading="lazy"><figcaption>Measured lift coefficient against the 201-panel potential-flow code.</figcaption></figure></div>
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="ramjet.html"><small>← Previous</small>Hydrogen ramjet at Mach 3.5</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="nx" href="swt.html"><small>Next →</small>Supersonic nozzle with schlieren</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boundary layer on a flat plate | Manuel Madueno Pita</title>
+  <meta name="description" content="Pitot traverses through a flat-plate boundary layer at two stations.">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">T-05 · AE 315L Aerodynamics Lab · Fall 2026 · Complete</p>
+        <h1>Boundary layer on a flat plate</h1>
+        <p class="lead">Pitot traverses through a flat-plate boundary layer at two stations.</p>
+        <dl class="facts">
+          
+          
+          <div><dt>Context</dt><dd>AE 315L Aerodynamics Lab · Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>Pitot probe · MATLAB · Blasius</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>δ</dt><dd>3.06 → 6.03 mm</dd></div><div><dt>τw</dt><dd>0.0815 → 0.0646 Pa</dd></div><div><dt>Regime</dt><dd>Laminar</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>The problem</h2>
+        <p>Measure how a laminar boundary layer grows along a flat plate and compare it with theory.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>02</span>What I did</h2>
+        <p>I traversed a pitot probe through the boundary layer at 3.0 in and 21.5 in from the leading edge, 25 heights per station and 20,000 samples per point, then wrote a MATLAB script to tare-correct everything and build the velocity profiles.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>03</span>Results</h2>
+        <p>Between the two stations the layer grew from 3.06 mm to 6.03 mm and the wall shear dropped from 0.0815 Pa to 0.0646 Pa. Both stations stayed under Re = 5×10⁵, so the flow was still laminar, and the profiles sat closer to Blasius than to the 1/7 power law.</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae314l-boundary-layer-profile.png" alt="Measured boundary-layer velocity profile against the laminar and turbulent theory curves" loading="lazy"><figcaption>Measured boundary-layer profiles against the laminar and turbulent theory curves.</figcaption></figure></div>
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="cylinder.html"><small>← Previous</small>Pressure and drag on a cylinder</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="nx" href="cascade.html"><small>Next →</small>Manometers to see the pressure across a blade</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

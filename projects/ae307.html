@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cambered vs. symmetric airfoil | Manuel Madueno Pita</title>
+  <meta name="description" content="NACA 1408 vs. NACA 0008 with a viscous/inviscid panel code (team of three).">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">P-06 · AE 307 Incompressible Aerodynamics · Spring 2026 · Complete</p>
+        <h1>Cambered vs. symmetric airfoil</h1>
+        <p class="lead">NACA 1408 vs. NACA 0008 with a viscous/inviscid panel code (team of three).</p>
+        <dl class="facts">
+          
+          
+          <div><dt>Context</dt><dd>AE 307 Incompressible Aerodynamics · Spring 2026</dd></div>
+          <div><dt>Tools</dt><dd>MATLAB · mfoil · Panel method</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>α₀, NACA 1408</dt><dd>−1.10°</dd></div><div><dt>Thin-airfoil theory</dt><dd>−1.15°</dd></div><div><dt>Re</dt><dd>≈ 3×10⁶</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>The problem</h2>
+        <p>Compare a NACA 1408 and a NACA 0008 from −5° to 10° at Re ≈ 3×10⁶.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>02</span>What I did</h2>
+        <p>In a team of three we used mfoil, a MATLAB viscous/inviscid panel code. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>03</span>Results</h2>
+        <p>My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae307-naca1408-pressure-distribution.png" alt="Pressure distribution over the NACA 1408 airfoil from the panel code" loading="lazy"><figcaption>Pressure distribution over the NACA 1408 from the panel code.</figcaption></figure></div>
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="rocket.html"><small>← Previous</small>2,200 lbf rocket engine</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="nx" href="fsae.html"><small>Next →</small>Formula SAE floor: pressure taps vs. CFD</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

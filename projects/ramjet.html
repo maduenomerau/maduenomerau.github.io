@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hydrogen ramjet at Mach 3.5 | Manuel Madueno Pita</title>
+  <meta name="description" content="An axisymmetric hydrogen ramjet projectile in ANSYS Fluent: five fuel pressures, an unstart limit, and a net-positive engine at φ = 0.365.">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#ramjet"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">P-03 · AE 403 Jet Propulsion · Fall 2026 · Complete</p>
+        <h1>Hydrogen ramjet at Mach 3.5</h1>
+        <p class="lead">An axisymmetric hydrogen ramjet projectile in ANSYS Fluent: five fuel pressures, an unstart limit, and a net-positive engine at φ = 0.365.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>CFD and analysis</dd></div>
+          <div><dt>Team</dt><dd>AE 403 Jet Propulsion</dd></div>
+          <div><dt>Context</dt><dd>AE 403 Jet Propulsion · Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>ANSYS Fluent · MATLAB · Compressible flow · Combustion</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>φ max</dt><dd>0.365</dd></div><div><dt>Thrust</dt><dd>308 N</dd></div><div><dt>Isp</dt><dd>2,446 s</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>The question</h2>
+        <p>How much hydrogen can a ramjet cruising at Mach 3.5 at sea level burn before the inlet unstarts, and does it still make net thrust once the drag of the whole vehicle counts?</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>02</span>CFD setup</h2>
+        <p>I modeled the axisymmetric projectile in ANSYS Fluent and ran five cases of fuel pressure from 8 to 20 MPa, 105,000 iterations each. I pulled every number out of the case and data files with my own MATLAB scripts.</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae403-ramjet-mach-contour.png" alt="Mach number at 14 MPa fuel pressure: the conical shock off the spike, the low-speed combustor and the nozzle accelerating the exhaust." loading="lazy"><figcaption>Mach number at 14 MPa fuel pressure: the conical shock off the spike, the low-speed combustor and the nozzle accelerating the exhaust.</figcaption></figure></div>
+        
+      </section>
+      <section>
+        <h2><span>03</span>Checking the CFD</h2>
+        <p>To check the CFD at the combustor entrance I built a 1-D inlet model: conical shock off the spike, normal shock, then an isentropic diffuser. It landed within a few percent of the CFD.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>04</span>Results</h2>
+        <p>Up to 14 MPa the engine stayed started; at 17 and 20 MPa the terminal shock was pushed out of the inlet. At an equivalence ratio of φ = 0.365 the engine makes 308 N of thrust at an Isp of 2,446 s and is still net-positive, +228.5 N, after the external drag.</p>
+        
+        
+        <div class="tbl"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Highest started fuel pressure</td><td>14 MPa</td></tr><tr><td>Unstart</td><td>17 and 20 MPa</td></tr><tr><td>Equivalence ratio</td><td>φ = 0.365</td></tr><tr><td>Thrust</td><td>308 N</td></tr><tr><td>Specific impulse</td><td>2,446 s</td></tr><tr><td>Net force after external drag</td><td>+228.5 N</td></tr></tbody></table></div>
+      </section>
+      <section>
+        <h2><span>05</span>What I would do next</h2>
+        <p>Some hydrogen leaves the nozzle unburned, so a longer combustor or better injection is the obvious next step.</p>
+        
+        
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="fuelcell.html"><small>← Previous</small>Six months at MTU Aero Engines</a>
+      <a class="mid" href="../index.html#ramjet"><small>3D scene</small>See it in 3D →</a>
+      <a class="nx" href="naca4412.html"><small>Next →</small>Lift and drag on a NACA 4412</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

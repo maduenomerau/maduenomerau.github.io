@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supersonic nozzle with schlieren | Manuel Madueno Pita</title>
+  <meta name="description" content="An overexpanded nozzle in the blow-down supersonic tunnel at three pressure ratios, filmed at 25,000 fps.">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">T-02 · AE 315L Aerodynamics Lab · Fall 2026 · Complete</p>
+        <h1>Supersonic nozzle with schlieren</h1>
+        <p class="lead">An overexpanded nozzle in the blow-down supersonic tunnel at three pressure ratios, filmed at 25,000 fps.</p>
+        <dl class="facts">
+          
+          
+          <div><dt>Context</dt><dd>AE 315L Aerodynamics Lab · Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>Schlieren · High-speed camera · Pressure scanner · MATLAB</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>NPR</dt><dd>1.84 → 2.58</dd></div><div><dt>Shock moved</dt><dd>≈ 0.076 m</dd></div><div><dt>ṁ</dt><dd>0.211 → 0.296 kg/s</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>The problem</h2>
+        <p>See how the separation shock inside an overexpanded converging–diverging nozzle moves and changes as the nozzle pressure ratio goes up.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>02</span>What I did</h2>
+        <p>I ran the planar nozzle at three pressures, read 16 wall ports with a pressure scanner, averaged only the steady part of each run with 95% confidence intervals, and compared it with schlieren frames taken at 25,000 fps.</p>
+        
+        <div class="figs n1"><figure class="photo"><img src="../images/swt-schlieren-setup.jpg" alt="Schlieren setup: two mirrors, the instrumented planar nozzle and a high-speed camera, with the compressed-air tank behind" loading="lazy"><figcaption>The setup: the planar nozzle with its wall pressure ports between the two schlieren mirrors, the high-speed camera, and the air supply.</figcaption></figure></div>
+        
+      </section>
+      <section>
+        <h2><span>03</span>Results</h2>
+        <p>NPR went from 1.84 to 2.58. In every run the flow separated inside the nozzle, and the separation moved downstream from ports 9–10 to 13–14 (about 0.076 m). Mass flow rose 41%, right with the stagnation pressure, and the bigger shock switched from the bottom wall to the top wall between NPR 1.84 and 2.18.</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae315l-swt-nozzle-wall-pressure.png" alt="Wall static pressure along the converging-diverging nozzle for the three runs; the pressure jump from the separation shock moves downstream as the nozzle pressure ratio increases" loading="lazy"><figcaption>Wall static pressure along the nozzle for the three runs; the jump from the separation shock moves downstream as NPR rises.</figcaption></figure></div>
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="naca4412.html"><small>← Previous</small>Lift and drag on a NACA 4412</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="nx" href="mwt.html"><small>Next →</small>Canard delta wing on a force balance</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roll stability of a modified T-34C | Manuel Madueno Pita</title>
+  <meta name="description" content="Hand calculations vs. USAF Digital DATCOM for a trainer's roll stability, and exactly where the two disagree (team of four).">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">P-04 · AE 413 Stability &amp; Control · Fall 2026 · Complete</p>
+        <h1>Roll stability of a modified T-34C</h1>
+        <p class="lead">Hand calculations vs. USAF Digital DATCOM for a trainer's roll stability, and exactly where the two disagree (team of four).</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Roll stability (lateral-directional) analysis</dd></div>
+          <div><dt>Team</dt><dd>Team of four</dd></div>
+          <div><dt>Context</dt><dd>AE 413 Stability &amp; Control · Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>MATLAB · USAF Digital DATCOM · Strip theory</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>Clβ, hand</dt><dd>−0.111 /rad</dd></div><div><dt>Clβ, DATCOM</dt><dd>−0.201 /rad</dd></div><div><dt>Gap after fixes</dt><dd>13%</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>The project</h2>
+        <p>In a team of four we analyzed the stability and control of a modified Beechcraft T-34C trainer for AE 413. My part was roll stability: if a gust or a sideslip rolls the airplane, does it roll back toward wings-level, and do our MATLAB hand calculations agree with USAF Digital DATCOM?</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae413-t34c-datcom-3d.jpg" alt="The modified T-34C as our DATCOM input defines it: body of revolution, NACA 23016 wing with flaps and ailerons, NACA 0009 tails. Rendered from the input file." loading="lazy"><figcaption>The modified T-34C as our DATCOM input defines it: body of revolution, NACA 23016 wing with flaps and ailerons, NACA 0009 tails. Rendered from the input file.</figcaption></figure></div>
+        
+      </section>
+      <section>
+        <h2><span>02</span>The aircraft we modeled</h2>
+        
+        
+        
+        <div class="tbl"><p class="tcap">Geometry from our DATCOM input (feet)</p><table><thead><tr><th>Component</th><th>Definition</th></tr></thead><tbody><tr><td>Wing</td><td>NACA 23016 · root chord 6.0 · tip chord 4.0 · semi-span 13.5 (span 27) · 8° leading-edge sweep · 3° dihedral · 4° incidence</td></tr><tr><td>Flaps / ailerons</td><td>Flaps 3.2 → 9.0 ft span, chord 1.2 → 0.9 ft · ailerons 9.0 → 12.5 ft, chord 1.0 ft, ±28°</td></tr><tr><td>Horizontal tail</td><td>NACA 0009 · chords 4.2 / 3.2 · semi-span 7.0 · 5.7° sweep · elevator 0.6 → 6.0 ft</td></tr><tr><td>Vertical tail</td><td>NACA 0009 · chords 5.0 / 2.0 · height 6.0 · 25° sweep</td></tr><tr><td>Body</td><td>Body of revolution, 28.72 ft long, 10 stations, maximum radius 3.0 ft</td></tr><tr><td>Reference</td><td>S = 135 ft² · c̄ = 5.067 ft · b = 27 ft · CG at x = 9.75 ft, z = 3.7 ft · W = 4,000 lb</td></tr></tbody></table></div>
+      </section>
+      <section>
+        <h2><span>03</span>Hand calculation</h2>
+        <p>I built the dihedral effect Clβ from the wing dihedral, the wing sweep and the vertical fin, using strip theory with DATCOM correction factors, in MATLAB. My estimate was −0.111 /rad, with dihedral doing about 69 % of the work.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>04</span>DATCOM</h2>
+        <p>We ran the full configuration (wing, body, horizontal and vertical tail) at Mach 0.15, 0.227 and 0.30 and at 2,000, 4,500 and 7,000 ft, from −8° to 24° angle of attack. The charts are drawn straight from our DATCOM output.</p>
+        
+        <div class="figs n2"><figure class="chart"><img src="../images/charts/t34c-cl-alpha.svg" alt="Full-aircraft lift curve from our DATCOM run at three Mach numbers (2,000 ft)." loading="lazy"><figcaption>Full-aircraft lift curve from our DATCOM run at three Mach numbers (2,000 ft).</figcaption></figure><figure class="chart"><img src="../images/charts/t34c-cm-alpha.svg" alt="Pitching moment about the CG: the negative slope means the airplane is statically stable in pitch." loading="lazy"><figcaption>Pitching moment about the CG: the negative slope means the airplane is statically stable in pitch.</figcaption></figure><figure class="chart"><img src="../images/charts/t34c-clb-alpha.svg" alt="Clβ against angle of attack. At α = 2° DATCOM gives −0.201 /rad, stable in roll and getting more stable up to about 16°." loading="lazy"><figcaption>Clβ against angle of attack. At α = 2° DATCOM gives −0.201 /rad, stable in roll and getting more stable up to about 16°.</figcaption></figure></div>
+        
+      </section>
+      <section>
+        <h2><span>05</span>Where the two methods disagree</h2>
+        <p>I split DATCOM's answer into wing, body and tail pieces to see where the methods disagreed. The fuselage was the missing piece: DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method had set it to zero.</p>
+        <p>Adding that term and measuring the fin from the same reference brings my estimate to −0.226 /rad, within 13 % of DATCOM.</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/ae413-t34c-roll-stability-breakdown.png" alt="Each component's contribution to Clβ: our hand calculation against DATCOM." loading="lazy"><figcaption>Each component's contribution to Clβ: our hand calculation against DATCOM.</figcaption></figure></div>
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="cascade.html"><small>← Previous</small>Manometers to see the pressure across a blade</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="nx" href="rocket.html"><small>Next →</small>2,200 lbf rocket engine</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

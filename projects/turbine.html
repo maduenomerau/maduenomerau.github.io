@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-stage axial turbine: mean line to CFD | Manuel Madueno Pita</title>
+  <meta name="description" content="I designed a two-stage axial turbine from the mean line up, then rebuilt the second stage in ANSYS CFX to find out why it underperformed. It became a poster for Embry-Riddle's Fall 2026 research symposium.">
+  <meta name="author" content="Manuel Madueno Pita">
+  <meta name="theme-color" content="#08090C">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
+    <a class="back" href="../index.html#turbine"><span aria-hidden="true">←</span> Back to the portfolio</a>
+  </header>
+  <main>
+    <article>
+      <div class="intro">
+        <p class="kicker">P-01 · Gas Turbine Lab · Summer–Fall 2026 · Ongoing</p>
+        <h1>Two-stage axial turbine: mean line to CFD</h1>
+        <p class="lead">I designed a two-stage axial turbine from the mean line up, then rebuilt the second stage in ANSYS CFX to find out why it underperformed. It became a poster for Embry-Riddle's Fall 2026 research symposium.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Undergraduate researcher (SURF)</dd></div>
+          <div><dt>Team</dt><dd>Mentor: Dr. Luis Ferrer-Vidal Espana-Heredia</dd></div>
+          <div><dt>Context</dt><dd>Gas Turbine Lab · Summer–Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>Excel · ANSYS CFX · BladeGen · TurboGrid · CFD-Post</dd></div>
+        </dl>
+        <dl class="nums"><div><dt>Stage 1 ψ</dt><dd>1.9</dd></div><div><dt>Stage 2 πt (CFX)</dt><dd>1.69</dd></div><div><dt>N2 LE, hub</dt><dd>−24° → −35°</dd></div></dl>
+      </div>
+      <section>
+        <h2><span>01</span>Why this project</h2>
+        <p>High-pressure turbine stages run in the hottest gas in the engine, so their blade rows are cooled with air bled from the compressor. Those cooling jets interact strongly with the main gas path, and that interaction can only be modeled meaningfully once the stage aerodynamics underneath are clean.</p>
+        <p>So I redesigned the second stage of a two-stage axial turbine without cooling, to build a reliable aerodynamic baseline for a later cooling-flow study. Working the base flow first isolates the true aerodynamic losses from cooling effects and gives a controlled starting point for the next phase.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>02</span>Design point</h2>
+        
+        
+        
+        <div class="tbl"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Inlet total pressure</td><td>1,480 kPa</td></tr><tr><td>Inlet total temperature</td><td>1,343 K</td></tr><tr><td>Mass flow</td><td>170 kg/s</td></tr><tr><td>Shaft speed</td><td>12,000 rpm</td></tr><tr><td>Efficiency target</td><td>ηtt ≥ 0.87</td></tr><tr><td>Stator exit Mach</td><td>M₂ = 0.95</td></tr></tbody></table></div>
+      </section>
+      <section>
+        <h2><span>03</span>Mean-line design</h2>
+        <p>I sized the velocity triangles in an Excel mean-line model and compared swirl distributions (free vortex, controlled vortex, counter-swirl) at every station. Stage 1 reached a load factor of 1.9 and about 70 MW, but stage 2 only reached 1.03 against a 1.5 target.</p>
+        <p>I tried two fixes on the mean line: a smaller mean radius (which gives negative reaction at the hub) and −220 m/s of exit counter-swirl. The second passed every check but pushed the rotor exit transonic, at a relative Mach number of 1.32.</p>
+        
+        
+        
+      </section>
+      <section>
+        <h2><span>04</span>CFD model</h2>
+        <p>Geometry was built and modified in BladeGen and the passages meshed in TurboGrid. I solved the stage in ANSYS CFX as a steady, single-passage model with all four rows coupled through mixing planes (SST turbulence), then examined it in CFD-Post at hub, mid-span and tip to separate span behavior from the stage average.</p>
+        
+        <div class="figs n2"><figure class="chart"><img src="../images/poster/workflow-model.jpg" alt="Workflow and computational model: four coupled blade rows (N1-R1-N2-R2); the second-stage domains are meshed per passage with mixing-plane interfaces." loading="lazy"><figcaption>Workflow and computational model: four coupled blade rows (N1-R1-N2-R2); the second-stage domains are meshed per passage with mixing-plane interfaces.</figcaption></figure><figure class="photo"><img src="../images/turbine-workstation-cfx.jpg" alt="Working setup: the Excel mean-line model, a CFX blade-to-blade velocity field and the results tables." loading="lazy"><figcaption>Working setup: the Excel mean-line model, a CFX blade-to-blade velocity field and the results tables.</figcaption></figure></div>
+        
+      </section>
+      <section>
+        <h2><span>05</span>Finding the real cause</h2>
+        <p>At first the second-stage rotor looked like the source of the losses: its blade loading showed a leading-edge spike. Looking at the loading across the span traced the real cause upstream. The stator was inherited and had never been realigned to the redesigned rotor, so it fed the flow at the wrong angle: a leading-edge incidence problem, strongest at the hub.</p>
+        <p>The fix was a localized, span-variable correction of the stator leading-edge angle in BladeGen, largest at the hub (−24° → −35°) and zero at the tip, with the trailing-edge angle held fixed. Then I remeshed in TurboGrid and reran the stage.</p>
+        
+        <div class="figs n1"><figure class="chart"><img src="../images/poster/loading-before-after.jpg" alt="Stator blade loading at the hub, before (original) and after (corrected). The leading-edge spike that marked positive incidence (circled) is gone; the trailing-edge angle is held fixed." loading="lazy"><figcaption>Stator blade loading at the hub, before (original) and after (corrected). The leading-edge spike that marked positive incidence (circled) is gone; the trailing-edge angle is held fixed.</figcaption></figure></div>
+        
+      </section>
+      <section>
+        <h2><span>06</span>Results</h2>
+        <p>The leading-edge correction removed the incidence spike and cleaned up the mid-chord loading; nothing separates at any span. Stage 2 now gives a pressure ratio of 1.69 at ηtt = 0.750.</p>
+        <p>The flow stays subsonic at the hub, with transonic conditions only toward mid-span and tip, as the mean line predicted. Stage work coefficient and efficiency are still below target, which points to blade turning and throat area as the remaining limits, not incidence.</p>
+        
+        <div class="figs n2"><figure class="chart"><img src="../images/poster/mach-field.jpg" alt="Blade-to-blade Mach field at the leading edge: the local acceleration stays bounded and attached after the correction." loading="lazy"><figcaption>Blade-to-blade Mach field at the leading edge: the local acceleration stays bounded and attached after the correction.</figcaption></figure><figure class="chart"><img src="../images/poster/velocity-vectors.jpg" alt="Leading-edge velocity vectors: the flow follows the surface with no reversal, so there is no separation bubble." loading="lazy"><figcaption>Leading-edge velocity vectors: the flow follows the surface with no reversal, so there is no separation bubble.</figcaption></figure></div>
+        <div class="tbl"><p class="tcap">Stage 2 — design target vs. CFD status (preliminary)</p><table><thead><tr><th>Quantity</th><th>Mean line</th><th>CFD</th></tr></thead><tbody><tr><td>ψ (loading)</td><td>1.03</td><td>Below target, improving</td></tr><tr><td>ηtt</td><td>0.89</td><td>Below target, improving</td></tr><tr><td>ERtt</td><td>2.01</td><td>Below target</td></tr><tr><td>Incidence</td><td>Aligned</td><td>Resolved</td></tr></tbody></table></div>
+      </section>
+      <section>
+        <h2><span>07</span>Conclusion and next steps</h2>
+        <p>The inherited upstream stator, not the rotor, drove the off-design behavior; correcting it produced a clean baseline for the cooling-flow study.</p>
+        <ul><li>Recover the stage loading through blade turning and throat sizing.</li><li>Reintroduce the cooling flows and study how they interact with the main flow.</li></ul>
+        
+        
+      </section>
+      <section>
+        <h2><span>08</span>Presented</h2>
+        <p>The work became a poster for Embry-Riddle's research symposium. Mentored by Dr. Luis Ferrer-Vidal Espana-Heredia and supported by ERAU's Office of Undergraduate Research (SURF).</p>
+        
+        <div class="figs n2"><figure class="photo tall"><img src="../images/turbine-poster-symposium.jpg" alt="Presenting the poster at Embry-Riddle's research symposium." loading="lazy"><figcaption>Presenting the poster at Embry-Riddle's research symposium.</figcaption></figure><figure class="photo"><img src="../images/turbine-poster.jpg" alt="The poster: &quot;Aerodynamic Redesign of the Second Stage of a Two-Stage Axial Turbine&quot;." loading="lazy"><figcaption>The poster: &quot;Aerodynamic Redesign of the Second Stage of a Two-Stage Axial Turbine&quot;.</figcaption></figure></div>
+        
+      </section>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="fsae.html"><small>← Previous</small>Formula SAE floor: pressure taps vs. CFD</a>
+      <a class="mid" href="../index.html#turbine"><small>3D scene</small>See it in 3D →</a>
+      <a class="nx" href="fuelcell.html"><small>Next →</small>Six months at MTU Aero Engines</a>
+    </nav>
+  </main>
+  <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+</body>
+</html>

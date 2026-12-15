@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="440" fill="#0B0D12"/>
+<text x="74" y="28" fill="#F4F6F8" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600">Lift curve, full aircraft (DATCOM)</text>
+<line x1="74" y1="382.0" x2="736" y2="382.0" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="386.0" fill="#8A94A3" text-anchor="end">-0.6</text>
+<line x1="74" y1="327.3" x2="736" y2="327.3" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="331.3" fill="#8A94A3" text-anchor="end">-0.1</text>
+<line x1="74" y1="272.7" x2="736" y2="272.7" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="276.7" fill="#8A94A3" text-anchor="end">0.4</text>
+<line x1="74" y1="218.0" x2="736" y2="218.0" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="222.0" fill="#8A94A3" text-anchor="end">0.9</text>
+<line x1="74" y1="163.3" x2="736" y2="163.3" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="167.3" fill="#8A94A3" text-anchor="end">1.4</text>
+<line x1="74" y1="108.7" x2="736" y2="108.7" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="112.7" fill="#8A94A3" text-anchor="end">1.9</text>
+<line x1="74" y1="54.0" x2="736" y2="54.0" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="64" y="58.0" fill="#8A94A3" text-anchor="end">2.4</text>
+<line x1="74.0" y1="54" x2="74.0" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="74.0" y="402" fill="#8A94A3" text-anchor="middle">-8</text>
+<line x1="156.8" y1="54" x2="156.8" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="156.8" y="402" fill="#8A94A3" text-anchor="middle">-4</text>
+<line x1="239.5" y1="54" x2="239.5" y2="382" stroke="#ffffff" stroke-opacity="0.22"/>
+<text x="239.5" y="402" fill="#8A94A3" text-anchor="middle">0</text>
+<line x1="322.2" y1="54" x2="322.2" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="322.2" y="402" fill="#8A94A3" text-anchor="middle">4</text>
+<line x1="405.0" y1="54" x2="405.0" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="405.0" y="402" fill="#8A94A3" text-anchor="middle">8</text>
+<line x1="487.8" y1="54" x2="487.8" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="487.8" y="402" fill="#8A94A3" text-anchor="middle">12</text>
+<line x1="570.5" y1="54" x2="570.5" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="570.5" y="402" fill="#8A94A3" text-anchor="middle">16</text>
+<line x1="653.2" y1="54" x2="653.2" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="653.2" y="402" fill="#8A94A3" text-anchor="middle">20</text>
+<line x1="736.0" y1="54" x2="736.0" y2="382" stroke="#ffffff" stroke-opacity="0.07"/>
+<text x="736.0" y="402" fill="#8A94A3" text-anchor="middle">24</text>
+<text x="405.0" y="428" fill="#8A94A3" text-anchor="middle">Angle of attack α (deg)</text>
+<text x="18" y="218.0" fill="#8A94A3" text-anchor="middle" transform="rotate(-90 18 218.0)">CL</text>
+<path d="M74.0,366.0 L115.4,346.2 L156.8,327.1 L198.1,307.2 L239.5,286.7 L260.2,276.3 L270.5,271.5 L280.9,265.9 L301.6,255.2 L322.2,244.3 L342.9,233.2 L363.6,221.8 L384.3,210.5 L394.7,204.7 L405.0,199.0 L446.4,176.8 L487.8,157.6 L570.5,128.8 L653.2,118.9 L736.0,218.0" fill="none" stroke="#7FE3FF" stroke-width="2"/>
+<circle cx="74.0" cy="366.0" r="2.6" fill="#7FE3FF"/>
+<circle cx="115.4" cy="346.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="156.8" cy="327.1" r="2.6" fill="#7FE3FF"/>
+<circle cx="198.1" cy="307.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="239.5" cy="286.7" r="2.6" fill="#7FE3FF"/>
+<circle cx="260.2" cy="276.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="270.5" cy="271.5" r="2.6" fill="#7FE3FF"/>
+<circle cx="280.9" cy="265.9" r="2.6" fill="#7FE3FF"/>
+<circle cx="301.6" cy="255.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="322.2" cy="244.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="342.9" cy="233.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="363.6" cy="221.8" r="2.6" fill="#7FE3FF"/>
+<circle cx="384.3" cy="210.5" r="2.6" fill="#7FE3FF"/>
+<circle cx="394.7" cy="204.7" r="2.6" fill="#7FE3FF"/>
+<circle cx="405.0" cy="199.0" r="2.6" fill="#7FE3FF"/>
+<circle cx="446.4" cy="176.8" r="2.6" fill="#7FE3FF"/>
+<circle cx="487.8" cy="157.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="570.5" cy="128.8" r="2.6" fill="#7FE3FF"/>
+<circle cx="653.2" cy="118.9" r="2.6" fill="#7FE3FF"/>
+<circle cx="736.0" cy="218.0" r="2.6" fill="#7FE3FF"/>
+<path d="M74.0,366.1 L115.4,346.5 L156.8,327.2 L198.1,307.2 L239.5,286.6 L260.2,276.3 L270.5,271.5 L280.9,265.8 L301.6,255.1 L322.2,244.2 L342.9,233.2 L363.6,221.9 L384.3,210.6 L394.7,204.8 L405.0,199.1 L446.4,178.1 L487.8,159.9 L570.5,133.2 L653.2,141.2 L736.0,228.9" fill="none" stroke="#3FA9F5" stroke-width="2"/>
+<circle cx="74.0" cy="366.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="115.4" cy="346.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="156.8" cy="327.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="198.1" cy="307.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="239.5" cy="286.6" r="2.6" fill="#3FA9F5"/>
+<circle cx="260.2" cy="276.3" r="2.6" fill="#3FA9F5"/>
+<circle cx="270.5" cy="271.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="280.9" cy="265.8" r="2.6" fill="#3FA9F5"/>
+<circle cx="301.6" cy="255.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="322.2" cy="244.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="342.9" cy="233.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="363.6" cy="221.9" r="2.6" fill="#3FA9F5"/>
+<circle cx="384.3" cy="210.6" r="2.6" fill="#3FA9F5"/>
+<circle cx="394.7" cy="204.8" r="2.6" fill="#3FA9F5"/>
+<circle cx="405.0" cy="199.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="446.4" cy="178.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="487.8" cy="159.9" r="2.6" fill="#3FA9F5"/>
+<circle cx="570.5" cy="133.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="653.2" cy="141.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="736.0" cy="228.9" r="2.6" fill="#3FA9F5"/>
+<path d="M74.0,366.4 L115.4,346.6 L156.8,327.2 L198.1,307.3 L239.5,286.7 L260.2,276.4 L270.5,271.6 L280.9,266.0 L301.6,255.4 L322.2,244.7 L342.9,233.7 L363.6,222.7 L384.3,211.4 L394.7,205.8 L405.0,200.9 L446.4,183.3 L487.8,168.0 L570.5,148.0 L653.2,184.3 L736.0,228.4" fill="none" stroke="#FF8A4C" stroke-width="2"/>
+<circle cx="74.0" cy="366.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="115.4" cy="346.6" r="2.6" fill="#FF8A4C"/>
+<circle cx="156.8" cy="327.2" r="2.6" fill="#FF8A4C"/>
+<circle cx="198.1" cy="307.3" r="2.6" fill="#FF8A4C"/>
+<circle cx="239.5" cy="286.7" r="2.6" fill="#FF8A4C"/>
+<circle cx="260.2" cy="276.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="270.5" cy="271.6" r="2.6" fill="#FF8A4C"/>
+<circle cx="280.9" cy="266.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="301.6" cy="255.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="322.2" cy="244.7" r="2.6" fill="#FF8A4C"/>
+<circle cx="342.9" cy="233.7" r="2.6" fill="#FF8A4C"/>
+<circle cx="363.6" cy="222.7" r="2.6" fill="#FF8A4C"/>
+<circle cx="384.3" cy="211.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="394.7" cy="205.8" r="2.6" fill="#FF8A4C"/>
+<circle cx="405.0" cy="200.9" r="2.6" fill="#FF8A4C"/>
+<circle cx="446.4" cy="183.3" r="2.6" fill="#FF8A4C"/>
+<circle cx="487.8" cy="168.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="570.5" cy="148.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="653.2" cy="184.3" r="2.6" fill="#FF8A4C"/>
+<circle cx="736.0" cy="228.4" r="2.6" fill="#FF8A4C"/>
+<line x1="566" y1="68" x2="588" y2="68" stroke="#7FE3FF" stroke-width="2"/><text x="596" y="72" fill="#C9D1DA">M = 0.15</text>
+<line x1="566" y1="86" x2="588" y2="86" stroke="#3FA9F5" stroke-width="2"/><text x="596" y="90" fill="#C9D1DA">M = 0.227</text>
+<line x1="566" y1="104" x2="588" y2="104" stroke="#FF8A4C" stroke-width="2"/><text x="596" y="108" fill="#C9D1DA">M = 0.3</text>
+<text x="74" y="44" fill="#8A94A3">Wing + body + horizontal and vertical tail · 2,000 ft</text>
+</svg>
