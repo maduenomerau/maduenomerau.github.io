@@ -448,7 +448,7 @@
       fuelcell: { idx: '03 / 06', tag: 'MTU Aero Engines · hydrogen', title: 'Hydrogen fuel cell parts',
         line: 'Six months designing 3D-printed parts at MTU Aero Engines in Munich.',
         specs: [['Mass', '−20%'], ['Stiffness', '+5%'], ['FEA', 'HyperWorks']], deep: 'fuelcell',
-        note: 'Generic fuel cell aircraft, not MTU\'s design. The casing lever is modeled on my 3D-printed replica.' },
+        note: 'Powertrain in the nacelle, like MTU\'s Flying Fuel Cell concept, on a generic ATR 72-sized airframe. The casing lever is modeled on my 3D-printed replica.' },
       ramjet: { idx: '04 / 06', tag: 'AE 403 · hydrogen ramjet', title: 'Ramjet at Mach 3.5',
         line: 'Five Fluent runs to find where the inlet unstarts, and whether it still makes net thrust.',
         specs: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']], deep: 'ramjet', research: true,
@@ -492,7 +492,7 @@
         image: '',
         problem: 'Parts for next-generation propulsion have to be light, stiff and printable, and they have to survive thermal and mechanical loads at the same time.',
         analysis: 'I modeled and validated the components with FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads, then used topology optimization to take material out wherever it wasn\'t carrying load. The organic shapes that come out of that only make sense because they\'re 3D printed.',
-        results: 'One part came out 20% lighter and 5% stiffer. I documented the results and proposed design changes that made the parts easier to print and cut down on post-processing. The 3D scene shows a generic fuel cell aircraft (not MTU\'s design) and a casing lever modeled on my 3D-printed replica.'
+        results: 'One part came out 20% lighter and 5% stiffer. I documented the results and proposed design changes that made the parts easier to print and cut down on post-processing. The 3D scene puts the fuel cell system in an under-wing pod, the way MTU\'s Flying Fuel Cell concept does, on a generic ATR 72-sized airframe, next to a casing lever modeled on my 3D-printed replica.'
       },
       {
         id: 'ramjet', code: 'P-03', group: 'main', featured: '#ramjet', status: 'Complete',
@@ -1175,7 +1175,7 @@
           const spin = new THREE.Group(); n.add(spin);
           spin.add(bladeRow(22, 0.82, 0.15, 0.488, 0.3, 0.95, 0.55, M.titanium));
           const sp = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 32), M.titanium); sp.position.y = 0.96; spin.add(sp);
-          updaters.push(dt => { spin.rotation.y += dt * 5; });
+          updaters.push(dt => { spin.rotation.y += dt * 1.6; });
         }
       }
     }
@@ -1232,7 +1232,8 @@
       // LP shaft through the middle, HP shaft around it
       const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.0, 16), M.titanium); shaft.position.y = -0.2; spool.add(shaft);
       const hpShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.85, 20, 1, true), M.graphite); hpShaft.position.y = -0.17; hpSpool.add(hpShaft);
-      updaters.push(dt => { spool.rotation.y += dt * 5; hpSpool.rotation.y += dt * 11; });
+      // slow enough that the rows are seen to turn: faster, a 33-blade row advances about one blade a frame and looks frozen
+      updaters.push(dt => { spool.rotation.y += dt * 1.6; hpSpool.rotation.y += dt * 2.0; });
       const T = D.pins.turbine;
       // callouts fanned around the casing so the four labels don't stack (local -x is up)
       pinSets.turbine = turbineRows.map((g, i) => { const a = Math.PI * (0.22 + 0.27 * i); return [anchor(eng, 0.27 * Math.cos(a), -0.36 - 0.06 * i, 0.27 * Math.sin(a)), T[i]]; });
@@ -1240,58 +1241,143 @@
 
 
     /* ======================================================================
-       2. HYDROGEN FUEL CELL AIRCRAFT (generic) + casing lever
+       2. HYDROGEN FUEL CELL AIRCRAFT with ATR 72-600 proportions (27.2 m
+          long, 27.1 m span, 1 unit ≈ 2.72 m): high straight wing, T-tail,
+          tall nacelles, six-blade props, gear sponsons. The middle of the
+          cabin is cut open to show a fuel cell system. Generic, not MTU's
+          design, no airline or manufacturer markings. + casing lever
        ====================================================================== */
     const FC = V3(36, 3, -26);
     const fcPlane = new THREE.Group(); fcPlane.position.copy(FC); scene.add(fcPlane);
     {
-      const prof = [];
-      for (let y = 0; y <= 10.0001; y += 0.2) { const r = y < 2.2 ? 0.2 + 0.55 * Math.sin(y / 2.2 * Math.PI / 2) : y < 8.6 ? 0.75 : 0.75 * Math.sqrt(Math.max(0.0004, 1 - Math.pow((y - 8.6) / 1.4, 2))); prof.push(V2(r, y)); }
-      prof.push(V2(0, 10));
-      const fus = axisX(); fus.position.x = -5; fcPlane.add(fus);
-      fus.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 56, 0, Math.PI * 1.5), M.fuselageFC));     // a quarter cut away
-      const af = naca(0.02, 0.4, 0.14);
-      fcPlane.add(new THREE.Mesh(loft([section(af, 1.0, 0.82, -7.4, 1.1), section(af, 1.35, 0.78, 0, 1.75), section(af, 1.0, 0.82, 7.4, 1.1)]), M.paint));
-      const afS = naca(0, 0, 0.1);
-      fcPlane.add(new THREE.Mesh(loft([section(afS, -3.3, 0.5, 0, 1.7, true), section(afS, -4.4, 2.3, 0, 1.0, true)]), M.paint));
-      for (const s of [1, -1]) fcPlane.add(new THREE.Mesh(loft([section(afS, -3.6, 0.55, 0, 1.2), section(afS, -4.1, 0.6, s * 2.6, 0.7)]), M.paint));
-      // electric motor nacelles with spinning props
-      const props = [];
-      for (const s of [1, -1]) {
-        const n = axisX(); n.position.set(1.0, 0.65, s * 2.7); fcPlane.add(n);
-        const np = []; for (let y = -0.9; y <= 0.9001; y += 0.1) np.push(V2(0.28 * Math.sqrt(Math.max(0.02, 1 - Math.pow(y / 0.95, 4))), y));
-        n.add(new THREE.Mesh(new THREE.LatheGeometry(np, 32), M.paint));
-        const prop = new THREE.Group(); prop.position.y = 1.0; n.add(prop); props.push(prop);
-        prop.add(new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.3, 24), M.titanium));
-        for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.12), M.dark); b.position.x = 0.5; const arm = new THREE.Group(); arm.rotation.y = i * Math.PI / 2; arm.add(b); prop.add(arm); }
+      // skin textures: cockpit panes and cabin windows (u = angle around, 0.75 is the crown; v along the part)
+      function atrTex(draw) {
+        const S = 1024, c = document.createElement('canvas'); c.width = S; c.height = S;
+        const g = c.getContext('2d'); g.fillStyle = '#eef1f4'; g.fillRect(0, 0, S, S);
+        g.strokeStyle = 'rgba(80, 92, 110, .2)'; g.lineWidth = 1.5;
+        for (let v = 0.05; v < 1; v += 0.1) { g.beginPath(); g.moveTo(0, (1 - v) * S); g.lineTo(S, (1 - v) * S); g.stroke(); }
+        draw(g, S);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
       }
-      updaters.push(dt => props.forEach(p => { p.rotation.y += dt * 22; }));
-      // fuel cell stack: plates, end plates, tie rods
-      const stack = new THREE.Group(); stack.position.set(0.3, -0.05, 0); fcPlane.add(stack);
-      const plateGeo = new THREE.BoxGeometry(0.035, 0.85, 0.75), plates = new THREE.InstancedMesh(plateGeo, M.plate, 30), m4 = new THREE.Matrix4();
-      for (let i = 0; i < 30; i++) { m4.makeTranslation(-0.9 + i * 0.062, 0, 0); plates.setMatrixAt(i, m4); }
-      stack.add(plates);
-      for (const x of [-0.97, 0.95]) { const ep = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.95, 0.85), M.titanium); ep.position.x = x; stack.add(ep); }
-      for (const [y, z] of [[0.4, 0.34], [-0.4, 0.34], [0.4, -0.34], [-0.4, -0.34]]) { const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.0, 8), M.titanium); rod.rotation.z = Math.PI / 2; rod.position.set(0, y, z); stack.add(rod); }
-      const glowBox = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.9, 0.8), glowMat(COL.accent)); glowBox.material.opacity = 0.06; glowBox.userData.noWire = true; stack.add(glowBox);
-      // hydrogen tank
-      const tank = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.6, 8, 24), M.paint); tank.rotation.z = Math.PI / 2; tank.position.set(-2.4, -0.05, 0); fcPlane.add(tank);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.12, 32, 1, true), glowMat(COL.accent)); band.material.opacity = 0.7; band.rotation.z = Math.PI / 2; band.position.copy(tank.position); band.userData.noWire = true; fcPlane.add(band);
-      // power cables from the stack to the motors, with pulses running along them
-      const pulses = points(24, 0.14); fcPlane.add(pulses.obj);
-      const curves = [1, -1].map(s => new THREE.CatmullRomCurve3([V3(0.3, 0.45, 0), V3(0.7, 0.85, s * 0.3), V3(1.0, 0.85, s * 1.5), V3(1.3, 0.65, s * 2.7)]));
-      curves.forEach(c => { const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.018, 8), glowMat(COL.accent)); tube.material.opacity = 0.55; tube.userData.noWire = true; fcPlane.add(tube); });
-      const paths = curves.map(c => c.getSpacedPoints(120));            // precomputed points along each cable
+      const win = (g, S, u, v, w, h) => { g.fillStyle = '#121a26'; g.beginPath(); const x = u * S - w * S / 2, y = (1 - v) * S - h * S / 2; g.roundRect ? g.roundRect(x, y, w * S, h * S, 6) : g.rect(x, y, w * S, h * S); g.fill(); };
+      const quad = (g, S, pts) => { g.beginPath(); pts.forEach(([u, v], i) => i ? g.lineTo(u * S, (1 - v) * S) : g.moveTo(u * S, (1 - v) * S)); g.closePath(); g.fill(); };
+      const fcMat = map => { const m = M.fuselageFC.clone(); m.map = map; m.userData.base = 1; m.transparent = true; return m; };
+      M.fcNose = fcMat(atrTex((g, S) => {
+        for (const sg of [1, -1]) {                       // windshield and side panes, framed in white
+          const gr = g.createLinearGradient(0, 0.3 * S, 0, 0.45 * S); gr.addColorStop(0, '#4b6683'); gr.addColorStop(1, '#101824'); g.fillStyle = gr;
+          quad(g, S, [[0.75 + sg * 0.008, 0.705], [0.75 + sg * 0.07, 0.695], [0.75 + sg * 0.074, 0.6], [0.75 + sg * 0.008, 0.612]]);
+          quad(g, S, [[0.75 + sg * 0.082, 0.69], [0.75 + sg * 0.14, 0.665], [0.75 + sg * 0.146, 0.565], [0.75 + sg * 0.086, 0.592]]);
+          quad(g, S, [[0.75 + sg * 0.152, 0.655], [0.75 + sg * 0.19, 0.625], [0.75 + sg * 0.195, 0.55], [0.75 + sg * 0.157, 0.56]]);
+        }
+        for (const u of [0.972, 0.528]) for (let v = 0.06; v < 0.4; v += 0.115) win(g, S, u, v, 0.022, 0.045);
+        g.strokeStyle = 'rgba(70, 80, 95, .7)'; g.lineWidth = 2.5; g.strokeRect(0.968 * S - 14, (1 - 0.46) * S - 34, 28, 68);   // front door
+      }));
+      M.fcMid = fcMat(atrTex((g, S) => { for (const u of [0.972, 0.528]) for (let v = 0.04; v < 1; v += 0.047) win(g, S, u, v, 0.022, 0.03); }));
+      M.fcMid.userData.base = 0.32; M.fcMid.userData.seeThrough = true;   // see-through cabin
+      M.fcTail = fcMat(atrTex(() => {}));
+      // fuselage in three lathes along local y (tail 0 → nose 10); radius 0.52 ≈ 2.8 m
+      const R = 0.52, rad = y => y < 3 ? 0.17 + (R - 0.17) * Math.sin(y / 3 * Math.PI / 2) : y < 8.7 ? R : R * Math.pow(Math.max(0.0004, 1 - Math.pow((y - 8.7) / 1.3, 2)), 0.5);
+      const part = (y0, y1, phiLen, mat) => {
+        const prof = []; for (let y = y0; y <= y1 + 1e-6; y += 0.05) prof.push(V2(rad(y), y));
+        if (y1 >= 10) prof.push(V2(0, 10));
+        const geo = new THREE.LatheGeometry(prof, 64, 0, phiLen), p = geo.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const y = p.getY(i);
+          if (y < 3) p.setX(i, p.getX(i) - 0.3 * Math.pow(1 - y / 3, 1.5));                          // upswept tail cone
+          else if (y > 8.7) p.setX(i, p.getX(i) + 0.14 * (1 - rad(y) / R));                         // slight nose droop
+        }
+        geo.computeVertexNormals();
+        // rescale v to this part so each texture spans only its own length
+        const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, (p.getY(i) - y0) / (y1 - y0));
+        return new THREE.Mesh(geo, mat);
+      };
+      const fus = axisX(); fus.position.x = -5; fcPlane.add(fus);
+      fus.add(part(0, 1.6, Math.PI * 2, M.fcTail));
+      fus.add(part(1.6, 7.6, Math.PI * 2, M.fcMid));                // see-through cabin: the hydrogen tank shows inside
+      fus.add(part(7.6, 10, Math.PI * 2, M.fcNose));
+      // gear sponsons and the wing-to-body fairing on top
+      for (const s of [1, -1]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), M.paint); sp.scale.set(1.15, 0.2, 0.17); sp.position.set(0.35, -0.36, s * 0.44); fcPlane.add(sp); }
+      const wbf = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), M.paint); wbf.scale.set(1.0, 0.13, 0.33); wbf.position.set(0.45, 0.5, 0); fcPlane.add(wbf);
+      // high straight wing: constant chord inboard of the engines, tapered outboard
+      const af = naca(0.02, 0.4, 0.16);
+      fcPlane.add(new THREE.Mesh(loft([section(af, 0.72, 0.6, -4.95, 0.5), section(af, 0.95, 0.57, -1.75, 1.0), section(af, 0.95, 0.56, 0, 1.0), section(af, 0.95, 0.57, 1.75, 1.0), section(af, 0.72, 0.6, 4.95, 0.5)]), M.paint));
+      // T-tail: swept fin with a long dorsal fillet, stabilizer on top
+      const afS = naca(0, 0, 0.11);
+      fcPlane.add(new THREE.Mesh(loft([section(afS, -1.9, 0.4, 0, 2.6, true), section(afS, -3.05, 0.85, 0, 1.45, true), section(afS, -4.15, 1.95, 0, 0.85, true)]), M.paint));
+      fcPlane.add(new THREE.Mesh(loft([section(afS, -4.42, 2.0, -1.35, 0.42), section(afS, -4.12, 1.97, 0, 0.74), section(afS, -4.42, 2.0, 1.35, 0.42)]), M.paint));
+      const bullet = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10), M.paint); bullet.scale.set(0.5, 0.05, 0.05); bullet.position.set(-4.55, 1.98, 0); fcPlane.add(bullet);
+      // Flying Fuel Cell layout: the whole powertrain sits in each nacelle (electric motor behind an
+      // eight-blade prop, fuel cell stack, air compressor, radiator); hydrogen comes from a tank in the
+      // rear fuselage through lines in the wing. The near nacelle is see-through.
+      M.nacGlass = std(0x9dffb4, 0.1, 0.12, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+      M.nacGlass.userData.base = 0.2; M.nacGlass.userData.seeThrough = true;
+      M.truss = std(0x5fe07a, 0.3, 0.45, { emissive: new THREE.Color(0x1f6a2c), emissiveIntensity: 0.5 });
+      const pipeMats = [0xf07a2a, 0x3a7bf0, 0xf2c230, 0xd04ad0].map(c => std(c, 0.2, 0.5));
+      const props = [], stacks = [];
+      // one pod a side: silver front cowl (motor + prop), large rear body (fuel cell system), slung under the wing
+      const POD = [], COWL = [];
+      const PR = 0.33, podR = y => y > 0.75 ? PR * Math.sqrt(Math.max(0.04, 1 - Math.pow((y - 0.75) / 0.52, 2))) : y < -0.7 ? PR * Math.max(0.25, Math.sqrt(1 - Math.pow((-0.7 - y) / 0.8, 2))) : PR;
+      for (let y = -1.48; y <= 0.7501; y += 0.04) POD.push(V2(podR(y), y));
+      for (let y = 0.75; y <= 1.2601; y += 0.02) COWL.push(V2(podR(y), y));
+      const bladeGeo = new THREE.BoxGeometry(0.66, 0.014, 0.07); { const bp = bladeGeo.attributes.position; for (let i = 0; i < bp.count; i++) { const x = bp.getX(i) + 0.33; bp.setZ(i, bp.getZ(i) * (1 - 0.6 * x / 0.66) + 0.06 * Math.pow(x / 0.66, 2)); } bladeGeo.translate(0.33, 0, 0); bladeGeo.computeVertexNormals(); }   // thin scimitar blades
+      for (const s of [1, -1]) {
+        const PX = 0.45, PY = 0.15, PZ = s * 1.5;
+        const ng = axisX(); ng.position.set(PX, PY, PZ); ng.scale.set(1.3, 1, 1); fcPlane.add(ng);    // local x is vertical: a deep pod
+        const body = new THREE.Mesh(new THREE.LatheGeometry(POD, 48), s > 0 ? M.nacGlass : M.paint); if (s > 0) body.userData.noWire = true; ng.add(body);
+        ng.add(new THREE.Mesh(new THREE.LatheGeometry(COWL, 48), M.titanium));
+        const pg = axisX(); pg.position.set(PX + 1.26, PY, PZ); fcPlane.add(pg);
+        const prop = new THREE.Group(); pg.add(prop); props.push(prop);
+        const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.34, 24), M.titanium); spinner.position.y = 0.15; prop.add(spinner);
+        for (let i = 0; i < 8; i++) { const bl = new THREE.Mesh(bladeGeo, M.paint); bl.rotation.x = 0.45; const arm = new THREE.Group(); arm.rotation.y = i * Math.PI / 4; arm.add(bl); prop.add(arm); }
+        if (s < 0) continue;
+        // fuel cell system inside the near pod: a green truss frame holding two rows of stack modules,
+        // air and coolant pipes, the radiator in the belly; the electric motor sits in the silver cowl
+        const pt = axisX(); pt.position.set(PX, PY, PZ); pt.scale.setScalar(1.18); fcPlane.add(pt);           // local y forward, local x down, z sideways
+        const motor = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.3, 32), M.copper); motor.position.y = 0.95; pt.add(motor);
+        const bar = (a, b, r, mat) => { const d = b.clone().sub(a), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 8), mat); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); pt.add(m); return m; };
+        const fx = [-0.2, 0.16], fz = [-0.2, 0.2], fy = [-0.95, -0.35, 0.25, 0.68];
+        for (const x of fx) for (const z of fz) bar(V3(x, fy[0], z), V3(x, fy[3], z), 0.012, M.truss);          // longerons
+        for (const y of fy) { for (const x of fx) bar(V3(x, y, fz[0]), V3(x, y, fz[1]), 0.01, M.truss); for (const z of fz) bar(V3(fx[0], y, z), V3(fx[1], y, z), 0.01, M.truss); }
+        for (let k = 0; k < 3; k++) bar(V3(fx[0], fy[k], fz[1]), V3(fx[1], fy[k + 1], fz[1]), 0.009, M.truss);   // diagonals on the near face
+        const pl = new THREE.BoxGeometry(0.11, 0.008, 0.15);
+        for (const z of [-0.09, 0.09]) for (let m = 0; m < 3; m++) {                   // six stack modules
+          const st = new THREE.Group(); st.position.set(-0.06, -0.78 + m * 0.5, z); pt.add(st); stacks.push(st);
+          const inst = new THREE.InstancedMesh(pl, M.plate, 14), m4 = new THREE.Matrix4();
+          for (let i = 0; i < 14; i++) { m4.makeTranslation(0, -0.17 + i * 0.026, 0); inst.setMatrixAt(i, m4); }
+          st.add(inst);
+          for (const y of [-0.2, 0.2]) { const ep = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.02, 0.17), M.titanium); ep.position.y = y; st.add(ep); }
+          const gb = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.42, 0.17), glowMat(COL.accent)); gb.material.opacity = 0.08; gb.userData.noWire = true; st.add(gb); st.userData.glow = gb;
+        }
+        for (let k = 0; k < 4; k++) {                                                   // pipework under the stacks
+          const z = -0.15 + k * 0.1, c = new THREE.CatmullRomCurve3([V3(0.09, -0.9, z), V3(0.12, -0.5, z * 0.6), V3(0.1, 0.1, -z * 0.5), V3(0.06, 0.62, z * 0.4), V3(0, 0.8, 0)]);
+          pt.add(new THREE.Mesh(new THREE.TubeGeometry(c, 40, 0.014, 8), pipeMats[k]));
+        }
+        const comp = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.065, 0.18, 24), M.titanium); comp.position.set(0.02, 0.5, 0); pt.add(comp);   // air compressor
+        const rad = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.6, 0.3), M.dark); rad.position.set(0.25, -0.5, 0); pt.add(rad);                     // radiator in the belly
+      }
+      updaters.push(dt => props.forEach(p => { p.rotation.y += dt * 10; }));
+      // hydrogen tank in the rear fuselage, seen through the cut
+      M.h2 = std(0x86d977, 0.25, 0.4, { emissive: new THREE.Color(0x2b6e22), emissiveIntensity: 0.45 }); M.h2.userData.base = 1; M.h2.transparent = true;
+      const tank = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 1.5, 8, 24), M.h2); tank.rotation.z = Math.PI / 2; tank.position.set(-1.7, -0.04, 0); fcPlane.add(tank);
+      const H2C = new THREE.Color(0x8cf06a);
+      const tankGlow = new THREE.Mesh(new THREE.CapsuleGeometry(0.38, 1.5, 8, 24), glowMat(H2C)); tankGlow.material.opacity = 0.16; tankGlow.rotation.z = Math.PI / 2; tankGlow.position.copy(tank.position); tankGlow.userData.noWire = true; fcPlane.add(tankGlow);
+      // hydrogen lines from the tank through the wing to each nacelle, with pulses running along them
+      const pulses = points(24, 0.09); fcPlane.add(pulses.obj);
+      const curves = [1, -1].map(s => new THREE.CatmullRomCurve3([V3(-1.7, 0.36, 0), V3(-0.6, 0.5, s * 0.1), V3(0.2, 0.57, s * 0.8), V3(0.1, 0.52, s * 1.5), V3(0.1, 0.36, s * 1.5)]));
+      curves.forEach(c => { const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 48, 0.012, 8), glowMat(H2C)); tube.material.opacity = 0.6; tube.userData.noWire = true; fcPlane.add(tube); });
+      const paths = curves.map(c => c.getSpacedPoints(120));            // precomputed points along each line
       updaters.push((dt, t) => {
-        for (let i = 0; i < 24; i++) { const pts = paths[i % 2], u = ((t * 0.45 + Math.floor(i / 2) / 12) % 1 + 1) % 1, v = pts[Math.min(120, Math.floor(u * 120))]; pulses.pos.set([v.x, v.y, v.z], i * 3); setCol(pulses.col, i, COL.accent, 0.9); }
+        for (let i = 0; i < 24; i++) { const pts = paths[i % 2], u = ((t * 0.4 + Math.floor(i / 2) / 12) % 1 + 1) % 1, v = pts[Math.min(120, Math.floor(u * 120))]; pulses.pos.set([v.x, v.y, v.z], i * 3); setCol(pulses.col, i, H2C, 0.9); }
         pulses.geo.attributes.position.needsUpdate = true; pulses.geo.attributes.color.needsUpdate = true;
-        glowBox.material.opacity = 0.05 + 0.03 * Math.sin(t * 3);
+        stacks.forEach(st => { st.userData.glow.material.opacity = 0.07 + 0.04 * Math.sin(t * 3); });
+        tankGlow.material.opacity = 0.13 + 0.04 * Math.sin(t * 2);
       });
       const P = D.pins.fuelcell;
-      pinSets.fuelcell = [[anchor(fcPlane, 0.3, 0.5, 0.35), P[0]], [anchor(fcPlane, -2.4, 0.45, 0.2), P[1]], [anchor(fcPlane, 1.0, 0.95, 2.7), P[2]]];
+      pinSets.fuelcell = [[anchor(fcPlane, -0.1, 0.05, 1.85), P[0]], [anchor(fcPlane, -1.7, 0.34, 0.15), P[1]], [anchor(fcPlane, 1.5, 0.3, 1.8), P[2]]];
     }
     // casing lever, modeled on Manuel's 3D-printed replica (topology-optimized shape)
-    const lever = new THREE.Group(); lever.position.copy(FC).add(V3(0, -2.3, 4.2)); scene.add(lever);   // centered in front of the aircraft
+    const LEV = V3(4.8, -1.75, 1.4);            // beside the aircraft's nose
+    const lever = new THREE.Group(); lever.position.copy(FC).add(LEV); scene.add(lever);
     {
       const L = new THREE.Group(); L.scale.setScalar(0.32); L.position.x = -1.4; lever.add(L);
       const ring = (ri, ro, h, seg) => { const g = new THREE.LatheGeometry([V2(ri, -h / 2), V2(ro, -h / 2), V2(ro, h / 2), V2(ri, h / 2), V2(ri, -h / 2)], seg); g.rotateX(Math.PI / 2); return new THREE.Mesh(g, M.printed); };
@@ -1306,7 +1392,7 @@
       strut([[8.0, 1.15, 0], [7.4, 1.5, 0.05]], 0.15);                               // small lattice struts
       strut([[8.1, -0.85, 0], [7.5, -1.35, -0.05]], 0.15);
       const halo = new THREE.Mesh(new THREE.RingGeometry(1.6, 1.64, 96), glowMat(COL.accent)); halo.material.opacity = 0.35; halo.rotation.x = Math.PI / 2; halo.position.y = -0.9; halo.userData.noWire = true; lever.add(halo);
-      updaters.push((dt, t) => { lever.rotation.y += dt * 0.35; lever.rotation.z = 0.25 + Math.sin(t * 0.5) * 0.08; lever.position.y = FC.y - 2.3 + Math.sin(t * 0.8) * 0.12; });
+      updaters.push((dt, t) => { lever.rotation.y += dt * 0.35; lever.rotation.z = 0.25 + Math.sin(t * 0.5) * 0.08; lever.position.y = FC.y + LEV.y + Math.sin(t * 0.8) * 0.12; });
       pinSets.fuelcell.push([anchor(L, 8.4, 1.4, 0), D.pins.fuelcell[3]]);
     }
 
@@ -1704,7 +1790,7 @@
     const K = [
       { p: V3(27.5, 3.3, 5.8), l: V3(0, -1.8, 0) },                         // 01 departure: the jet, nose toward you
       { p: V3(TUR.x - 1.7 * ENGK, TUR.y + 0.5 * ENGK, TUR.z + 1.9 * ENGK), l: V3(TUR.x + 0.1, TUR.y, TUR.z) },   // 03 turbine: 3/4 from behind
-      { p: V3(FC.x + 0.6, FC.y + 2.6, FC.z + 15.5), l: V3(FC.x, FC.y - 1.5, FC.z + 1) }, // 04 fuel cell aircraft: side view
+      { p: V3(FC.x + 1.2, FC.y + 0.2, FC.z + 11.5), l: V3(FC.x + 1.2, FC.y + 0.25, FC.z) }, // 04 fuel cell aircraft up close, the lever beside it
       { p: V3(RJ.x, RJ.y + 2.2, RJ.z + 11), l: V3(RJ.x, RJ.y, RJ.z) },     // 05 ramjet: side view
       { p: V3(WT.x + 4, WT.y + 2.6, WT.z + 9), l: WT },                     // 06 wind tunnel: 3/4 front
       { p: V3(52, 34, 66), l: V3(50, 0, -6) }                               // 07 the whole flight
@@ -1815,7 +1901,7 @@
       // wireframe (intro builds from wire to solid)
       cur.wire = approach(cur.wire, Math.max(view.wire, 1 - ie), k);
       wireMat.opacity = 0.3 * cur.wire;
-      Object.values(M).forEach(m => { m.opacity = m.userData.base * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost && ((m !== M.nacelle && m !== M.coreL) || cut < 0.5); });
+      Object.values(M).forEach(m => { m.opacity = m.userData.base * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost && !m.userData.seeThrough && ((m !== M.nacelle && m !== M.coreL) || cut < 0.5); });
 
       if (!reduce) updaters.forEach(fn => { try { fn(dt, t, s); } catch (e) { console.warn(e); } });
       dust.update(reduce ? 0 : dt, camV);
@@ -1825,12 +1911,15 @@
       makePins(PIN_WP[wp] || (view.pins === 1 ? PIN_WP[Math.round(s)] : '') || '');
       cur.pins = approach(cur.pins, pinOn && Math.abs(s - wp) < 0.35 ? 1 : 0, k);
       const colEl = sections[wp].querySelector('.col, .scene-card');
-      const colRight = colEl ? colEl.getBoundingClientRect().right + 16 : 0;
+      const cr = colEl ? colEl.getBoundingClientRect() : null;
       for (const { obj, el } of pinEls) {
         obj.getWorldPosition(v3); v3.project(camera);
-        const px = (v3.x + 1) / 2 * Wd, on = cur.pins > 0.05 && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && px > colRight && px < Wd - 60;
+        const px = (v3.x + 1) / 2 * Wd, py = (1 - v3.y) / 2 * Ht, w = el.offsetWidth || 200;
+        // hide a callout only where its label would sit on top of the text card
+        const onCard = cr && px + w > cr.left - 16 && px < cr.right + 16 && py + 14 > cr.top - 16 && py - 14 < cr.bottom + 16;
+        const on = cur.pins > 0.05 && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && !onCard && px + w < Wd - 12 && py > 70;
         el.style.opacity = on ? cur.pins.toFixed(2) : '0';
-        if (on) el.style.transform = 'translate(' + (px - 4.5).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * Ht - 4.5).toFixed(1) + 'px)';
+        if (on) el.style.transform = 'translate(' + (px - 4.5).toFixed(1) + 'px,' + (py - 4.5).toFixed(1) + 'px)';
       }
       if (frameN % 4 === 0 && camTxt) {
         const fmt = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2);
