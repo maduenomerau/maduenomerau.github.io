@@ -185,9 +185,13 @@
     /* ---------- scene sections: a small card, the 3D does the talking ---------- */
     .scene-sec { position: relative; min-height: 125vh; display: flex; align-items: flex-end; padding-block: 120px 70px; }   /* card at the bottom, model centered above */
     .scene-sec > .wrap { width: 100%; }
-    .scene-card { padding: 24px 26px; max-width: 460px; }
+    .scene-card { padding: 24px 26px; max-width: 500px; }
     .scene-card:focus:not(:focus-visible) { outline: none; }
     .scene-card .lead { color: color-mix(in srgb, var(--text) 82%, var(--muted)); margin: 12px 0 0; font-size: 16.5px; }
+    .brief { margin: 14px 0 0; display: grid; gap: 7px; }
+    .brief div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+    .brief dt { font: 500 10px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .brief dd { margin: 0; font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
     .scene-card .note { margin-top: 12px; text-transform: none; letter-spacing: .02em; }
     .specs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 18px 0 0; }
     .specs3 div { background: rgba(8, 9, 12, .7); padding: 10px 12px; min-width: 0; }
@@ -199,7 +203,7 @@
 
     /* tiles (wind tunnel tests + more projects) */
     .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-    .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3.2; padding: 14px; overflow: hidden; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); cursor: pointer; isolation: isolate; transition: border-color .3s; }
+    .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3.5; padding: 14px; overflow: hidden; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); cursor: pointer; isolation: isolate; transition: border-color .3s; }
     .tile:hover, .tile:focus-visible { border-color: rgba(127, 227, 255, .55); }
     .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
     .tile:hover img { transform: scale(1.06); opacity: .75; }
@@ -209,6 +213,7 @@
     .tile .big { font: 600 clamp(24px, 2.6vw, 32px)/1 var(--sans); letter-spacing: -.03em; color: var(--accent); }
     .tile .big small { display: block; font: 400 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
     .tile h3 { font-size: 15.5px; margin-top: 10px; }
+    .tile .sum { margin: 5px 0 0; font-size: 12.5px; line-height: 1.45; color: color-mix(in srgb, var(--text) 80%, var(--muted)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .tile .go { margin-top: 8px; font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
     .tile .go i { font-style: normal; display: inline-block; transition: transform .2s; }
     .tile:hover .go, .tile:focus-visible .go { color: var(--accent); }
@@ -300,6 +305,16 @@
       .hero .summary { display: none; }
       .num:last-child { grid-column: 1 / -1; }
       .specs3 { grid-template-columns: minmax(0, 1fr); }
+      /* scene cards stay short enough to leave the 3D model in view */
+      .scene-card { padding: 18px 18px 8px; }
+      .scene-card h2 { font-size: 28px; }
+      .scene-card .lead { display: none; }
+      .brief { margin-top: 10px; gap: 6px; }
+      .brief div { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
+      .brief dd { font-size: 13.5px; }
+      .scene-card .specs3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
+      .scene-card .specs3 div { padding: 7px 8px; }
+      .scene-card .specs3 dd { font-size: 14px; }
       .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
       .telemetry { gap: 10px; padding-inline: 10px; }
       .tel-wp span, .tel-pct { display: none; }
@@ -460,13 +475,22 @@
         actions: [['Jump to the turbine', '#turbine']] },
       turbine: { idx: '02 / 06', tag: 'Two-stage axial turbine', title: 'Two-stage turbine',
         line: 'Mean-line design in Excel, then a four-row CFX model to find why stage 2 falls short.',
+        brief: [['Problem', 'Stage 2 loaded to 1.03 against a 1.5 target, and the CFD put it below the mean line.'],
+          ['Approach', 'Traced it to incidence spikes on stator N2; re-angled its leading edge (hub −24° → −35°) in BladeGen and remeshed in TurboGrid.'],
+          ['Result', 'No separation at any span. Stage 2 now reaches a pressure ratio of 1.69 at ηtt 0.750.']],
         specs: [['Stage 1 ψ', '1.9'], ['Stage 2 πt', '1.69'], ['N2 LE, hub', '−24° → −35°']], deep: 'turbine' },
       fuelcell: { idx: '03 / 06', tag: 'MTU Aero Engines · hydrogen', title: 'Hydrogen fuel cell parts',
         line: 'Six months designing 3D-printed parts at MTU Aero Engines in Munich.',
+        brief: [['Problem', 'Propulsion parts that are light, stiff and printable under thermal and mechanical loads.'],
+          ['Approach', 'FEA in Altair HyperWorks and Abaqus, then topology optimization to remove material that carried no load.'],
+          ['Result', 'One part 20% lighter and 5% stiffer, with design changes that cut post-processing.']],
         specs: [['Mass', '−20%'], ['Stiffness', '+5%'], ['FEA', 'HyperWorks']], deep: 'fuelcell',
         note: 'Powertrain in the nacelle, like MTU\'s Flying Fuel Cell concept, on a generic ATR 72-sized airframe. The casing lever is modeled on my 3D-printed replica.' },
       ramjet: { idx: '04 / 06', tag: 'AE 403 · hydrogen ramjet', title: 'Ramjet at Mach 3.5',
         line: 'Five Fluent runs to find where the inlet unstarts, and whether it still makes net thrust.',
+        brief: [['Problem', 'How much hydrogen can a Mach 3.5 ramjet burn before the inlet unstarts, and is it still net-positive?'],
+          ['Approach', 'Five Fluent cases from 8 to 20 MPa, results pulled with my own MATLAB scripts and checked against a 1-D inlet model.'],
+          ['Result', 'Started up to 14 MPa. At φ = 0.365: 308 N, Isp 2,446 s, and +228.5 N net after external drag.']],
         specs: [['φ max', '0.365'], ['Thrust', '308 N'], ['Isp', '2,446 s']], deep: 'ramjet', research: true,
         note: 'Projectile shape built from the AE 403 assignment geometry.' }
     },
@@ -726,6 +750,7 @@
       (s.actions || []).forEach(function (a) { act += '<a class="act muted" href="' + a[1] + '"><span class="l">' + esc(a[0]) + '</span>' + arrow('↓') + '</a>'; });
       el.innerHTML = '<div class="sec-index"><b>' + esc(s.idx) + '</b><span class="tag">' + esc(s.tag) + '</span></div>' +
         '<h2 data-flap>' + esc(s.title) + '</h2><p class="lead">' + esc(s.line) + '</p>' +
+        (s.brief ? '<dl class="brief">' + s.brief.map(function (b) { return '<div><dt>' + esc(b[0]) + '</dt><dd>' + esc(b[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
         (s.specs ? specs(s.specs) : '') + (s.note ? '<p class="tag note">' + esc(s.note) + '</p>' : '') +
         '<div class="actions">' + act + '</div>';
     });
@@ -734,7 +759,7 @@
     function tile(p) {
       return '<button type="button" class="tile reveal' + (p.image ? '' : ' noimg') + '" data-deep="project" data-id="' + p.id + '" aria-label="' + esc(p.title + ', explore') + '">' +
         (p.image ? '<img src="images/' + p.image + '" alt="" loading="lazy">' : '') + '<span class="code">' + esc(p.code) + '</span>' +
-        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><span class="go">Explore <i aria-hidden="true">→</i></span></button>';
+        '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><p class="sum">' + esc(p.summary) + '</p><span class="go">Explore <i aria-hidden="true">→</i></span></button>';
     }
     $('tunnel-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'tunnel'; }).map(tile).join('');
     $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
