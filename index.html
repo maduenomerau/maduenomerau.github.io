@@ -1076,20 +1076,23 @@
       if (rows.mask) {
         // A350 cockpit: the black "raccoon mask" around two windshields and two side windows a side,
         // tapering aft into a point. Drawn in (d, v): d = angle from the crown (u - 0.75), v along the nose.
-        const P = (d, v) => [X(0.75 + d), Y(v)];
+        const P = (d, v) => [X(0.75 + d), Y(v - 0.32 * d * d)];   // the outer panes sit further aft, so the band reads level from the front
         const poly = (pts, sgn) => { g.beginPath(); pts.forEach(([d, v], i) => { const [x, y] = P(sgn * d, v); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); };
-        const mask = [[0, 0.9395], [0.06, 0.9385], [0.12, 0.934], [0.17, 0.927], [0.205, 0.917], [0.228, 0.9035], [0.236, 0.9065], [0.232, 0.919], [0.218, 0.935], [0.19, 0.953], [0.14, 0.9645], [0.07, 0.9705], [0, 0.972]];
+        // compact "sunglasses": the top edge dips at the centre post, the bottom edge points down under it,
+        // and the band narrows toward the ends
+        const mask = [[0, 0.9425], [0.03, 0.9408], [0.07, 0.9402], [0.11, 0.9378], [0.15, 0.9335], [0.18, 0.928], [0.198, 0.921],
+          [0.2, 0.9245], [0.19, 0.935], [0.165, 0.9495], [0.12, 0.9605], [0.07, 0.9665], [0.02, 0.9688], [0, 0.9702]];
         const panes = [
-          [[0.007, 0.9445], [0.084, 0.9418], [0.086, 0.9598], [0.007, 0.9648]],   // windshield
-          [[0.096, 0.9395], [0.152, 0.935], [0.156, 0.9525], [0.099, 0.9578]],    // first side window
-          [[0.164, 0.9315], [0.203, 0.9235], [0.208, 0.9395], [0.168, 0.948]]     // aft side window
+          [[0.008, 0.9452], [0.074, 0.9428], [0.078, 0.9628], [0.012, 0.9668]],   // windshield
+          [[0.085, 0.9418], [0.13, 0.9385], [0.135, 0.955], [0.09, 0.9605]],      // first side window
+          [[0.142, 0.9365], [0.178, 0.9305], [0.183, 0.9435], [0.148, 0.9515]]    // aft side window
         ];
         for (const sgn of [1, -1]) {
           g.fillStyle = '#07090d'; poly(mask, sgn);
           panes.forEach(pp => {
             const [x0, y0] = P(sgn * pp[0][0], pp[0][1]), [x1, y1] = P(sgn * pp[2][0], pp[2][1]);
             const gr = g.createLinearGradient(x0, y0, x1, y1);           // glass: a soft sky reflection across each pane
-            gr.addColorStop(0, '#46607f'); gr.addColorStop(0.5, '#1c2a3c'); gr.addColorStop(1, '#101824');
+            gr.addColorStop(0, '#5a7792'); gr.addColorStop(0.35, '#2a3c52'); gr.addColorStop(0.7, '#1f2c2b'); gr.addColorStop(1, '#2b2339');   // coated glass: faint green and violet tints
             g.fillStyle = gr; poly(pp, sgn);
           });
         }
@@ -1108,7 +1111,14 @@
       prof.push(V2(0, 22));
       const fus = axisX(); fus.position.x = -11; jet.add(fus);
       const fg = new THREE.LatheGeometry(prof, 96), fp = fg.attributes.position;
-      for (let i = 0; i < fp.count; i++) { const y = fp.getY(i); if (y < 5) fp.setX(i, fp.getX(i) - 0.62 * Math.pow(1 - y / 5, 1.6)); }   // local -x is world up
+      for (let i = 0; i < fp.count; i++) {
+        const y = fp.getY(i);
+        if (y < 5) fp.setX(i, fp.getX(i) - 0.62 * Math.pow(1 - y / 5, 1.6));   // local -x is world up: the tail cone sweeps up
+        else if (y > 19.3) {                                                     // the nose droops: sloping crown, flatter chin
+          const rr = Math.pow(Math.max(0.0003, 1 - Math.pow((y - 19.3) / 2.7, 2)), 0.55);
+          fp.setX(i, fp.getX(i) + 0.36 * (1 - Math.min(1, rr)));
+        }
+      }
       fg.computeVertexNormals();
       fus.add(new THREE.Mesh(fg, M.skin));
       const apu = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 12), M.graphite); apu.scale.set(0.15, 1, 1); apu.position.set(-11, 0.62, 0); jet.add(apu);   // APU exhaust
@@ -1379,9 +1389,9 @@
           uniform float uTime, uInt, uLen, uCore, uSeed, uGain; varying float vA; varying vec3 vP, vN, vV;
           ${GLSL_NOISE}
           vec3 fire(float h) {                                                    // blackbody-ish ramp, HDR at the top
-            vec3 c = mix(vec3(.5, .04, .0), vec3(1., .3, .04), smoothstep(0., .3, h));
-            c = mix(c, vec3(1., .62, .22), smoothstep(.3, .62, h));
-            c = mix(c, vec3(1., .92, .78), smoothstep(.62, 1., h));
+            vec3 c = mix(vec3(.75, .32, .08), vec3(1., .62, .28), smoothstep(0., .3, h));
+            c = mix(c, vec3(1., .86, .6), smoothstep(.3, .62, h));
+            c = mix(c, vec3(1., .97, .9), smoothstep(.62, 1., h));
             return c * (.3 + 2.4 * h * h);
           }
           void main() {
@@ -1390,7 +1400,7 @@
             float dm = pow(.5 + .5 * cos(a * uLen * 6.2831 / .62), 10.) * exp(-a * uLen * .55);   // shock diamonds
             vec3 col; float alpha;
             if (uCore > .5) {
-              col = mix(vec3(.5, .66, 1.), vec3(1., .95, .86), .3 + .7 * dm) * (.7 + 6. * dm) * (.8 + .4 * n);
+              col = vec3(1., .96, .88) * (2.2 + 1.2 * dm) * (.8 + .4 * n);                       // white-hot core, diamonds only faint
               alpha = thick * smoothstep(0., .04, a) * (1. - smoothstep(.55, 1., a));
             } else {
               float h = (1. - a) * (1. - a) * (.5 + .7 * n) + .2 * dm;
@@ -1405,16 +1415,41 @@
       const exhaust = new THREE.Group(); exhaust.position.y = L(XE) + 0.02; body.add(exhaust);
       const shell = (len, seg) => { const g = new THREE.CylinderGeometry(1, 1, len, 40, seg, true); g.translate(0, len / 2, 0); return g; };
       const plumes = [
-        new THREE.Mesh(shell(6.2, 64), plumeMat({ len: 6.2, r0: Rr(RC) * 0.92, r1: 0.82, core: 0, seed: 0, gain: 0.5 })),
-        new THREE.Mesh(shell(3.4, 48), plumeMat({ len: 3.4, r0: Rr(RC) * 0.8, r1: 0.42, core: 0, seed: 7.3, gain: 0.45 })),
-        new THREE.Mesh(shell(2.6, 64), plumeMat({ len: 2.6, r0: Rr(RC) * 0.66, r1: 0.1, core: 1, seed: 3.1, gain: 0.8 }))
+        new THREE.Mesh(shell(7.5, 72), plumeMat({ len: 7.5, r0: Rr(RC) * 0.95, r1: 1.25, core: 0, seed: 0, gain: 0.5 })),
+        new THREE.Mesh(shell(4.2, 48), plumeMat({ len: 4.2, r0: Rr(RC) * 0.85, r1: 0.7, core: 0, seed: 7.3, gain: 0.5 })),
+        new THREE.Mesh(shell(2.2, 48), plumeMat({ len: 2.2, r0: Rr(RC) * 0.7, r1: 0.18, core: 1, seed: 3.1, gain: 0.8 }))
       ];
       plumes.forEach(m => { m.userData.noWire = true; m.frustumCulled = false; exhaust.add(m); });
       // glow at the nozzle exit, a red-hot lip and a light that flickers on the fins and cowl
-      const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: new THREE.Color(1, 0.55, 0.2), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      const flare = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: new THREE.Color(1, 0.78, 0.45), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
       flare.scale.set(2.2, 2.2, 1); flare.position.y = 0.3; exhaust.add(flare);
-      const lip = new THREE.Mesh(new THREE.TorusGeometry(Rr(RC) + 0.012, 0.022, 8, 64), glowMat(new THREE.Color(0.95, 0.26, 0.05))); lip.rotation.x = Math.PI / 2; lip.userData.noWire = true; exhaust.add(lip);
+      const lip = new THREE.Mesh(new THREE.TorusGeometry(Rr(RC) + 0.012, 0.022, 8, 64), glowMat(new THREE.Color(1, 0.45, 0.1))); lip.rotation.x = Math.PI / 2; lip.userData.noWire = true; exhaust.add(lip);
       const fireLight = new THREE.PointLight(COL.warm, 6, 7, 1.6); fireLight.position.y = 0.9; exhaust.add(fireLight);
+      // smoke trail: soft puffs that leave the plume, grow, slow down and fade; lit by the flame near
+      // the nozzle and by the moon further back
+      const NM = lowPower ? 70 : 160, smPos = new Float32Array(NM * 3), smSize = new Float32Array(NM), smA = new Float32Array(NM), smHeat = new Float32Array(NM), smSeed = new Float32Array(NM);
+      const smGeo = new THREE.BufferGeometry();
+      smGeo.setAttribute('position', new THREE.BufferAttribute(smPos, 3)); smGeo.setAttribute('aSize', new THREE.BufferAttribute(smSize, 1));
+      smGeo.setAttribute('aA', new THREE.BufferAttribute(smA, 1)); smGeo.setAttribute('aHeat', new THREE.BufferAttribute(smHeat, 1)); smGeo.setAttribute('aSeed', new THREE.BufferAttribute(smSeed, 1));
+      const smU = { uScale: { value: innerHeight * renderer.getPixelRatio() * 1.45 } };
+      addEventListener('resize', () => { smU.uScale.value = innerHeight * renderer.getPixelRatio() * 1.45; });
+      const smoke = new THREE.Points(smGeo, new THREE.ShaderMaterial({
+        uniforms: smU, transparent: true, depthWrite: false, defines: { OCT3: 1 },
+        vertexShader: `uniform float uScale; attribute float aSize, aA, aHeat, aSeed; varying float vA, vHeat, vSeed;
+          void main() { vA = aA; vHeat = aHeat; vSeed = aSeed; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = aSize * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
+        fragmentShader: `varying float vA, vHeat, vSeed; ${GLSL_NOISE}
+          void main() {
+            vec2 p = gl_PointCoord - .5; float r = length(p);
+            float puff = vn2(p * 5. + vSeed * 31.) * .6 + vn2(p * 11. + vSeed * 7.) * .4;
+            float a = smoothstep(.5, .1, r + (puff - .5) * .25) * vA;
+            vec3 col = mix(vec3(.075, .08, .095), vec3(1., .78, .5) * 1.4, vHeat);
+            gl_FragColor = vec4(col, a);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`
+      }));
+      smoke.frustumCulled = false; smoke.userData.noWire = true; exhaust.add(smoke);
+      const puffs = []; for (let i = 0; i < NM; i++) { const age = Math.random() * 3; puffs.push({ age, x: (Math.random() - 0.5) * 0.4, y: 3 + age * 4, z: (Math.random() - 0.5) * 0.4, v: 6 * Math.exp(-0.9 * age), s: 0.8 }); smSeed[i] = Math.random(); }
       // sparks shed from the plume
       const NS = q(220), sp = points(NS, 0.06); exhaust.add(sp.obj);
       const sparks = []; for (let i = 0; i < NS; i++) sparks.push({ life: Math.random(), y: 0, r: 0, a: 0, v: 0, vr: 0 });
@@ -1422,7 +1457,7 @@
       updaters.push((dt, t) => {
         const flick = 1 + 0.12 * Math.sin(t * 31) + 0.08 * Math.sin(t * 13.7) + 0.06 * (Math.random() - 0.5);
         plumes.forEach(m => { m.material.uniforms.uTime.value = t; m.material.uniforms.uInt.value = flick; });
-        flare.material.opacity = 0.5 * flick; fireLight.intensity = 6 * flick; lip.material.opacity = 0.4 + 0.1 * Math.sin(t * 9);
+        flare.material.opacity = 0.5 * flick; fireLight.intensity = 6 * flick; lip.material.opacity = 0.8 + 0.1 * Math.sin(t * 9);
         for (let i = 0; i < NS; i++) {
           const p = sparks[i]; p.life += dt * (1.1 + (i % 5) * 0.12);
           if (p.life >= 1) { p.life = 0; p.y = Math.random() * 2; p.r = Math.random() * 0.35; p.a = Math.random() * 6.283; p.v = 5 + Math.random() * 6; p.vr = 0.3 + Math.random() * 0.9; }
@@ -1431,6 +1466,14 @@
           setCol(sp.col, i, sparkCol, 1.6 * (1 - p.life) * (1 - p.life));
         }
         sp.geo.attributes.position.needsUpdate = true; sp.geo.attributes.color.needsUpdate = true;
+        for (let i = 0; i < NM; i++) {
+          const p = puffs[i]; p.age += dt;
+          if (p.age > 3) { p.age = 0; p.x = (Math.random() - 0.5) * 0.3; p.z = (Math.random() - 0.5) * 0.3; p.y = 2.5 + Math.random() * 2; p.v = 5 + Math.random() * 2; p.s = 0.6 + Math.random() * 0.5; smSeed[i] = Math.random(); }
+          const k = p.age / 3; p.v *= Math.exp(-dt * 0.9); p.y += p.v * dt; p.x += (Math.random() - 0.5) * dt * 0.6; p.z += (Math.random() - 0.5) * dt * 0.6;
+          smPos[i * 3] = p.x; smPos[i * 3 + 1] = p.y; smPos[i * 3 + 2] = p.z;
+          smSize[i] = p.s * (1 + 4 * k); smA[i] = 0.55 * Math.min(1, p.age * 4) * (1 - k) * (1 - k); smHeat[i] = Math.max(0, 1 - p.y / 6) * (0.75 + 0.25 * flick);
+        }
+        ['position', 'aSize', 'aA', 'aHeat', 'aSeed'].forEach(n => { smGeo.attributes[n].needsUpdate = true; });
       });
       const P = D.pins.ramjet;
       pinSets.ramjet = [[anchor(flow, Rr(0.007), L(0.025), Rr(0.006)), P[0]], [anchor(flow, Rr(0.011), L(xt), Rr(0.009)), P[1]], [anchor(flow, Rr(0.004), L(0.16), Rr(0.004)), P[2]], [anchor(body, Rr(0.012), L(XN), Rr(0.011)), P[3]]];
