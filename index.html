@@ -277,6 +277,10 @@
     .deep-body figure.photo { background: #000; }
     .deep-body figure img { width: 100%; max-height: 460px; object-fit: contain; }
     .deep-body figure.photo img { object-fit: cover; }
+    .lab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .lab figure { margin: 0; background: var(--bg-2); border: 1px solid var(--line); }
+    .lab img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .lab figcaption { padding: 8px 10px; font: 400 10.5px/1.4 var(--mono); letter-spacing: .06em; color: var(--muted); }
     .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .gallery figure { background: #eef1f4; }
     .gallery figcaption { padding: 8px 10px; font-size: 12.5px; line-height: 1.45; color: #3c4450; background: #f4f6f8; }
@@ -403,6 +407,7 @@
         <h2 data-flap>Wind tunnel testing</h2>
         <p class="tag reveal" style="text-transform:none;letter-spacing:.02em;font-size:13px;margin-top:12px">Everything I've put in a tunnel. Pick one to go deeper.</p>
         <div class="tiles" id="tunnel-tiles"></div>
+        <div class="lab reveal" id="tunnel-lab"></div>
         <p class="sub tag reveal">More projects</p>
         <div class="tiles" id="more-tiles"></div>
         <button type="button" class="act reveal" style="margin-top:10px" data-deep="more"><span class="l">More from my classes</span><span class="ar" aria-hidden="true">→</span></button>
@@ -528,7 +533,11 @@
         summary: 'I designed a two-stage axial turbine from the mean line up, then rebuilt the second stage in ANSYS CFX to find out why it underperformed. It became a poster for Embry-Riddle\'s Fall 2026 research symposium.',
         specs: [['Stage 1 ψ', '1.9'], ['Stage 2 πt (CFX)', '1.69'], ['N2 LE, hub', '−24° → −35°']],
         tools: ['Excel', 'ANSYS CFX', 'BladeGen', 'TurboGrid', 'CFD-Post'],
-        image: '',
+        image: 'turbine-poster.jpg', imageAlt: 'Research poster: Aerodynamic Redesign of the Second Stage of a Two-Stage Axial Turbine, with blade-loading plots before and after the stator correction and CFX Mach and velocity fields',
+        gallery: [
+          { src: 'turbine-poster-symposium.jpg', alt: 'Manuel presenting the turbine poster at the Embry-Riddle research symposium', caption: 'Presenting the poster at Embry-Riddle\'s research symposium. Faculty mentor: Dr. Luis Ferrer-Vidal Espana-Heredia; supported by ERAU\'s Office of Undergraduate Research (SURF).' },
+          { src: 'turbine-workstation-cfx.jpg', alt: 'Workstation with the Excel mean-line model, a CFX blade-to-blade velocity field and the results spreadsheet', caption: 'The working setup: Excel mean-line model, CFX blade-to-blade velocity field, and the results tables.' }
+        ],
         problem: 'A two-stage turbine taking 170 kg/s at 12,000 RPM. Stage 1 hit a load factor of 1.9 and 70 MW, but stage 2 only reached 1.03, way under the 1.5 target, and in CFD it fell short of the mean line (pressure ratio 2.01, ηtt 0.893).',
         analysis: 'In my Excel mean-line model, with velocity triangles and free-vortex distributions at every station, I tried two fixes for stage 2: a smaller mean radius (negative reaction at the hub) and −220 m/s of exit counter-swirl (passed every check, but pushed the rotor exit transonic, relative Mach 1.32). In CFX I set up a steady four-row, single-passage model (mixing planes, SST). Blade loading showed a leading-edge spike on rotor R2, but the real culprit was upstream: stator N2 had incidence spikes at every span, so I re-angled its leading edge in BladeGen (hub −24° → −35°) and remeshed in TurboGrid.',
         results: 'The incidence spike is gone and nothing separates at any span. Stage 2 now gives a pressure ratio of 1.69 and ηtt = 0.750, so what\'s still holding it back is blade turning and throat area. Next up: recover the loading, then put the cooling flows back in.'
@@ -575,6 +584,7 @@
         summary: 'An overexpanded nozzle in the blow-down supersonic tunnel at three pressure ratios, filmed at 25,000 fps.',
         specs: [['NPR', '1.84 → 2.58'], ['Shock moved', '≈ 0.076 m'], ['ṁ', '0.211 → 0.296 kg/s']],
         tools: ['Schlieren', 'High-speed camera', 'Pressure scanner', 'MATLAB'],
+        gallery: [{ src: 'swt-schlieren-setup.jpg', alt: 'Schlieren setup: two mirrors, the instrumented planar nozzle and a high-speed camera, with the compressed-air tank behind', caption: 'The setup: the planar nozzle with its wall pressure ports between the two schlieren mirrors, the high-speed camera, and the air supply.' }],
         image: 'ae315l-swt-nozzle-wall-pressure.png', imageAlt: 'Wall static pressure along the converging-diverging nozzle for the three runs; the pressure jump from the separation shock moves downstream as the nozzle pressure ratio increases',
         problem: 'See how the separation shock inside an overexpanded converging–diverging nozzle moves and changes as the nozzle pressure ratio goes up.',
         analysis: 'I ran the planar nozzle at three pressures, read 16 wall ports with a pressure scanner, averaged only the steady part of each run with 95% confidence intervals, and compared it with schlieren frames taken at 25,000 fps.',
@@ -646,7 +656,24 @@
         problem: 'Compare a NACA 1408 and a NACA 0008 from −5° to 10° at Re ≈ 3×10⁶.',
         analysis: 'In a team of three we used mfoil, a MATLAB viscous/inviscid panel code. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged.',
         results: 'My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).'
+      },
+      {
+        id: 'fsae', code: 'P-07', group: 'more', status: 'Complete',
+        label: 'Formula SAE · Embry-Riddle · Sep 2024 – Apr 2025', title: 'Formula SAE floor: pressure taps vs. CFD',
+        summary: 'Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.',
+        specs: [['Drag', '−10%'], ['CFD', 'ANSYS Fluent'], ['Data', 'Python']],
+        tools: ['ANSYS Fluent', 'Python', 'Pressure taps'],
+        image: 'fsae-floor-pressure-lines.jpg', photo: true, imageAlt: 'Clear pressure lines taped and labeled on the car\'s carbon floor',
+        gallery: [{ src: 'fsae-pressure-tap-connector.jpg', alt: 'Multi-port connector gathering the floor pressure lines', caption: 'The multi-port connector that gathers the floor pressure lines.' }],
+        problem: 'Make the car more aerodynamically efficient, and check the CFD against the real car instead of trusting it blindly.',
+        analysis: 'I worked on the car\'s aerodynamics in ANSYS Fluent, then installed pressure taps on the car floor, routed and labeled the lines, collected the readings and processed them in Python to compare with the CFD.',
+        results: 'The floor changes cut drag by 10%.'
       }
+    ],
+
+    lab: [
+      { src: 'tunnel-manometer-dashboard.jpg', alt: 'Acrylic wind tunnel test section with a board of water U-tube manometers below it', caption: 'Test section with the water-manometer dashboard.' },
+      { src: 'tunnel-manometers.jpg', alt: 'Close-up of the U-tube manometers reading the test-section taps', caption: 'U-tube manometers reading the wall taps.' }
     ],
 
     research: {
@@ -701,7 +728,7 @@
         'Ran FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads; topology optimization made one part 20% lighter and 5% stiffer.',
         'Documented results and proposed design changes for additive manufacturing constraints that improved printability and cut post-processing.' ],
         tools: ['Altair HyperWorks', 'Abaqus', 'Topology optimization', 'Additive manufacturing'] },
-      { when: 'Sep 2024 – Apr 2025', role: 'Aerodynamics Engineer', org: 'Formula SAE · Embry-Riddle · Daytona Beach, FL', points: [
+      { when: 'Sep 2024 – Apr 2025', role: 'Aerodynamics Engineer', org: 'Formula SAE · Embry-Riddle · Daytona Beach, FL', deep: 'fsae', points: [
         'Optimized the car\'s aerodynamics in ANSYS Fluent.',
         'Installed pressure taps on the car floor, processed the data in Python and validated the CFD against it; the floor changes cut drag by 10%.' ],
         tools: ['ANSYS Fluent', 'Python', 'Pressure taps'] }
@@ -775,6 +802,7 @@
         '<span class="big">' + esc(p.specs[0][1]) + '<small>' + esc(p.specs[0][0]) + '</small></span><h3>' + esc(p.title) + '</h3><p class="sum">' + esc(p.summary) + '</p><span class="go">Explore <i aria-hidden="true">→</i></span></button>';
     }
     $('tunnel-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'tunnel'; }).map(tile).join('');
+    $('tunnel-lab').innerHTML = (D.lab || []).map(function (l) { return '<figure><img src="images/' + l.src + '" alt="' + esc(l.alt) + '" loading="lazy"><figcaption>' + esc(l.caption) + '</figcaption></figure>'; }).join('');
     $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
 
     /* ---------- work experience, numbers, education, contact ---------- */
