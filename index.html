@@ -595,7 +595,7 @@
         summary: 'An overexpanded nozzle in the blow-down supersonic tunnel at three pressure ratios, filmed at 25,000 fps.',
         specs: [['NPR', '1.84 → 2.58'], ['Shock moved', '≈ 0.076 m'], ['ṁ', '0.211 → 0.296 kg/s']],
         tools: ['Schlieren', 'High-speed camera', 'Pressure scanner', 'MATLAB'],
-        gallery: [{ at: 'analysis', photo: true, src: 'swt-schlieren-setup.jpg', alt: 'Schlieren setup: two mirrors, the instrumented planar nozzle and a high-speed camera, with the compressed-air tank behind', caption: 'The setup: the planar nozzle with its wall pressure ports between the two schlieren mirrors, the high-speed camera, and the air supply.' }],
+        gallery: [{ at: 'analysis', photo: true, src: 'swt-schlieren-setup-crop.jpg', alt: 'Schlieren setup: two mirrors, the instrumented planar nozzle and a high-speed camera, with the compressed-air tank behind', caption: 'The setup: the planar nozzle with its wall pressure ports between the two schlieren mirrors, the high-speed camera, and the air supply.' }],
         imageAt: 'results', imageCaption: 'Wall static pressure along the nozzle for the three runs; the jump from the separation shock moves downstream as NPR rises.', image: 'ae315l-swt-nozzle-wall-pressure.png', imageAlt: 'Wall static pressure along the converging-diverging nozzle for the three runs; the pressure jump from the separation shock moves downstream as the nozzle pressure ratio increases',
         problem: 'See how the separation shock inside an overexpanded converging–diverging nozzle moves and changes as the nozzle pressure ratio goes up.',
         analysis: 'I ran the planar nozzle at three pressures, read 16 wall ports with a pressure scanner, averaged only the steady part of each run with 95% confidence intervals, and compared it with schlieren frames taken at 25,000 fps.',
@@ -674,12 +674,12 @@
         id: 'ae307', code: 'P-06', group: 'more', status: 'Complete',
         label: 'AE 307 Incompressible Aerodynamics · Spring 2026', title: 'Cambered vs. symmetric airfoil',
         summary: 'NACA 1408 vs. NACA 0008 with a viscous/inviscid panel code (team of three).',
-        specs: [['α₀, NACA 1408', '−1.10°'], ['Thin-airfoil theory', '−1.15°'], ['Re', '≈ 3×10⁶']],
+        specs: [['α₀, NACA 1408', '−1.10°'], ['Thin-airfoil theory', '−1.04°'], ['Re', '≈ 3×10⁶']],
         tools: ['MATLAB', 'mfoil', 'Panel method'],
         imageAt: 'results', imageCaption: 'Pressure distribution over the NACA 1408 from the panel code.', image: 'ae307-naca1408-pressure-distribution.png', imageAlt: 'Pressure distribution over the NACA 1408 airfoil from the panel code',
         problem: 'Compare a NACA 1408 and a NACA 0008 from −5° to 10° at Re ≈ 3×10⁶.',
         analysis: 'In a team of three we used mfoil, a MATLAB viscous/inviscid panel code. We made lift curves, drag polars and pressure plots, split drag into skin friction and pressure drag, and checked that the solver actually converged.',
-        results: 'My favorite part: our zero-lift angle for the 1408 came out within 0.05° of thin airfoil theory (−1.10° vs. −1.15°).'
+        results: 'My favorite part: our zero-lift angle for the 1408 came out within 0.06° of thin airfoil theory (−1.10° vs. −1.04°).'
       },
       {
         id: 'fsae', code: 'P-07', group: 'more', status: 'Complete',

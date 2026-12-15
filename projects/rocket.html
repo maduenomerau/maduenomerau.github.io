@@ -7,58 +7,84 @@
   <meta name="description" content="Engine parts for the lab's 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.">
   <meta name="author" content="Manuel Madueno Pita">
   <meta name="theme-color" content="#08090C">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2,200 lbf rocket engine | Manuel Madueno Pita">
+  <meta property="og:description" content="Engine parts for the lab's 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.">
+  <meta property="og:url" content="https://maduenomerau.github.io/projects/rocket.html">
+  <meta property="og:image" content="https://maduenomerau.github.io/images/rocket-engine-static-fire.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="project.css">
 </head>
 <body>
+  <a class="skip" href="#s1">Skip to the write-up</a>
   <header class="top">
     <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
     <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <article>
-      <div class="intro">
-        <p class="kicker">P-05 · ERAU Rocket Propulsion Lab · Fall 2024 · Complete</p>
+    <header class="head">
+      <div class="head-t">
+        <p class="kicker"><span>P-05</span>ERAU Rocket Propulsion Lab · Fall 2024<em>Complete</em></p>
         <h1>2,200 lbf rocket engine</h1>
-        <p class="lead">Engine parts for the lab's 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.</p>
-        <dl class="facts">
-          
-          
-          <div><dt>Context</dt><dd>ERAU Rocket Propulsion Lab · Fall 2024</dd></div>
-          <div><dt>Tools</dt><dd>Autodesk Inventor · Design for manufacturing · Design reviews</dd></div>
-        </dl>
-        <dl class="nums"><div><dt>Thrust</dt><dd>2,200 lbf</dd></div><div><dt>CAD</dt><dd>Inventor</dd></div><div><dt>Stage</dt><dd>Static fire</dd></div></dl>
+        <p class="sum">Engine parts for the lab's 2,200 lbf liquid rocket engine, from CAD to static-fire readiness.</p>
       </div>
-      <section>
-        <h2><span>01</span>The problem</h2>
-        <p>The lab's MOE team was building a 2,200 lbf rocket engine from concept all the way to flight-test prep, and every part had to be something we could actually make.</p>
-        
-        <div class="figs n1"><figure class="photo"><img src="../images/rocket-engine-static-fire.jpg" alt="Liquid rocket engine firing horizontally on its test stand during a static fire" loading="lazy"><figcaption>The engine on its test stand during a static fire.</figcaption></figure></div>
-        
+      <aside class="sheet" aria-label="Quick facts">
+        <p class="sheet-h">Spec sheet</p>
+        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">2,200 lbf</p><p class="m-d">liquid rocket engine, taken from CAD to static fire</p></div>
+        <dl>
+          <div><dt>Role</dt><dd>Designed and modeled engine parts in Autodesk Inventor, with tolerances and design for manufacturing, and revised them through design reviews.</dd></div>
+          <div><dt>Tools</dt><dd><ul class="chips"><li>Autodesk Inventor</li><li>Design for manufacturing</li><li>Design reviews</li></ul></dd></div>
+          <div><dt>Team</dt><dd>MOE team · ERAU Rocket Propulsion Lab</dd></div>
+        </dl>
+      </aside>
+    </header>
+    <div class="hero"><figure class="photo hero-fig"><img src="../images/rocket-engine-static-fire.jpg" alt="The engine on its test stand during a static fire." loading="lazy" decoding="async"><figcaption>The engine on its test stand during a static fire.</figcaption></figure></div>
+    <div class="body">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
+      </nav>
+      <article>
+      <section class="sec" id="s1" aria-labelledby="s1-h">
+        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <p class="lede">The lab's MOE team was building a 2,200 lbf liquid rocket engine from concept all the way to flight-test preparation, and every part had to be something we could actually make.</p>
+        <div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Thrust</th><td class="v">2,200 lbf</td><td>Engine requirement</td></tr><tr><th scope="row">Manufacturability</th><td class="v">Every part makeable with the shop's processes</td><td>A part that can't be made doesn't fly</td></tr><tr><th scope="row">Fit</th><td class="v">Tolerances that work in the assembly</td><td>Engine parts have to seal and align</td></tr><tr><th scope="row">Process</th><td class="v">Design reviews before release</td><td>Catch problems on paper, not on the stand</td></tr></tbody></table></div>
       </section>
-      <section>
-        <h2><span>02</span>What I did</h2>
-        <p>My job was designing and modeling engine parts in Autodesk Inventor, so tolerances and design for manufacturing were a big deal. We went through a lot of design reviews and changed parts based on feedback and test data.</p>
-        
-        
-        
+      <section class="sec" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+        <ol class="decide"><li><span class="d-n">01</span><p class="d-t">CAD</p><p class="d-c">Autodesk Inventor</p><p class="d-w">The team's CAD tool for engine parts.</p></li><li><span class="d-n">02</span><p class="d-t">Design for manufacturing</p><p class="d-c">Tolerances and features chosen for how the part is made</p><p class="d-w">Keeps parts buildable and the assembly consistent.</p></li><li><span class="d-n">03</span><p class="d-t">Iteration</p><p class="d-c">Revise after reviews and test data</p><p class="d-w">Each review and each test fed changes back into the parts.</p></li></ol>
       </section>
-      <section>
-        <h2><span>03</span>Results</h2>
-        <p>The engine got to static fire.</p>
-        
-        
-        
+      <section class="sec" id="s3" aria-labelledby="s3-h">
+        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
+        <p>Validation here was the engineering process itself: the parts went through design reviews, were changed based on feedback and test data, and the engine reached static fire.</p>
       </section>
-    </article>
+      <section class="sec" id="s4" aria-labelledby="s4-h">
+        <header class="sec-h"><span class="num">04</span><h2 id="s4-h">Fabrication & prototyping</h2></header>
+        <p>From CAD to hardware: the parts were made, assembled and fired on the test stand (photo at the top of this page). A static fire is the real test of whether the parts fit, seal and survive.</p>
+      </section>
+      <section class="sec" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num">05</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+        <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>The engine reached static fire.</li></ul></div><div class="cc short"><p class="cc-h">What fell short</p><ul><li>Parts had to change after reviews and testing; the first version is rarely the one that fires.</li></ul></div><div class="cc next"><p class="cc-h">Next iteration</p><ul><li>Design for manufacturing from the first sketch: tolerances and process decide as much as the geometry.</li></ul></div></div>
+      </section>
+      </article>
+    </div>
     <nav class="pager" aria-label="More projects">
       <a href="t34c.html"><small>← Previous</small>Roll stability of a modified T-34C</a>
-      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>
       <a class="nx" href="ae307.html"><small>Next →</small>Cambered vs. symmetric airfoil</a>
     </nav>
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+  <script>
+    // highlight the section being read in the side index
+    (function () {
+      var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { for (var k in links) links[k].removeAttribute('aria-current'); links[e.target.id].setAttribute('aria-current', 'true'); } }); }, { rootMargin: '-35% 0px -60% 0px' });
+      document.querySelectorAll('.sec').forEach(function (s) { io.observe(s); });
+    })();
+  </script>
 </body>
 </html>

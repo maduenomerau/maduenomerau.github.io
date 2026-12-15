@@ -7,58 +7,85 @@
   <meta name="description" content="Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.">
   <meta name="author" content="Manuel Madueno Pita">
   <meta name="theme-color" content="#08090C">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Formula SAE floor: pressure taps vs. CFD | Manuel Madueno Pita">
+  <meta property="og:description" content="Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.">
+  <meta property="og:url" content="https://maduenomerau.github.io/projects/fsae.html">
+  <meta property="og:image" content="https://maduenomerau.github.io/images/fsae-pressure-tap-connector.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="project.css">
 </head>
 <body>
+  <a class="skip" href="#s1">Skip to the write-up</a>
   <header class="top">
     <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
     <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <article>
-      <div class="intro">
-        <p class="kicker">P-07 · Formula SAE · Embry-Riddle · Sep 2024 – Apr 2025 · Complete</p>
+    <header class="head">
+      <div class="head-t">
+        <p class="kicker"><span>P-07</span>Formula SAE · Embry-Riddle · Sep 2024 – Apr 2025<em>Complete</em></p>
         <h1>Formula SAE floor: pressure taps vs. CFD</h1>
-        <p class="lead">Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.</p>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Aerodynamics engineer</dd></div>
-          <div><dt>Team</dt><dd>Formula SAE team</dd></div>
-          <div><dt>Context</dt><dd>Formula SAE · Embry-Riddle · Sep 2024 – Apr 2025</dd></div>
-          <div><dt>Tools</dt><dd>ANSYS Fluent · Python · Pressure taps</dd></div>
-        </dl>
-        <dl class="nums"><div><dt>Drag</dt><dd>−10%</dd></div><div><dt>CFD</dt><dd>ANSYS Fluent</dd></div><div><dt>Data</dt><dd>Python</dd></div></dl>
+        <p class="sum">Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.</p>
       </div>
-      <section>
-        <h2><span>01</span>The goal</h2>
-        <p>Make the car more aerodynamically efficient, and check the CFD against the real car instead of trusting it blindly.</p>
-        
-        
-        
+      <aside class="sheet" aria-label="Quick facts">
+        <p class="sheet-h">Spec sheet</p>
+        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">−10 %</p><p class="m-d">drag from the floor changes</p></div>
+        <dl>
+          <div><dt>Role</dt><dd>Aerodynamics engineer: CFD of the car in ANSYS Fluent, pressure taps on the floor, Python data processing and the CFD validation.</dd></div>
+          <div><dt>Tools</dt><dd><ul class="chips"><li>ANSYS Fluent</li><li>Python</li><li>Pressure taps</li></ul></dd></div>
+          <div><dt>Team</dt><dd>Formula SAE team · Embry-Riddle</dd></div>
+        </dl>
+      </aside>
+    </header>
+    <div class="hero"><figure class="photo hero-fig"><img src="../images/fsae-pressure-tap-connector.jpg" alt="The multi-port connector that gathers the floor pressure lines." loading="lazy" decoding="async"><figcaption>The multi-port connector that gathers the floor pressure lines.</figcaption></figure></div>
+    <div class="body">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
+      </nav>
+      <article>
+      <section class="sec" id="s1" aria-labelledby="s1-h">
+        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <p class="lede">Make the car more aerodynamically efficient, and check the CFD against the real car instead of trusting it blindly.</p>
+        <div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Drag</th><td class="v">Lower, without giving up the floor's job</td><td>Drag costs straight-line speed and energy</td></tr><tr><th scope="row">CFD</th><td class="v">Validated on the real car</td><td>An unvalidated simulation is a guess</td></tr><tr><th scope="row">Data</th><td class="v">Processed the same way every time</td><td>Comparable runs, comparable conclusions</td></tr></tbody></table></div>
       </section>
-      <section>
-        <h2><span>02</span>CFD and floor instrumentation</h2>
-        <p>I worked on the car's aerodynamics in ANSYS Fluent. To check the simulations, I installed pressure taps on the car floor, routed and labeled the lines to a multi-port connector, collected the readings and processed them in Python to compare with the CFD.</p>
-        
-        <div class="figs n2"><figure class="photo tall"><img src="../images/fsae-floor-pressure-lines.jpg" alt="Pressure lines routed and labeled on the car's carbon floor." loading="lazy"><figcaption>Pressure lines routed and labeled on the car's carbon floor.</figcaption></figure><figure class="photo"><img src="../images/fsae-pressure-tap-connector.jpg" alt="The multi-port connector that gathers the floor lines." loading="lazy"><figcaption>The multi-port connector that gathers the floor lines.</figcaption></figure></div>
-        
+      <section class="sec" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+        <ol class="decide"><li><span class="d-n">01</span><p class="d-t">Simulation</p><p class="d-c">ANSYS Fluent</p><p class="d-w">Full-car aerodynamics before changing any part.</p></li><li><span class="d-n">02</span><p class="d-t">Validation</p><p class="d-c">Pressure taps on the floor</p><p class="d-w">The floor works in ground effect, which is exactly where CFD is hardest to trust.</p></li><li><span class="d-n">03</span><p class="d-t">Processing</p><p class="d-c">Python</p><p class="d-w">Readings reduced and compared with the CFD the same way for every run.</p></li></ol>
       </section>
-      <section>
-        <h2><span>03</span>Result</h2>
-        <p>The floor changes cut drag by 10 %.</p>
-        
-        
-        
+      <section class="sec" id="s3" aria-labelledby="s3-h">
+        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
+        <div class="split"><div class="split-t"><p>I worked on the car's aerodynamics in ANSYS Fluent, then compared the CFD with the pressures measured on the real floor.</p><p>The floor changes that came out of it cut drag by 10 %.</p></div><figure class="chart svg"><img src="../images/charts/fsae-drag.svg" alt="Drag before and after the floor changes (before = 100)." loading="lazy" decoding="async"><figcaption>Drag before and after the floor changes (before = 100).</figcaption></figure></div>
+        <aside class="check"><p class="check-h">How I validated it</p><ul><li>Measured floor pressures, processed in Python, compared with the CFD.</li></ul></aside>
       </section>
-    </article>
+      <section class="sec" id="s4" aria-labelledby="s4-h">
+        <header class="sec-h"><span class="num">04</span><h2 id="s4-h">Fabrication & prototyping</h2></header>
+        <div class="split flip"><div class="split-t"><p>To measure the floor I installed pressure taps on the car floor, routed and labeled every line along the carbon surface, and brought them together at a multi-port connector so the readings could be collected in one place.</p><p>Labeling every line is what makes the data usable: each reading has to map to one point in the CFD.</p></div><figure class="photo tall"><img src="../images/fsae-floor-pressure-lines.jpg" alt="Pressure lines routed and labeled on the car's carbon floor." loading="lazy" decoding="async"><figcaption>Pressure lines routed and labeled on the car's carbon floor.</figcaption></figure></div>
+      </section>
+      <section class="sec" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num">05</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+        <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>The floor changes cut drag by 10 %.</li><li>The CFD was checked against measured floor pressures.</li></ul></div></div>
+      </section>
+      </article>
+    </div>
     <nav class="pager" aria-label="More projects">
       <a href="ae307.html"><small>← Previous</small>Cambered vs. symmetric airfoil</a>
-      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects →</a>
+      <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>
       <a class="nx" href="turbine.html"><small>Next →</small>Two-stage axial turbine: mean line to CFD</a>
     </nav>
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+  <script>
+    // highlight the section being read in the side index
+    (function () {
+      var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { for (var k in links) links[k].removeAttribute('aria-current'); links[e.target.id].setAttribute('aria-current', 'true'); } }); }, { rootMargin: '-35% 0px -60% 0px' });
+      document.querySelectorAll('.sec').forEach(function (s) { io.observe(s); });
+    })();
+  </script>
 </body>
 </html>

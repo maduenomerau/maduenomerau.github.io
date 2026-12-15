@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="380" fill="#0B0D12"/>
+<text x="70" y="30" fill="#F4F6F8" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600">Topology-optimized part vs. the original</text>
+<text x="70" y="50" fill="#8A94A3">Original = 100</text>
+<line x1="70" y1="324.0" x2="730" y2="324.0" stroke="#fff" stroke-opacity=".35"/>
+<rect x="111.2" y="108.0" width="82.5" height="216.0" fill="#5B6472"/>
+<text x="152.5" y="100.0" fill="#F4F6F8" text-anchor="middle" font-size="13">100</text>
+<text x="152.5" y="358" fill="#8A94A3" text-anchor="middle">Mass, original</text>
+<rect x="276.2" y="151.2" width="82.5" height="172.8" fill="#7FE3FF"/>
+<text x="317.5" y="143.2" fill="#F4F6F8" text-anchor="middle" font-size="13">80</text>
+<text x="317.5" y="358" fill="#8A94A3" text-anchor="middle">Mass, optimized</text>
+<rect x="441.2" y="108.0" width="82.5" height="216.0" fill="#5B6472"/>
+<text x="482.5" y="100.0" fill="#F4F6F8" text-anchor="middle" font-size="13">100</text>
+<text x="482.5" y="358" fill="#8A94A3" text-anchor="middle">Stiffness, original</text>
+<rect x="606.2" y="97.2" width="82.5" height="226.8" fill="#3FA9F5"/>
+<text x="647.5" y="89.2" fill="#F4F6F8" text-anchor="middle" font-size="13">105</text>
+<text x="647.5" y="358" fill="#8A94A3" text-anchor="middle">Stiffness, optimized</text>
+</svg>

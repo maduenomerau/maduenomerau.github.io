@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="380" fill="#0B0D12"/>
+<text x="70" y="30" fill="#F4F6F8" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600">Clβ: hand calculation vs. DATCOM (α = 2°)</text>
+<text x="70" y="50" fill="#8A94A3">Negative = stable in roll</text>
+<line x1="70" y1="94.6" x2="730" y2="94.6" stroke="#fff" stroke-opacity=".35"/>
+<rect x="125.0" y="94.6" width="110.0" height="100.6" fill="#5B6472"/>
+<text x="180.0" y="213.2" fill="#F4F6F8" text-anchor="middle" font-size="13">-0.111 /rad</text>
+<text x="180.0" y="358" fill="#8A94A3" text-anchor="middle">Hand, first pass</text>
+<rect x="345.0" y="94.6" width="110.0" height="204.8" fill="#7FE3FF"/>
+<text x="400.0" y="317.4" fill="#F4F6F8" text-anchor="middle" font-size="13">-0.226 /rad</text>
+<text x="400.0" y="358" fill="#8A94A3" text-anchor="middle">Hand, with wing-body term</text>
+<rect x="565.0" y="94.6" width="110.0" height="182.2" fill="#FF8A4C"/>
+<text x="620.0" y="294.8" fill="#F4F6F8" text-anchor="middle" font-size="13">-0.201 /rad</text>
+<text x="620.0" y="358" fill="#8A94A3" text-anchor="middle">DATCOM</text>
+</svg>

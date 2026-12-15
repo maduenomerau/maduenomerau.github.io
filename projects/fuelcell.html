@@ -7,66 +7,86 @@
   <meta name="description" content="Structural Design &amp; Analysis Engineering Intern on MTU's additive manufacturing team in Munich: six months designing and analyzing 3D-printed jet engine components, including parts for a hydrogen fuel cell system.">
   <meta name="author" content="Manuel Madueno Pita">
   <meta name="theme-color" content="#08090C">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Six months at MTU Aero Engines | Manuel Madueno Pita">
+  <meta property="og:description" content="Structural Design &amp; Analysis Engineering Intern on MTU's additive manufacturing team in Munich: six months designing and analyzing 3D-printed jet engine components, including parts for a hydrogen fuel cell system.">
+  <meta property="og:url" content="https://maduenomerau.github.io/projects/fuelcell.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="project.css">
 </head>
 <body>
+  <a class="skip" href="#s1">Skip to the write-up</a>
   <header class="top">
     <a class="brand" href="../index.html"><span>MM</span>Manuel Madueno Pita</a>
     <a class="back" href="../index.html#fuelcell"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <article>
-      <div class="intro">
-        <p class="kicker">P-02 · MTU Aero Engines AG · Additive Manufacturing · Munich · Jul–Dec 2025 · Internship</p>
+    <header class="head">
+      <div class="head-t">
+        <p class="kicker"><span>P-02</span>MTU Aero Engines AG · Additive Manufacturing · Munich · Jul–Dec 2025<em>Internship</em></p>
         <h1>Six months at MTU Aero Engines</h1>
-        <p class="lead">Structural Design &amp; Analysis Engineering Intern on MTU's additive manufacturing team in Munich: six months designing and analyzing 3D-printed jet engine components, including parts for a hydrogen fuel cell system.</p>
-        <dl class="facts">
-          <div><dt>Role</dt><dd>Structural Design &amp; Analysis Engineering Intern</dd></div>
-          <div><dt>Team</dt><dd>Additive manufacturing team</dd></div>
-          <div><dt>Context</dt><dd>MTU Aero Engines AG · Additive Manufacturing · Munich · Jul–Dec 2025</dd></div>
-          <div><dt>Tools</dt><dd>Altair HyperWorks · Abaqus · Topology optimization · Additive manufacturing</dd></div>
-        </dl>
-        <dl class="nums"><div><dt>Mass</dt><dd>−20%</dd></div><div><dt>Stiffness</dt><dd>+5%</dd></div><div><dt>Duration</dt><dd>6 months</dd></div></dl>
+        <p class="sum">Structural Design &amp; Analysis Engineering Intern on MTU's additive manufacturing team in Munich: six months designing and analyzing 3D-printed jet engine components, including parts for a hydrogen fuel cell system.</p>
       </div>
-      <section>
-        <h2><span>01</span>The role</h2>
-        <p>Six months in Munich as a structural design and analysis intern on MTU Aero Engines' additive manufacturing team, designing and analyzing 3D-printed jet engine components, including parts for a hydrogen fuel cell system.</p>
-        <p>The parts were for next-generation propulsion, so they had to be light, stiff and printable, and survive thermal and mechanical loads at the same time.</p>
-        
-        
-        
+      <aside class="sheet" aria-label="Quick facts">
+        <p class="sheet-h">Spec sheet</p>
+        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">−20 % / +5 %</p><p class="m-d">mass and stiffness of one part after topology optimization, against the original design</p></div>
+        <dl>
+          <div><dt>Role</dt><dd>Structural design and analysis intern: FEA, topology optimization and design-for-additive-manufacturing changes on 3D-printed engine parts.</dd></div>
+          <div><dt>Tools</dt><dd><ul class="chips"><li>Altair HyperWorks</li><li>Abaqus</li><li>Topology optimization</li><li>Additive manufacturing</li></ul></dd></div>
+          <div><dt>Team</dt><dd>Additive manufacturing team · MTU Aero Engines AG, Munich</dd></div>
+        </dl>
+      </aside>
+    </header>
+    
+    <div class="body">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
+      </nav>
+      <article>
+      <section class="sec" id="s1" aria-labelledby="s1-h">
+        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <p class="lede">Six months, July to December 2025, on MTU Aero Engines' additive manufacturing team in Munich, designing and analyzing 3D-printed jet engine components, including parts for a hydrogen fuel cell system.</p>
+        <div class="split"><div class="split-t"><p>These were parts for next-generation propulsion, so every one had to do three things at once: carry thermal and mechanical loads together, weigh as little as possible, and still be printable without a lot of support removal and post-processing.</p><p>The specific parts, load values and materials belong to MTU, so this page describes the work and the outcome, not the hardware.</p></div><figure class="photo"><img src="../images/mtu-ffc-scene-render.jpg" alt="From the 3D scene on my portfolio: a fuel cell powertrain in an under-wing pod, the way MTU's Flying Fuel Cell concept places it, on a generic airframe, next to a casing lever modeled on my 3D-printed replica. An illustration, not MTU's design." loading="lazy" decoding="async"><figcaption>From the 3D scene on my portfolio: a fuel cell powertrain in an under-wing pod, the way MTU's Flying Fuel Cell concept places it, on a generic airframe, next to a casing lever modeled on my 3D-printed replica. An illustration, not MTU's design.</figcaption></figure></div>
+        <div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Loads</th><td class="v">Thermal and mechanical, combined</td><td>Engine parts see both at the same time</td></tr><tr><th scope="row">Mass</th><td class="v">As low as possible</td><td>Flight hardware: every gram costs fuel</td></tr><tr><th scope="row">Stiffness</th><td class="v">Kept or improved</td><td>Losing stiffness to save mass is not a win</td></tr><tr><th scope="row">Manufacturing</th><td class="v">Printable with little post-processing</td><td>Support removal and machining drive cost and lead time</td></tr></tbody></table></div>
       </section>
-      <section>
-        <h2><span>02</span>What I did</h2>
-        <p>I modeled and validated the components with FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads, then used topology optimization to take material out wherever it wasn't carrying load. The organic shapes that come out of that only make sense because they are 3D printed.</p>
-        
-        
-        
+      <section class="sec" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+        <ol class="decide"><li><span class="d-n">01</span><p class="d-t">Analysis</p><p class="d-c">FEA in Altair HyperWorks and Abaqus</p><p class="d-w">Both thermal and mechanical load cases on the same model.</p></li><li><span class="d-n">02</span><p class="d-t">Shape</p><p class="d-c">Topology optimization</p><p class="d-w">Takes material out wherever it is not carrying load. The organic shapes that come out only make sense because the part is printed.</p></li><li><span class="d-n">03</span><p class="d-t">Manufacturing</p><p class="d-c">Design for additive constraints</p><p class="d-w">An optimized shape is useless if it can't be printed; I proposed design changes that improved printability and cut post-processing.</p></li></ol>
       </section>
-      <section>
-        <h2><span>03</span>Impact</h2>
-        <p>One part came out 20 % lighter and 5 % stiffer. I documented the results and proposed design changes, tailored to additive manufacturing constraints, that made the parts easier to print and cut post-processing.</p>
-        
-        
-        
+      <section class="sec" id="s3" aria-labelledby="s3-h">
+        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
+        <div class="split flip"><div class="split-t"><p>I modeled and validated the components with FEA under thermal and mechanical loads, then let the topology optimization remove material that carried no load, and compared the result with the original part.</p><p>One part came out 20 % lighter and 5 % stiffer at the same time: usually you trade one for the other.</p></div><figure class="chart svg"><img src="../images/charts/mtu-mass-stiffness.svg" alt="Topology-optimized part against the original (original = 100)." loading="lazy" decoding="async"><figcaption>Topology-optimized part against the original (original = 100).</figcaption></figure></div>
+        <aside class="check"><p class="check-h">How it was checked</p><ul><li>The optimized part was compared with the original design on both mass and stiffness, not on mass alone.</li><li>Load cases, boundary conditions and material data are MTU's and are not published here.</li></ul></aside>
+        <dl class="stats"><div><dd>−20 %</dd><dt>Mass</dt></div><div><dd>+5 %</dd><dt>Stiffness</dt></div><div><dd>6 months</dd><dt>Munich, Jul–Dec 2025</dt></div></dl>
       </section>
-      <section>
-        <h2><span>04</span>On this site</h2>
-        <p>The 3D scene shows the fuel cell system in an under-wing pod, the way MTU's Flying Fuel Cell concept places it, on a generic ATR 72-sized airframe, next to a casing lever modeled on my 3D-printed replica. It is an illustration, not MTU's design.</p>
-        
-        
-        
+      <section class="sec" id="s4" aria-labelledby="s4-h">
+        <header class="sec-h"><span class="num">04</span><h2 id="s4-h">Fabrication & prototyping</h2></header>
+        <p>Every result went with a proposal for the team: design changes, tailored to additive manufacturing constraints, that made the parts easier to print and reduced post-processing. I documented the analysis behind each change so it could be reviewed and reused.</p>
       </section>
-    </article>
+      <section class="sec" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num">05</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+        <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>A part that is lighter and stiffer at the same time, from topology optimization.</li><li>Design changes that improved printability and cut post-processing.</li></ul></div><div class="cc short"><p class="cc-h">What I can't show</p><ul><li>The parts, loads and materials are MTU property, so there are no part images or numbers beyond the mass and stiffness change.</li></ul></div><div class="cc next"><p class="cc-h">What I took from it</p><ul><li>Design for the process from the first sketch: printability changes the shape as much as the loads do.</li><li>Thermal and mechanical loads have to be checked together, never one at a time.</li></ul></div></div>
+      </section>
+      </article>
+    </div>
     <nav class="pager" aria-label="More projects">
       <a href="turbine.html"><small>← Previous</small>Two-stage axial turbine: mean line to CFD</a>
-      <a class="mid" href="../index.html#fuelcell"><small>3D scene</small>See it in 3D →</a>
+      <a class="mid" href="../index.html#fuelcell"><small>3D scene</small>See it in 3D</a>
       <a class="nx" href="ramjet.html"><small>Next →</small>Hydrogen ramjet at Mach 3.5</a>
     </nav>
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
+  <script>
+    // highlight the section being read in the side index
+    (function () {
+      var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { for (var k in links) links[k].removeAttribute('aria-current'); links[e.target.id].setAttribute('aria-current', 'true'); } }); }, { rootMargin: '-35% 0px -60% 0px' });
+      document.querySelectorAll('.sec').forEach(function (s) { io.observe(s); });
+    })();
+  </script>
 </body>
 </html>
