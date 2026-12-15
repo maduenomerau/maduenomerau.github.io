@@ -919,8 +919,8 @@
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
     scene.add(new THREE.HemisphereLight(0xc8d6ee, 0x05070c, 0.4));
-    const key = new THREE.DirectionalLight(0xeef3ff, 1.85); key.position.set(30, 40, 30); scene.add(key);
-    const rimA = new THREE.DirectionalLight(0xcfe0ff, 1.9); rimA.position.set(-30, 18, -8); scene.add(rimA);   // moonlight, from the moon's side of the sky
+    const key = new THREE.DirectionalLight(0xeef3ff, 1.5); key.position.set(30, 40, 30); scene.add(key);
+    const rimA = new THREE.DirectionalLight(0xcfe0ff, 1.5); rimA.position.set(-30, 18, -8); scene.add(rimA);   // moonlight, from the moon's side of the sky
     const rimB = new THREE.DirectionalLight(COL.accent2, 1.0); rimB.position.set(30, -10, -20); scene.add(rimB);
     const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.03, 400);
     // soft shadows from the key light (it follows the camera's target, see the render loop)
@@ -930,7 +930,7 @@
       Object.assign(key.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 140 });
       key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03; scene.add(key.target);
     }
-    // bloom for lights, flames and glows (skipped on low-power devices)
+    // bloom for lights, flames and glows only: the threshold sits above the lit paint (skipped on low-power devices)
     let composer = null;
     if (!lowPower) {
       try {
@@ -939,7 +939,7 @@
           import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
         composer = new EffectComposer(renderer);
         composer.addPass(new RenderPass(scene, camera));
-        composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.4, 0.97));
+        composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.4, 1.6));
         composer.addPass(new OutputPass());
       } catch (e) { composer = null; }
     }
@@ -948,9 +948,9 @@
     /* ---------------- materials + helpers ---------------- */
     const std = (color, metalness, roughness, extra) => Object.assign(new THREE.MeshStandardMaterial({ color, metalness, roughness }), extra || {});
     // glossy aircraft paint: clear coat over a slightly metallic base
-    const phys = (color, extra) => Object.assign(new THREE.MeshPhysicalMaterial({ color, metalness: 0.15, roughness: 0.42, clearcoat: 0.8, clearcoatRoughness: 0.1, envMapIntensity: 0.7 }), extra || {});
+    const phys = (color, extra) => Object.assign(new THREE.MeshPhysicalMaterial({ color, metalness: 0.15, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.12, envMapIntensity: 0.45 }), extra || {});
     const M = {
-      paint: phys(0xf3f5f8, { side: THREE.DoubleSide }), skin: phys(0xffffff), tail: phys(0x16243a, { side: THREE.DoubleSide }), titanium: std(0xc9d1d9, 0.95, 0.22), graphite: std(0x2a2f38, 0.8, 0.35),
+      paint: phys(0xf3f5f8, { side: THREE.DoubleSide }), skin: phys(0xffffff), tail: phys(0x16243a, { side: THREE.DoubleSide }), titanium: std(0xb4bcc5, 0.95, 0.26, { envMapIntensity: 0.6 }), graphite: std(0x2a2f38, 0.8, 0.35),
       dark: std(0x14171d, 0.75, 0.45), glass: std(0x0b1220, 0.9, 0.06), printed: std(0x3a3f48, 0.35, 0.55),
       copper: std(0xb87333, 0.95, 0.28), plate: std(0x1c2230, 0.6, 0.4, { emissive: new THREE.Color(0x0e3340), emissiveIntensity: 0.6 }),
       ghost: std(0x9fb3c8, 0.5, 0.3, { transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }),
@@ -1073,7 +1073,27 @@
       }
       g.strokeStyle = 'rgba(70, 80, 95, .7)'; g.lineWidth = 3;
       for (const u of [0.966, 0.534]) for (const v of rows.doors) g.strokeRect(X(u) - S * 0.012, Y(v + 0.012), S * 0.024, S * 0.024);
-      if (rows.mask) { g.fillStyle = '#0a0f17'; g.beginPath(); g.ellipse(X(0.75), Y(rows.mask), X(0.2), S * 0.016, 0, 0, Math.PI * 2); g.fill(); }
+      if (rows.mask) {
+        // A350 cockpit: the black "raccoon mask" around two windshields and two side windows a side,
+        // tapering aft into a point. Drawn in (d, v): d = angle from the crown (u - 0.75), v along the nose.
+        const P = (d, v) => [X(0.75 + d), Y(v)];
+        const poly = (pts, sgn) => { g.beginPath(); pts.forEach(([d, v], i) => { const [x, y] = P(sgn * d, v); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); };
+        const mask = [[0, 0.9395], [0.06, 0.9385], [0.12, 0.934], [0.17, 0.927], [0.205, 0.917], [0.228, 0.9035], [0.236, 0.9065], [0.232, 0.919], [0.218, 0.935], [0.19, 0.953], [0.14, 0.9645], [0.07, 0.9705], [0, 0.972]];
+        const panes = [
+          [[0.007, 0.9445], [0.084, 0.9418], [0.086, 0.9598], [0.007, 0.9648]],   // windshield
+          [[0.096, 0.9395], [0.152, 0.935], [0.156, 0.9525], [0.099, 0.9578]],    // first side window
+          [[0.164, 0.9315], [0.203, 0.9235], [0.208, 0.9395], [0.168, 0.948]]     // aft side window
+        ];
+        for (const sgn of [1, -1]) {
+          g.fillStyle = '#07090d'; poly(mask, sgn);
+          panes.forEach(pp => {
+            const [x0, y0] = P(sgn * pp[0][0], pp[0][1]), [x1, y1] = P(sgn * pp[2][0], pp[2][1]);
+            const gr = g.createLinearGradient(x0, y0, x1, y1);           // glass: a soft sky reflection across each pane
+            gr.addColorStop(0, '#46607f'); gr.addColorStop(0.5, '#1c2a3c'); gr.addColorStop(1, '#101824');
+            g.fillStyle = gr; poly(pp, sgn);
+          });
+        }
+      }
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tex;
     }
     M.skin.map = skinTexture({ cheat: [0.1, 0.88], win: [0.25, 0.83, 0.0092], doors: [0.865, 0.62, 0.3], mask: 0.93 });
