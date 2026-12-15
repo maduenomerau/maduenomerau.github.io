@@ -24,3 +24,7 @@ The 3D scene needs a local web server (opening the file directly works for the c
 ## Put it online
 
 The site is hosted on GitHub Pages from the `main` branch of this repository.
+
+## Resume
+
+`Manuel_Madueno_Pita_Resume.pdf` is printed from `resume-src/resume.html` (Letter, no margins, Carlito, which has the same metrics as Calibri). `Manuel_Madueno_Resume.pdf` is the same file under the old name, so links already shared keep working.
