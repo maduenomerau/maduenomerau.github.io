@@ -192,7 +192,7 @@
     .sub { margin: 40px 0 0; display: flex; align-items: center; gap: 12px; }
     .sub::before { content: ""; width: 28px; border-top: 1px solid var(--accent); }
 
-    /* flight log + contact */
+    /* work experience + contact */
     .log { margin-top: 30px; padding: 24px 24px 8px 26px; }
     .timeline { border-left: 1px solid var(--line-2); }
     .job { position: relative; padding: 0 0 24px 24px; }
@@ -369,11 +369,11 @@
       </div></div>
     </section>
 
-    <!-- WP 07: FLIGHT LOG + CONTACT -->
+    <!-- WP 06: WORK EXPERIENCE + CONTACT -->
     <section class="section" id="contact" data-wp="5">
       <div class="wrap"><div class="col">
-        <div class="sec-index reveal"><b>06 / 06</b><span class="tag">Work experience &amp; contact</span></div>
-        <h2 data-flap>Flight log</h2>
+        <div class="sec-index reveal"><b>06 / 06</b><span class="tag">Experience · education · contact</span></div>
+        <h2 data-flap>Work experience</h2>
         <div class="log panel reveal"><div class="timeline" id="timeline" aria-label="Work experience"></div></div>
         <div class="nums reveal" id="nums" aria-label="Some numbers I'm proud of"></div>
         <div class="edu panel reveal" id="edu"></div>
@@ -435,7 +435,7 @@
     contactText: 'I graduate in December 2027. Available for Summer 2027 internships and full-time from January 2028, anywhere in aerospace engineering. Based in Daytona Beach, FL.',
 
     /* Waypoint names (telemetry bar, menu, nav) */
-    waypoints: ['Departure', 'Turbine', 'Fuel cell', 'Ramjet', 'Wind tunnel', 'Contact'],
+    waypoints: ['Departure', 'Turbine', 'Fuel cell', 'Ramjet', 'Wind tunnel', 'Experience'],
 
     /* The four 3D scene cards. deep = which project opens on "Explore". */
     scenes: {
@@ -722,7 +722,7 @@
     $('tunnel-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'tunnel'; }).map(tile).join('');
     $('more-tiles').innerHTML = D.projects.filter(function (p) { return p.group === 'more'; }).map(tile).join('');
 
-    /* ---------- flight log, numbers, education, contact ---------- */
+    /* ---------- work experience, numbers, education, contact ---------- */
     $('timeline').innerHTML = D.experience.map(function (j) {
       var link = j.deep === 'research' ? '<button type="button" class="sbtn" data-deep="research">The research ›</button>'
         : j.deep ? '<button type="button" class="sbtn" data-deep="project" data-id="' + j.deep + '">See the project ›</button>' : '';
@@ -774,7 +774,7 @@
       if (kind === 'research') return showDeep(R.tag, R.title,
         '<div style="font:500 clamp(22px,3vw,34px)/1.3 var(--mono);color:var(--accent)">' + esc(R.eq) + '</div><p class="tag" style="text-transform:none;letter-spacing:.02em">' + esc(R.note) + '</p>' +
         '<p class="sum">' + esc(R.text) + '</p>' + list(['ANSYS Fluent', 'Reacting flow', 'Heat transfer', 'Scramjet', 'RDE']));
-      if (kind === 'experience') return showDeep('Experience · education', 'Flight log',
+      if (kind === 'experience') return showDeep('Experience · education', 'Work experience',
         '<p class="sum">' + esc(D.mission) + '</p>' +
         D.experience.map(function (j) { return '<div><h4>' + esc(j.when) + '</h4><h3 style="font-size:20px">' + esc(j.role) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin:2px 0 8px">' + esc(j.org) + '</div><ul style="margin:0;padding-left:18px;display:grid;gap:4px">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
         '<div><h4>Education</h4><p>' + esc(E.school) + ' · ' + esc(E.degree) + ' · GPA ' + esc(E.gpa) + ' / 4.0 · ' + esc(E.tags.join(', ')) + '</p></div>' +
