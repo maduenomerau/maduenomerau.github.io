@@ -110,7 +110,9 @@
     .menu h4 { margin: 22px 0 6px; }
     .menu a { display: flex; align-items: baseline; gap: 12px; padding: 3px 0; color: var(--bg); text-decoration: none; transition: transform .3s, color .2s; }
     .menu .big { font: 700 clamp(21px, 2.6vw, 26px)/1.15 var(--sans); letter-spacing: -.02em; }
-    .menu .small { font: 600 16px/1.3 var(--sans); padding: 8px 0; border-top: 1px solid rgba(8, 9, 12, .1); }
+    .menu .small { font: 600 18px/1.3 var(--sans); padding: 13px 0; border-top: 1px solid rgba(8, 9, 12, .1); }
+    .menu .small span { display: block; font: 400 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #5B6472; margin-top: 3px; }
+    .tile.flag { border-color: var(--accent); }
     .menu a em { font: 400 10px/1 var(--mono); font-style: normal; letter-spacing: .12em; color: #5B6472; min-width: 34px; }
     .menu a:hover { color: #0B6FB8; transform: translateX(6px); }
     .menu-foot { margin-top: auto; padding-top: 22px; }
@@ -165,6 +167,7 @@
     .scene-sec { position: relative; min-height: 125vh; display: flex; align-items: flex-end; padding-block: 120px 70px; }   /* card at the bottom, model centered above */
     .scene-sec > .wrap { width: 100%; }
     .scene-card { padding: 24px 26px; max-width: 460px; }
+    .scene-card:focus:not(:focus-visible) { outline: none; }
     .scene-card .lead { color: color-mix(in srgb, var(--text) 82%, var(--muted)); margin: 12px 0 0; font-size: 16.5px; }
     .scene-card .note { margin-top: 12px; text-transform: none; letter-spacing: .02em; }
     .specs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 18px 0 0; }
@@ -319,8 +322,6 @@
 
   <aside class="menu" id="menu" aria-label="Menu" hidden>
     <div class="menu-top"><span class="tag">Menu</span><button type="button" class="menu-close" id="menu-close" aria-label="Close menu">✕</button></div>
-    <h4 class="tag">Flight path</h4>
-    <div id="menu-sections"></div>
     <h4 class="tag">Key projects</h4>
     <div id="menu-projects"></div>
     <div class="menu-foot"><span class="tag" id="menu-foot"></span></div>
@@ -793,12 +794,12 @@
     var sections = Array.prototype.slice.call(document.querySelectorAll('[data-wp]'));
     var W = D.waypoints;
     $('nav').innerHTML = sections.map(function (s, i) { return i ? '<a href="#' + s.id + '"><span>0' + (i + 1) + '</span>' + W[i] + '</a>' : ''; }).join('');
-    $('menu-sections').innerHTML = sections.map(function (s, i) { return '<a class="big" href="#' + s.id + '"><em>0' + (i + 1) + '</em>' + W[i] + '</a>'; }).join('');
-    // Key projects: the 3D ones fly to their scene, the rest open their details
+    // Key projects: each one lands where its 3D view and text card are on screen together
     $('menu-projects').innerHTML = D.projects.filter(function (p) { return p.featured; }).map(function (p) {
-      var inner = '<em>' + esc(p.code) + '</em>' + esc(p.title);
-      return p.featured.charAt(0) === '#' ? '<a class="small" href="' + p.featured + '">' + inner + '</a>'
-        : '<a class="small" href="#windtunnel" data-deep="project" data-id="' + p.id + '">' + inner + '</a>';
+      var scene = p.featured.charAt(0) === '#', where = scene ? '3D scene' : p.group === 'tunnel' ? 'Wind tunnel' : 'Project';
+      var inner = '<em>' + esc(p.code) + '</em><div>' + esc(p.title) + '<span>' + where + '</span></div>';
+      return scene ? '<a class="small" href="' + p.featured + '">' + inner + '</a>'
+        : '<a class="small" href="#windtunnel" data-tile="' + p.id + '">' + inner + '</a>';
     }).join('');
     $('menu-foot').textContent = D.location + ' · ' + D.email;
     var menu = $('menu'), menuBtn = $('menu-btn');
@@ -812,7 +813,44 @@
     menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
     $('menu-close').addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-    menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; setMenu(false); if (a.hasAttribute('data-deep')) e.preventDefault(); });
+    menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; setMenu(false); });
+
+    /* ---------- landing on a scene: camera on its close-up, text card fully on screen ----------
+       The 3D camera holds a scene's close-up from 15% of a viewport above the section top until 35% of
+       the way to the next section; the card sits at the bottom of a 125vh section. Scroll to the point
+       in that window where the whole card is visible. */
+    function sceneY(sec) {
+      var i = sections.indexOf(sec), top = sec.getBoundingClientRect().top + window.scrollY, H = window.innerHeight;
+      var next = sections[i + 1] ? sections[i + 1].getBoundingClientRect().top + window.scrollY : top + sec.offsetHeight;
+      var lo = top - H * 0.15, hi = lo + 0.33 * (next - top);
+      var card = sec.querySelector('.scene-card'), hud = 40;
+      var want = card ? card.getBoundingClientRect().bottom + window.scrollY - (H - hud - 18) : top - 60;
+      return Math.max(lo + 4, Math.min(hi, want));
+    }
+    function goTo(y, focusEl) {
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+    }
+    document.querySelectorAll('.scene-card').forEach(function (c) { c.setAttribute('tabindex', '-1'); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      var tileId = a.getAttribute('data-tile');
+      if (tileId) {                                                    // wind tunnel tests and other projects: their tile, flagged
+        var tile = document.querySelector('.tile[data-id="' + tileId + '"]');
+        if (!tile) return;
+        e.preventDefault();
+        var r = tile.getBoundingClientRect();
+        goTo(r.top + window.scrollY - (window.innerHeight - r.height) / 2, tile);
+        tile.classList.add('flag'); setTimeout(function () { tile.classList.remove('flag'); }, 2400);
+        return;
+      }
+      var sec = document.getElementById(a.getAttribute('href').slice(1));
+      if (!sec || !sec.classList.contains('scene-sec')) return;       // other anchors keep the browser's default
+      e.preventDefault();
+      goTo(sceneY(sec), sec.querySelector('.scene-card'));
+      if (history.replaceState) history.replaceState(null, '', '#' + sec.id);
+    });
 
     /* ---------- header, telemetry, waypoints ---------- */
     var header = $('header'), bar = $('tel-bar'), pct = $('tel-pct');
