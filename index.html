@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manuel Madueno | Aerospace Engineering</title>
-  <meta name="description" content="I'm Manuel Madueno, an aerospace engineering senior at Embry-Riddle. Two-stage turbine design, hydrogen fuel cell parts at MTU Aero Engines, a Mach 3.5 hydrogen ramjet, and wind tunnel testing.">
-  <meta name="author" content="Manuel Madueno">
+  <title>Manuel Madueno Pita | Aerospace Engineering</title>
+  <meta name="description" content="I'm Manuel Madueno Pita, an aerospace engineering senior at Embry-Riddle. Two-stage turbine design, hydrogen fuel cell parts at MTU Aero Engines, a Mach 3.5 hydrogen ramjet, and wind tunnel testing.">
+  <meta name="author" content="Manuel Madueno Pita">
   <meta name="theme-color" content="#08090C">
-  <meta property="og:title" content="Manuel Madueno | Aerospace Engineering">
+  <meta property="og:title" content="Manuel Madueno Pita | Aerospace Engineering">
   <meta property="og:description" content="Aerospace engineering senior at Embry-Riddle. Propulsion, aerodynamics, CFD, FEA and wind tunnel testing.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/headshot.jpg">
@@ -165,6 +165,9 @@
     .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px 64px; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(8, 9, 12, .92) 0%, rgba(8, 9, 12, .5) 30%, transparent 52%); }
     .hero h1 { font-size: clamp(40px, 5vw, 76px) !important; }
+    .id-row { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 24px); margin-top: 6px; }
+    .id-row h1 { margin: 0; }
+    .portrait { flex: none; width: clamp(78px, 8.4vw, 126px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line-2); background: var(--bg-2); }
     .hero .tagline { font-size: clamp(17px, 1.7vw, 21px) !important; margin-top: 12px !important; }
     .hero .role { margin-top: 12px !important; }
     .hero .cta { margin-top: 20px; }
@@ -345,7 +348,7 @@
 
   <header class="site-header" id="header">
     <div class="bar">
-      <a class="brand" href="#top"><span class="brand-mark">MM</span>Manuel Madueno</a>
+      <a class="brand" href="#top"><span class="brand-mark">MM</span>Manuel Madueno Pita</a>
       <nav class="nav" id="nav" aria-label="Sections"></nav>
       <div class="bar-r">
         <a class="hdr-link cv" href="Manuel_Madueno_Resume.pdf" target="_blank" rel="noopener">Resume</a>
@@ -368,7 +371,10 @@
     <section class="hero" id="top" data-wp="0">
       <div class="wrap"><div class="col">
         <div class="sec-index"><b>01 / 06</b><span class="tag">Departure</span></div>
-        <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
+        <div class="id-row">
+          <img class="portrait" src="images/headshot-portrait.jpg" width="400" height="500" alt="Portrait of Manuel Madueno Pita" decoding="async">
+          <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
+        </div>
         <p class="role" id="hero-role"></p>
         <p class="avail" id="hero-avail"></p>
         <p class="tagline" id="hero-tagline"></p>
@@ -420,7 +426,7 @@
   </main>
 
   <footer class="wrap site-footer">
-    <span class="tag">© <span id="year">2026</span> Manuel Madueno</span>
+    <span class="tag">© <span id="year">2026</span> Manuel Madueno Pita</span>
     <span class="tag">Rev. Dec 2026</span>
   </footer>
 
@@ -451,8 +457,8 @@
      PORTFOLIO_DATA: everything on the page comes from here.
      ======================================================================= */
   var PORTFOLIO_DATA = {
-    name: ['Manuel', 'Madueno'],
-    role: 'B.S. Aerospace Engineering · Embry-Riddle · Dec 2027 · GPA 3.80',
+    name: ['Manuel', 'Madueno Pita'],
+    role: 'B.S. Aerospace Engineering · Embry-Riddle · Dec 2027 · GPA 3.84',
     tagline: 'I like things that burn, flow and spin.',
     mission: 'I build, simulate and test aerospace hardware: turbine stages in ANSYS CFX, a Mach 3.5 ramjet in Fluent, wind tunnel experiments, and 3D-printed parts from six months at MTU Aero Engines.',
     location: 'Daytona Beach, FL',
@@ -663,7 +669,7 @@
       ['0.05', '°', 'Off from theory on the NACA 1408 zero-lift angle']
     ],
 
-    education: { school: 'Embry-Riddle Aeronautical University', degree: 'B.S. Aerospace Engineering · Aug 2023 – Dec 2027', gpa: '3.80', tags: ['Dean\'s List', 'Student-Athlete'] },
+    education: { school: 'Embry-Riddle Aeronautical University', degree: 'B.S. Aerospace Engineering · Aug 2023 – Dec 2027', gpa: '3.84', tags: ['Dean\'s List', 'Student-Athlete'] },
     languages: 'Spanish, English, German',
     skills: [
       ['CAD & code', 'CATIA V5 · Siemens NX · Autodesk Inventor · MATLAB · Python'],
@@ -991,7 +997,7 @@
     const css = n => getComputedStyle(root).getPropertyValue(n).trim();
     const COL = { bg: new THREE.Color(css('--bg')), text: new THREE.Color(css('--text')), accent: new THREE.Color(css('--accent')), accent2: new THREE.Color(css('--accent-2')), warm: new THREE.Color(css('--warm')) };
     // night sky: the moon sits low over the cloud deck, ahead and to the left of the hero shot
-    const MOON = new THREE.Vector3(-0.99, 0.03, 0.15).normalize();
+    const MOON = new THREE.Vector3(-0.99, 0.03, 0.09).normalize();
     const HAZE = new THREE.Color().setRGB(0.0105, 0.0165, 0.034);       // linear: the sky at the horizon
     renderer.setClearColor(HAZE, 1);
     const scene = new THREE.Scene();

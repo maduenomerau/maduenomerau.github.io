@@ -1,4 +1,4 @@
-# Manuel Madueno: personal website
+# Manuel Madueno Pita: personal website
 
 A single-page site: everything (content, styles and scripts) lives in `index.html`. There's nothing to install or build.
 
