@@ -112,6 +112,9 @@
     .menu a { display: flex; align-items: baseline; gap: 12px; padding: 3px 0; color: var(--bg); text-decoration: none; transition: transform .3s, color .2s; }
     .menu .big { font: 700 clamp(21px, 2.6vw, 26px)/1.15 var(--sans); letter-spacing: -.02em; }
     .menu .small { font: 600 18px/1.3 var(--sans); padding: 13px 0; border-top: 1px solid rgba(8, 9, 12, .1); }
+    .menu h5 { margin: 16px 0 2px; font-size: 10px; }
+    .menu button.small { width: 100%; display: flex; align-items: baseline; gap: 12px; background: none; border: 0; border-top: 1px solid rgba(8, 9, 12, .1); color: var(--bg); text-align: left; cursor: pointer; }
+    .menu button.small:hover { color: #0B6FB8; }
     .menu .small span { display: block; font: 400 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #5B6472; margin-top: 3px; }
     .tile.flag { border-color: var(--accent); }
     .menu a em { font: 400 10px/1 var(--mono); font-style: normal; letter-spacing: .12em; color: #5B6472; min-width: 34px; }
@@ -165,9 +168,7 @@
     .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-block: 120px 64px; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(8, 9, 12, .92) 0%, rgba(8, 9, 12, .5) 30%, transparent 52%); }
     .hero h1 { font-size: clamp(40px, 5vw, 76px) !important; }
-    .id-row { display: flex; align-items: flex-end; gap: clamp(14px, 2vw, 24px); margin-top: 6px; }
-    .id-row h1 { margin: 0; }
-    .portrait { flex: none; width: clamp(78px, 8.4vw, 126px); height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line-2); background: var(--bg-2); }
+    .contact .portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line-2); background: var(--bg-2); }
     .hero .tagline { font-size: clamp(17px, 1.7vw, 21px) !important; margin-top: 12px !important; }
     .hero .role { margin-top: 12px !important; }
     .hero .cta { margin-top: 20px; }
@@ -253,7 +254,8 @@
     .edu { margin-top: 14px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
     .edu .gpa { font: 600 38px/1 var(--sans); letter-spacing: -.03em; }
     .edu .gpa small { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .1em; }
-    .contact { margin-top: 26px; padding: clamp(22px, 4vw, 36px); }
+    .contact { margin-top: 26px; padding: clamp(22px, 4vw, 36px); display: grid; grid-template-columns: clamp(110px, 14vw, 160px) minmax(0, 1fr); gap: clamp(18px, 3vw, 30px); align-items: start; }
+    @media (max-width: 520px) { .contact { grid-template-columns: minmax(0, 1fr); } .contact .portrait { width: 120px; } }
     .contact h3 { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; }
     .contact p { color: color-mix(in srgb, var(--text) 84%, var(--muted)); margin: 10px 0 0; }
     .mail { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
@@ -275,6 +277,10 @@
     .deep-body figure.photo { background: #000; }
     .deep-body figure img { width: 100%; max-height: 460px; object-fit: contain; }
     .deep-body figure.photo img { object-fit: cover; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .gallery figure { background: #eef1f4; }
+    .gallery figcaption { padding: 8px 10px; font-size: 12.5px; line-height: 1.45; color: #3c4450; background: #f4f6f8; }
+    .deep-body figure.inline { margin-top: 10px; max-width: 520px; }
     .deep-body .sum { font-size: 19px; margin: 0; }
     .deep-body h4 { margin: 0 0 6px; font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
     .deep-body p { margin: 0; }
@@ -371,10 +377,7 @@
     <section class="hero" id="top" data-wp="0">
       <div class="wrap"><div class="col">
         <div class="sec-index"><b>01 / 06</b><span class="tag">Departure</span></div>
-        <div class="id-row">
-          <img class="portrait" src="images/headshot-portrait.jpg" width="400" height="500" alt="Portrait of Manuel Madueno Pita" decoding="async">
-          <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
-        </div>
+        <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
         <p class="role" id="hero-role"></p>
         <p class="avail" id="hero-avail"></p>
         <p class="tagline" id="hero-tagline"></p>
@@ -416,10 +419,13 @@
         <div class="edu panel reveal" id="edu"></div>
         <div class="skills panel reveal" id="skills"></div>
         <div class="contact panel reveal">
-          <h3>Let's work together.</h3>
-          <p id="contact-text"></p>
-          <div class="mail"><a id="email" href="#"></a><button type="button" id="copy" class="sbtn">Copy email</button></div>
-          <div class="links" id="links"></div>
+          <img class="portrait" src="images/headshot-portrait.jpg" width="400" height="500" alt="Portrait of Manuel Madueno Pita" loading="lazy" decoding="async">
+          <div>
+            <h3>Let's work together.</h3>
+            <p id="contact-text"></p>
+            <div class="mail"><a id="email" href="#"></a><button type="button" id="copy" class="sbtn">Copy email</button></div>
+            <div class="links" id="links"></div>
+          </div>
         </div>
       </div></div>
     </section>
@@ -444,7 +450,6 @@
     <span class="tel-pct" id="tel-pct">000%</span>
     <span class="tel-cam" id="tel-cam">CAM X +0.00 Y +0.00 Z +0.00</span>
     <span class="sys-controls" role="group" aria-label="3D view controls">
-      <button type="button" data-view="wire" aria-pressed="false">Wireframe</button>
       <button type="button" data-view="pins" aria-pressed="false">Callouts</button>
     </span>
   </div>
@@ -614,6 +619,7 @@
         summary: 'Hand calculations vs. USAF Digital DATCOM for a trainer\'s roll stability, and exactly where the two disagree (team of four).',
         specs: [['Clβ, hand', '−0.111 /rad'], ['Clβ, DATCOM', '−0.201 /rad'], ['Gap after fixes', '13%']],
         tools: ['MATLAB', 'USAF Digital DATCOM', 'Strip theory'],
+        gallery: [{ src: 'ae413-t34c-datcom-3d.jpg', alt: '3D model of the modified T-34C built from the DATCOM input', caption: 'The modified T-34C as our DATCOM input defines it: body stations, NACA 23016 wing with flaps and ailerons, tails. Rendered from the input file.' }],
         image: 'ae413-t34c-roll-stability-breakdown.png', imageAlt: 'Each component\'s contribution to the roll stability derivative, hand calculation vs. DATCOM',
         problem: 'In a team of four we analyzed the stability of a modified Beechcraft T-34C trainer. My part was the roll stability: does the airplane roll back toward level after a gust, and do our MATLAB hand calculations agree with DATCOM?',
         analysis: 'I built Clβ from dihedral, sweep and the fin with strip theory and DATCOM factors, then split DATCOM\'s answer into wing, body and tail pieces to see where the two methods disagreed.',
@@ -652,7 +658,7 @@
     },
 
     more: [
-      ['EGR 101 · Fall 2023', 'Two-stage launch vehicle in CATIA V5 (team of 4): 63 ft long, $8,812 per pound of payload to low Earth orbit'],
+      ['EGR 101 · Fall 2023', 'Two-stage launch vehicle in CATIA V5 (team of 4): 63 ft long, $8,812 per pound of payload to low Earth orbit', 'egr101-launch-vehicle-catia.jpg'],
       ['PS 253 · Spring 2025', 'Measured Planck\'s constant with 10 LEDs (team of 4): h = 6.65×10⁻³⁴ J·s, 0.36% off the accepted value'],
       ['EE 328 · Spring 2026', 'Circuits lab series, from DC to RLC damping: critical R = 4,472 Ω, f₀ = 7,117 Hz'],
       ['COM 219 · Summer 2025', 'Gave a talk on Formula 1 aerodynamics: wings, diffuser, ground effect and DRS'],
@@ -810,6 +816,7 @@
       var i = byId[id], p = D.projects[i], n = D.projects.length, prev = D.projects[(i - 1 + n) % n], next = D.projects[(i + 1) % n];
       showDeep(p.code + ' · ' + p.label + ' · ' + p.status, p.title,
         (p.image ? '<figure class="' + (p.photo ? 'photo' : '') + '"><img src="images/' + p.image + '" alt="' + esc(p.imageAlt || '') + '"></figure>' : '') +
+        (p.gallery ? '<div class="gallery">' + p.gallery.map(function (gi) { return '<figure class="' + (gi.photo ? 'photo' : '') + '"><img src="images/' + gi.src + '" alt="' + esc(gi.alt) + '" loading="lazy"><figcaption>' + esc(gi.caption || '') + '</figcaption></figure>'; }).join('') + '</div>' : '') +
         '<p class="sum">' + esc(p.summary) + '</p>' + specs(p.specs) + list(p.tools) +
         (function () { var h = p.headings || ['Problem', 'Architecture & analysis', 'Validation & results'];
           return '<div><h4>01 · ' + esc(h[0]) + '</h4><p>' + esc(p.problem) + '</p></div>' +
@@ -830,7 +837,7 @@
         D.experience.map(function (j) { return '<div><h4>' + esc(j.when) + '</h4><h3 style="font-size:20px">' + esc(j.role) + '</h3><div class="tag" style="text-transform:none;letter-spacing:.02em;margin:2px 0 8px">' + esc(j.org) + '</div><ul style="margin:0;padding-left:18px;display:grid;gap:4px">' + j.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('') +
         '<div><h4>Education</h4><p>' + esc(E.school) + ' · ' + esc(E.degree) + ' · GPA ' + esc(E.gpa) + ' / 4.0 · ' + esc(E.tags.join(', ')) + '</p></div>' +
         '<div><h4>Skills</h4><dl class="dl">' + D.skills.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl></div><div><h4>How I work</h4><p>' + esc(D.howIWork) + '</p></div>');
-      if (kind === 'more') return showDeep('Smaller projects', 'More from my classes', '<dl class="dl">' + D.more.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>');
+      if (kind === 'more') return showDeep('Smaller projects', 'More from my classes', '<dl class="dl">' + D.more.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + (m[2] ? '<figure class="photo inline"><img src="images/' + m[2] + '" alt="' + esc(m[1]) + '" loading="lazy"></figure>' : '') + '</dd></div>'; }).join('') + '</dl>');
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-deep]');
@@ -845,12 +852,15 @@
     var W = D.waypoints;
     $('nav').innerHTML = sections.map(function (s, i) { return i ? '<a href="#' + s.id + '"><span>0' + (i + 1) + '</span>' + W[i] + '</a>' : ''; }).join('');
     // Key projects: each one lands where its 3D view and text card are on screen together
-    $('menu-projects').innerHTML = D.projects.filter(function (p) { return p.featured; }).map(function (p) {
-      var scene = p.featured.charAt(0) === '#', where = p.where || (scene ? '3D scene' : p.group === 'tunnel' ? 'Wind tunnel' : 'Project');
-      var inner = '<em>' + esc(p.code) + '</em><div>' + esc(p.title) + '<span>' + where + '</span></div>';
-      return scene ? '<a class="small" href="' + p.featured + '">' + inner + '</a>'
-        : '<a class="small" href="#windtunnel" data-tile="' + p.id + '">' + inner + '</a>';
-    }).join('');
+    // every project, grouped by where it lives; 3D ones land on their scene, the rest on their tile
+    $('menu-projects').innerHTML = [['main', '3D scenes'], ['tunnel', 'Wind tunnel'], ['more', 'More projects']].map(function (grp) {
+      return '<h5 class="tag">' + grp[1] + '</h5>' + D.projects.filter(function (p) { return p.group === grp[0]; }).map(function (p) {
+        var scene = p.featured && p.featured.charAt(0) === '#', where = p.where || p.label.split(' · ')[0];
+        var inner = '<em>' + esc(p.code) + '</em><div>' + esc(p.title) + '<span>' + esc(where) + '</span></div>';
+        return scene ? '<a class="small" href="' + p.featured + '">' + inner + '</a>'
+          : '<a class="small" href="#windtunnel" data-tile="' + p.id + '">' + inner + '</a>';
+      }).join('');
+    }).join('') + '<button type="button" class="small" data-deep="more"><em>+' + D.more.length + '</em><div>More from my classes<span>Smaller class projects</span></div></button>';
     $('menu-foot').textContent = D.location + ' · ' + D.email;
     var menu = $('menu'), menuBtn = $('menu-btn');
     function setMenu(open) {
@@ -863,7 +873,7 @@
     menuBtn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
     $('menu-close').addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-    menu.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; setMenu(false); });
+    menu.addEventListener('click', function (e) { var a = e.target.closest('a, button[data-deep]'); if (!a) return; setMenu(false); });
 
     /* ---------- landing on a scene: camera on its close-up, text card fully on screen ----------
        The 3D camera holds a scene's close-up from 15% of a viewport above the section top until 35% of
@@ -1882,7 +1892,6 @@
       } catch (e) { console.warn('Custom model failed to load', e); }
     }
 
-    [jet, fcPlane, lever, missile, tunnel].forEach(addWire);
     // solid parts cast and receive shadows
     scene.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && !o.userData.isWire && !o.userData.noWire && o.material && o.material.isMeshStandardMaterial && o.material !== M.ghost && !o.userData.noShadow) { o.castShadow = o.receiveShadow = true; } });
     emit('hangar:progress', 2);
@@ -1920,7 +1929,7 @@
 
     /* ---------------- view state ---------------- */
     const view = { wire: 0, pins: -1 };    // pins: -1 = automatic (on at the scene waypoints)
-    const cur = { wire: 1, pins: 0 };
+    const cur = { wire: 0, pins: 0 };
     let wp = 0;
     const pushView = () => emit('view:changed', { wire: !!view.wire, pins: view.pins === 1 || (view.pins === -1 && !!PIN_WP[wp]) });
     addEventListener('waypoint', e => { wp = e.detail; view.pins = -1; pushView(); });
@@ -2001,7 +2010,7 @@
       turbineRows.forEach((g, i) => { g.position.y = g.userData.y0 - (i - 1.5) * 0.035 * ex; });
 
       // wireframe (intro builds from wire to solid)
-      cur.wire = approach(cur.wire, Math.max(view.wire, 1 - ie), k);
+      cur.wire = 0;                                        // solid models from the first frame (no wireframe)
       wireMat.opacity = 0.3 * cur.wire;
       Object.values(M).forEach(m => { m.opacity = m.userData.base * (1 - 0.88 * cur.wire); m.depthWrite = cur.wire < 0.5 && m !== M.ghost && !m.userData.seeThrough && ((m !== M.nacelle && m !== M.coreL) || cut < 0.5); });
 
