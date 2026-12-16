@@ -48,12 +48,28 @@ const fig = (f, cls = '') => {
 const table = t => `<div class="tbl">${t.caption ? `<p class="tcap">${esc(t.caption)}</p>` : ''}<table><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const paras = list => list.map(t => `<p>${esc(t)}</p>`).join('');
 let splitCount = 0;
-// consecutive plain paragraphs become one block, set in two columns when long enough to fill them
-const group = list => list.reduce((out, b) => {
-  if (typeof b === 'string') { const last = out[out.length - 1]; if (last && last.prose) last.prose.push(b); else out.push({ prose: [b] }); }
-  else out.push(b);
+// Layout pass. Text beside a figure only works when the text is long; short ones are recomposed:
+//  - consecutive short text+figure blocks become cards side by side (figure on top, text below)
+//  - a short text+figure next to a narrow table or the validation box sits beside it, half and half
+//  - consecutive plain paragraphs become one block, in two columns when long enough to fill them
+const SHORT_TEXT = 520;
+const isShort = b => b && b.split && b.fig && b.split.join(' ').length < SHORT_TEXT;
+const pairable = b => b && ((b.table && b.table.head.length <= 4) || b.check);
+const group = list => {
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    const b = list[i];
+    if (typeof b === 'string') { const last = out[out.length - 1]; if (last && last.prose) last.prose.push(b); else out.push({ prose: [b] }); continue; }
+    if (isShort(b)) {
+      if (isShort(list[i + 1])) { const cards = [b]; while (isShort(list[i + 1]) && cards.length < 3) cards.push(list[++i]); out.push({ cards }); continue; }
+      if (pairable(list[i + 1])) { out.push({ pair: [{ card: b }, list[++i]] }); continue; }
+      if (pairable(out[out.length - 1]) && !(out[out.length - 1].pair)) { out.push({ pair: [out.pop(), { card: b }] }); continue; }
+    }
+    out.push(b);
+  }
   return out;
-}, []);
+};
+const card = b => `<div class="card">${fig(b.fig)}<div class="card-t">${paras(b.split)}</div></div>`;
 function block(b) {
   if (typeof b === 'string') return `<p>${esc(b)}</p>`;
   if (b.lead) return `<p class="lede">${esc(b.lead)}</p>`;
@@ -62,8 +78,11 @@ function block(b) {
     // the figure beside a text is only as tall as the text needs: short text, small figure
     const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1);
     const chars = b.split.join(' ').length, maxh = b.fig.tall ? Math.min(560, 300 + chars * 0.4) : Math.max(240, Math.min(520, 120 + chars * 0.45));
-    return `<div class="split${flip ? ' flip' : ''}" style="--fw:${shown(b.fig.src, maxh)}px;--smaxh:${Math.round(maxh)}px"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`;
+    return `<div class="split${flip ? ' flip' : ''}${chars < SHORT_TEXT ? ' short' : ''}" style="--fw:${shown(b.fig.src, maxh)}px;--smaxh:${Math.round(maxh)}px"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`;
   }
+  if (b.cards) return `<div class="cards-row n${b.cards.length}">${b.cards.map(card).join('')}</div>`;
+  if (b.card) return card(b.card);
+  if (b.pair) return `<div class="pair">${b.pair.map(block).join('')}</div>`;
   if (b.prose) return `<div class="prose${b.prose.join(' ').length > 420 ? ' cols' : ''}">${paras(b.prose)}</div>`;
   if (b.figs) { const n = b.figs.length; return `<div class="figs n${n === 4 ? 2 : Math.min(n, 5)}">${b.figs.map(f => fig(f)).join('')}</div>`; }
   if (b.h) return `<h3 class="sub">${esc(b.h)}</h3>`;

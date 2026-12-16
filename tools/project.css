@@ -85,12 +85,28 @@ h2 { margin: 0; font-size: clamp(26px, 3vw, 42px); line-height: 1.05; letter-spa
 .split.flip .split-t { order: 2; }
 .split figure { --maxh: var(--smaxh, 520px); }
 
+/* short text beside a figure: centred against it, a little larger */
+.split.short { align-items: center; }
+.split.short .split-t p { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; color: var(--text); }
+
+/* cards: figure on top, its text below, side by side */
+.cards-row { display: grid; gap: var(--gap); align-items: start; }
+.cards-row.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards-row.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card figure { --maxh: 440px; }
+.card-t { margin-top: 16px; }
+.card-t p { color: var(--soft); }
+.card-t p + p { margin-top: 12px; }
+/* a card beside a table or the validation box */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); align-items: start; }
+.pair .check ul { columns: 1; }
+
 /* figures: never wider than the file (--w) and never taller than --maxh (via the aspect ratio --ar) */
 figure { margin: 0; width: 100%; max-width: min(var(--w, 100%), calc(var(--maxh, 100000px) * var(--ar, 1))); border: 1px solid var(--line); background: var(--bg-3); }
 figure img { width: 100%; height: auto; }
 .figs { display: grid; gap: var(--gap); align-items: start; justify-items: start; }
 .figs.n1 { grid-template-columns: minmax(0, 1fr); }
-.figs.n1 figure { --maxh: 680px; }
+.figs.n1 figure { --maxh: 560px; }
 .figs.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .figs.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figs.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -191,6 +207,7 @@ footer a { color: var(--muted); } footer a:hover { color: var(--text); }
   .sec-b > p.lede, .sec-b > p.note, .prose, .prose.cols { grid-column: 1 !important; }
   .split, .split.flip { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
   .split.flip .split-t { order: 0; }
+  .cards-row.n2, .cards-row.n3, .pair { grid-template-columns: minmax(0, 1fr); }
   .decide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .decide li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .figs.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
