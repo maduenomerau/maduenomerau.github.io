@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="860" height="440" fill="#0B0D12"/>
+<text x="28" y="32" fill="#F4F6F8" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600">Boundary-layer growth: measured vs. Blasius scaling</text>
+<text x="28" y="52" fill="#8A94A3">Measured growth 1.97× between stations; Blasius predicts √(21.5/3.0) = 2.68×. Curve worked out from station 1.</text>
+<line x1="80" y1="380.0" x2="730" y2="380.0" stroke="rgba(255,255,255,.14)"/>
+<text x="70.0" y="384.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">0</text>
+<line x1="80" y1="317.8" x2="730" y2="317.8" stroke="rgba(255,255,255,.14)"/>
+<text x="70.0" y="321.8" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">2</text>
+<line x1="80" y1="255.6" x2="730" y2="255.6" stroke="rgba(255,255,255,.14)"/>
+<text x="70.0" y="259.6" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">4</text>
+<line x1="80" y1="193.3" x2="730" y2="193.3" stroke="rgba(255,255,255,.14)"/>
+<text x="70.0" y="197.3" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">6</text>
+<line x1="80" y1="131.1" x2="730" y2="131.1" stroke="rgba(255,255,255,.14)"/>
+<text x="70.0" y="135.1" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">8</text>
+<text x="80.0" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">0</text>
+<text x="188.3" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">4</text>
+<text x="296.7" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">8</text>
+<text x="405.0" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">12</text>
+<text x="513.3" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">16</text>
+<text x="621.7" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">20</text>
+<text x="730.0" y="400.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">24</text>
+<text x="405.0" y="424.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Distance from the leading edge [in]</text>
+<text x="70.0" y="84.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">δ [mm]</text>
+<polyline points="86.8,352.5 93.5,341.1 100.3,332.4 107.1,325.0 113.9,318.5 120.6,312.7 127.4,307.3 134.2,302.3 140.9,297.6 147.7,293.1 154.5,288.9 161.2,284.8 168.0,280.9 174.8,277.2 181.6,273.6 188.3,270.1 195.1,266.7 201.9,263.4 208.6,260.2 215.4,257.1 222.2,254.1 229.0,251.1 235.7,248.2 242.5,245.4 249.3,242.6 256.0,239.9 262.8,237.2 269.6,234.6 276.4,232.0 283.1,229.5 289.9,227.0 296.7,224.5 303.4,222.1 310.2,219.8 317.0,217.4 323.8,215.1 330.5,212.8 337.3,210.6 344.1,208.4 350.8,206.2 357.6,204.0 364.4,201.9 371.1,199.8 377.9,197.7 384.7,195.6 391.5,193.6 398.2,191.6 405.0,189.6 411.8,187.6 418.5,185.7 425.3,183.7 432.1,181.8 438.9,179.9 445.6,178.1 452.4,176.2 459.2,174.3 465.9,172.5 472.7,170.7 479.5,168.9 486.2,167.1 493.0,165.4 499.8,163.6 506.6,161.9 513.3,160.1 520.1,158.4 526.9,156.7 533.6,155.1 540.4,153.4 547.2,151.7 554.0,150.1 560.7,148.4 567.5,146.8 574.3,145.2 581.0,143.6 587.8,142.0 594.6,140.4 601.4,138.8 608.1,137.3 614.9,135.7 621.7,134.2 628.4,132.7 635.2,131.1 642.0,129.6 648.8,128.1 655.5,126.6 662.3,125.1 669.1,123.7 675.8,122.2 682.6,120.7 689.4,119.3 696.1,117.8 702.9,116.4 709.7,115.0 716.5,113.6 723.2,112.1 730.0,110.7" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="654.3" y="113.1" fill="#FF8A4C" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Blasius δ ∝ √x from station 1: 8.19 mm</text>
+<circle cx="161.2" cy="284.8" r="7" fill="#7FE3FF"/>
+<text x="173.2" y="302.8" fill="#7FE3FF" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">3.06 mm measured</text>
+<circle cx="662.3" cy="192.4" r="7" fill="#7FE3FF"/>
+<text x="674.3" y="210.4" fill="#7FE3FF" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">6.03 mm measured</text>
+<line x1="161.2" y1="284.8" x2="662.3" y2="192.4" stroke="#7FE3FF" stroke-opacity=".5"/>
+</svg>
