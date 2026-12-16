@@ -160,54 +160,115 @@ module.exports = {
   },
 
   /* ------------------------------------------------------------------ P-03 */
+  /* Source: Manuel's AE 403 report "CFD Project: Axisymmetric Hydrogen-Fueled Ramjet" (Dec 2026).
+     Figures are the report's own Fluent contours and MATLAB plots. */
   ramjet: {
-    role: 'Ran the five Fluent cases, wrote the MATLAB scripts that pull every number out of the case and data files, and built the 1-D inlet model that checks the CFD.',
-    metric: ['+228.5 N', 'net force at φ = 0.365 after external drag: 308 N of thrust at an Isp of 2,446 s'],
-    hero: C('ae403-ramjet-mach-contour.png', 'Mach number at 14 MPa fuel pressure: the conical shock off the spike, the low-speed combustor and the nozzle accelerating the exhaust.'),
+    role: 'An individual project, start to finish: the five Fluent runs (105,000 iterations each), MATLAB code that reads the Fluent case and data files directly, the 1-D inlet analysis, and the thrust, efficiency and profile calculations.',
+    metric: ['+228.5 N', 'net force on the whole vehicle at φmax = 0.365: 308.4 N of thrust, Isp 2,446 s, overall efficiency 24.3 %'],
+    hero: C('ramjet/temp-p14.png', 'Static temperature at φmax (14 MPa). The air reaches about 970 K in the inlet; the flame starts at the base of the center body and forms a 3,000–3,500 K layer between the cold hydrogen core and the outer air.'),
     s1: [
       { lead: 'How much hydrogen can a ramjet cruising at Mach 3.5 at sea level burn before the inlet unstarts, and does it still make net thrust once the drag of the whole vehicle counts?' },
-      'More fuel means more heat release and more thrust, but it also raises the combustor pressure. Past some point the terminal shock gets pushed forward out of the inlet: the inlet unstarts, spills air and the thrust collapses. The engine has to live below that limit and still beat its own drag.',
+      'The vehicle is an axisymmetric projectile. A single 17.5° cone compresses the incoming air, a normal shock at the end of the inlet makes it subsonic, a diffuser slows it further, and hydrogen is injected at Mach 1 and 250 K at the base of the center body before the gas expands through a converging–diverging nozzle.',
+      'More fuel means more heat release, but heat added to a subsonic flow raises the combustor pressure. That pushes the terminal shock upstream, and when it reaches the inlet throat it is expelled: a bow shock stands in front of the cowl, air spills around it and the engine unstarts. The job was to find that limit.',
       { req: [
-        ['Flight condition', 'Mach 3.5, sea level', 'Given by the assignment'],
-        ['Fuel', 'Hydrogen, 8 to 20 MPa supply pressure', 'The variable that sets the equivalence ratio'],
-        ['Inlet', 'Must stay started', 'An unstarted inlet spills air and loses thrust'],
-        ['Net force', 'Thrust − external drag > 0', 'Thrust alone says nothing about whether the vehicle accelerates'],
-        ['Geometry', 'Axisymmetric projectile', 'From the assignment geometry']] }
+        ['Flight condition', 'Mach 3.5 at sea level (101,325 Pa, 288 K)', 'Given'],
+        ['Inlet', '17.5° single-cone spike + terminal normal shock', 'Sets the compression and the total-pressure loss'],
+        ['Fuel', 'H₂ at Mach 1 and 250 K, 8 to 20 MPa supply', 'Supply pressure sets the fuel flow, and with it φ'],
+        ['Sweep', 'At least five tests, at least one unstarted', 'The limit has to be bracketed, not guessed'],
+        ['Operability', 'Inlet stays started', 'An unstarted inlet spills air and the thrust collapses'],
+        ['Net force', '> 0 on the whole vehicle', 'Internal thrust alone hides the external drag'],
+        ['Convergence', 'Air flow, fuel flow and drag must plateau', 'Otherwise a number is a snapshot, not a result']] }
     ],
     s2: [
       { decide: [
-        ['Model', 'Axisymmetric CFD in ANSYS Fluent', 'The projectile is a body of revolution, so an axisymmetric model captures the flow at a fraction of the cost of 3D.'],
-        ['Sweep', 'Five fuel pressures, 8 → 20 MPa', 'The question is a fuel limit, so the sweep brackets the unstart instead of guessing it.'],
-        ['Post-processing', 'My own MATLAB scripts on the case and data files', 'Thrust, drag, φ and Isp extracted the same way for every case, with no manual clicking.'],
-        ['Check', 'Independent 1-D inlet model', 'Verifies the CFD where it is most sensitive: the flow entering the combustor.'],
-        ['Bookkeeping', 'Net force = thrust − external drag', 'The honest measure of whether the vehicle can cruise.']] }
+        ['Flow model', '2-D axisymmetric, steady, k-ω', 'The vehicle is a body of revolution, so 2-D axisymmetric captures it at a fraction of the cost of 3-D, which is what makes five runs of 105,000 iterations possible.'],
+        ['Chemistry', 'Species transport, one-step H₂ + ½ O₂ → H₂O', 'Enough to place the heat release and track unburned fuel. The trade-off: no intermediate species, so ignition delay is not modeled.'],
+        ['Fuel sweep', '8, 11, 14, 17 and 20 MPa', 'The fuel inlet is a velocity inlet with fixed velocity and temperature, so fuel mass flow grows linearly with pressure: an even sweep in fuel flow.'],
+        ['Post-processing', 'MATLAB reading the Fluent HDF5 files', 'Face mass fluxes and mass-weighted averages computed the same way for every case. No screenshots of Fluent plots.'],
+        ['Averaging', 'Last 5,000 iterations, with standard deviation', 'A mean with its scatter: the scatter itself flags the cases that are not steady.'],
+        ['Independent check', '1-D inlet analysis', 'Conical shock, normal shock and isentropic diffuser, compared with the CFD where it matters most: the combustor entrance.']] }
     ],
     s3: [
       { bc: [
-        ['Freestream', 'Mach 3.5, sea-level conditions'],
-        ['Geometry', 'Axisymmetric projectile with inlet spike'],
-        ['Fuel', 'Hydrogen at 8 to 20 MPa supply pressure, five cases'],
-        ['Convergence', '105,000 iterations per case']], title: 'Simulation conditions' },
+        ['Model', '2-D axisymmetric, steady, k-ω'],
+        ['Chemistry', 'Species transport, H₂ + ½ O₂ → H₂O'],
+        ['Mesh', '26,000 quadrilateral cells'],
+        ['Free stream', 'p 101,325 Pa · T 288 K · U 1,215 m/s · O₂ mass fraction 0.233'],
+        ['Fuel inlet', 'Velocity inlet · 1,205 m/s (M ≈ 1) · 250 K · 8–20 MPa'],
+        ['Walls', 'Adiabatic, no slip'],
+        ['Iterations', '105,000 per case']], title: 'Fluent setup, read from the case files' },
+      { note: 'The free-stream velocity of 1,215 m/s gives M = 3.565 with Fluent\'s air properties, slightly above the nominal 3.5, so the 1-D analysis uses the same velocity to keep the comparison fair.' },
       { split: [
-        'The contour shows the whole engine at work: the conical shock off the spike compresses the air, a terminal shock slows it to subsonic speed for the combustor, and the nozzle accelerates the hot exhaust back out.',
-        'Up to 14 MPa the engine stayed started. At 17 and 20 MPa the terminal shock was pushed out of the inlet: the unstart limit sits between 14 and 17 MPa.'] },
-      { table: { caption: 'Inlet state across the sweep', head: ['Fuel pressure', 'Inlet', 'Note'], rows: [
-        ['8 → 14 MPa', 'Started', 'Terminal shock held inside the inlet'],
-        ['17 MPa', 'Unstarted', 'Terminal shock pushed out of the inlet'],
-        ['20 MPa', 'Unstarted', 'Terminal shock pushed out of the inlet']] } },
-      { split: [
-        'At the highest started point, φ = 0.365, the engine makes 308 N of thrust at an Isp of 2,446 s. The external drag of the vehicle is 79.5 N (thrust minus net force), which leaves +228.5 N: the vehicle still accelerates.'],
-        fig: C('charts/ramjet-forces.svg', 'Force balance at φ = 0.365. External drag is the difference between thrust and net force.'), flip: true },
+        'For the started tests φ grows linearly with fuel pressure: the air flow stays at about 1.21 kg/s and the fuel flow is proportional to the injection pressure.',
+        'At 17 and 20 MPa the engine unstarts. The air flow drops and oscillates, so the "φ" of those two tests is not a real operating point; that is also why P20 shows a lower value than P17.',
+        'With the started air flow, 17 MPa would correspond to φ = 0.443, so the unstart limit lies between φ = 0.365 and 0.443.'],
+        fig: C('ramjet/phi-vs-pfuel.png', 'Equivalence ratio against fuel inlet pressure: linear while started (blue), off the line once the inlet unstarts (red).') },
+      { table: { caption: 'The five tests (averages over the last 5,000 iterations)', head: ['Test', 'Fuel pressure', 'Fuel flow', 'Air flow', 'φ', 'Net force', 'Inlet'], rows: [
+        ['P08', '8 MPa', '7.343 g/s', '1.2118 ± 0.0004 kg/s', '0.208', '+94.5 N', 'Started'],
+        ['P11', '11 MPa', '10.097 g/s', '1.2106 ± 0.0011 kg/s', '0.287', '+167.0 N', 'Started'],
+        ['P14', '14 MPa', '12.850 g/s', '1.2100 ± 0.0435 kg/s', '0.365', '+228.5 N', 'Started'],
+        ['P17', '17 MPa', '15.604 g/s', '0.5629 ± 0.3719 kg/s', '(0.954)', '−40.6 N', 'Unstarted'],
+        ['P20', '20 MPa', '18.357 g/s', '0.8971 ± 0.0457 kg/s', '(0.704)', '−305.8 N', 'Unstarted']] } },
+      { h: 'Mach number across the sweep' },
+      { figs: [
+        C('ramjet/mach-p08.png', 'P08 · 8 MPa · started'),
+        C('ramjet/mach-p11.png', 'P11 · 11 MPa · started'),
+        C('ramjet/mach-p14.png', 'P14 · 14 MPa · started, φmax'),
+        C('ramjet/mach-p17.png', 'P17 · 17 MPa · unstarted'),
+        C('ramjet/mach-p20.png', 'P20 · 20 MPa · unstarted')] },
+      'In the started tests the conical shock starts at the spike tip and enters the cowl, the flow stays supersonic up to the inlet throat, and the terminal shock makes it subsonic just after it. As φ rises, the supersonic region after the throat gets shorter: the terminal shock is moving upstream. In P17 and P20 a detached bow shock stands in front of the cowl and the air spills around it.',
+      { h: 'Inside the engine: started (P14) vs. unstarted (P20)' },
+      { figs: [
+        C('ramjet/ptotal-p14.png', 'Total pressure, P14. The conical shock costs a little, the terminal shock most: the combustor sits at about 40 % of the free-stream total pressure. The red spot is the fuel jet.'),
+        C('ramjet/tke-p14.png', 'Turbulent kinetic energy, P14. Highest in the shear layer of the fuel jet, where the hydrogen mixes with the air, and on the cowl wall behind the terminal shock.')] },
+      { figs: [
+        C('ramjet/temp-p20.png', 'Static temperature, P20: the air behind the bow shock outside the cowl is heated too.'),
+        C('ramjet/ptotal-p20.png', 'Total pressure, P20: the bow shock destroys most of the total pressure of the air going into and around the cowl.'),
+        C('ramjet/tke-p20.png', 'Turbulent kinetic energy, P20: a long high-k region outside the cowl, in the separated, spilled flow.')] },
+      { h: 'Validation' },
+      { table: { caption: 'Combustor entrance: 1-D analysis vs. CFD (mass-weighted averages)', head: ['Quantity', '1-D', 'P08', 'P11', 'P14'], rows: [
+        ['Mach number', '0.260', '0.273', '0.255', '0.217'],
+        ['Static pressure', '2.967 MPa', '3.060 MPa', '3.221 MPa', '3.367 MPa'],
+        ['Static temperature', '1,009 K', '966 K', '967 K', '973 K'],
+        ['pt / pt,∞', '0.364', '0.381', '0.398', '0.410'],
+        ['Mass flow', '1.228 kg/s', '1.212 kg/s', '1.208 kg/s', '1.105 kg/s*']] } },
+      { note: '* P14\'s data file was saved while the air flow was oscillating; its time average over the last 5,000 iterations is 1.210 kg/s.' },
       { check: [
-        'A 1-D inlet model (conical shock off the spike, normal shock, isentropic diffuser) lands within a few percent of the CFD at the combustor entrance.',
-        'Started or unstarted was judged in every case from where the terminal shock sits, not from the thrust number alone.',
-        'All forces come out of the same scripts for every case, so the comparison between cases is consistent.'] },
-      { stats: [['308 N', 'Thrust at φ = 0.365'], ['2,446 s', 'Specific impulse'], ['+228.5 N', 'Net, after external drag']] }
+        '1-D inlet model: the 17.5° cone gives a conical shock at β = 25.19° and Mach 2.787 on the cone surface; the shock enters the cowl (14.70 mm at the lip vs. a 16.2 mm lip radius), so all the air in the cowl area is captured; a normal shock and an isentropic diffuser follow. It predicts the combustor entrance within a few percent.',
+        'Every difference has a physical reason: the CFD captures 98.7 % of the 1-D mass flow because of the boundary layers on the spike and cowl; it recovers more total pressure (38–41 % vs. 36.4 %) because the terminal shock is a smeared shock train, not one normal shock; and it is 30–40 K cooler because Fluent\'s cp varies with temperature (γ ≈ 1.36 at 1,000 K).',
+        'Convergence: air flow, fuel flow and drag were tracked for every case. P08 and P11 plateau with a standard deviation of the air flow below 0.1 %; P14 plateaus with small oscillations (±3.6 %), a sign it sits close to the limit; P17 and P20 never settle.',
+        'Fuel boundary condition: solving continuity at the fuel inlet gives R = 4,124.4 J/(kg K), a molecular weight of 2.0159 kg/kmol, the value Fluent uses for H₂. Assuming exactly sonic injection gives a value only 0.2 % lower.',
+        'Mass balance: the exit mass flow is 2.7 % below air plus fuel because it was still drifting at the end of the run. That puts an uncertainty of about ±40 N on the thrust, and it is reported as such.'] },
+      { figs: [
+        C('ramjet/conv-p14.png', 'Convergence history of P14: air flow, fuel flow and drag coefficient plateau.'),
+        C('ramjet/conv-p20.png', 'Convergence history of P20: after about 70,000 iterations the air flow drops and oscillates and the drag turns positive. That is the unstart.')] },
+      { h: 'Performance at φmax' },
+      { split: [
+        'Thrust comes from a momentum balance between the free stream and the nozzle exit plane: exit momentum flux plus pressure thrust, minus the ram drag of the captured air, gives 308.4 N.',
+        'The external drag of the cowl, nacelle and spike comes from Fluent\'s drag report, which integrates pressure and shear on every wall: CD = −0.3085, so the net axial force on the vehicle is +228.5 N. The ramjet is a net-positive thrust device; the unstarted tests are not.'],
+        fig: C('charts/ramjet-thrust.svg', 'Thrust build-up at φ = 0.365, from the report\'s momentum balance and drag report.') },
+      { stats: [['308.4 N', 'Thrust'], ['2,446 s', 'Specific impulse'], ['0.150 kg/(N h)', 'TSFC'], ['28.3 %', 'Thermal efficiency'], ['85.8 %', 'Propulsive efficiency'], ['24.3 %', 'Overall efficiency']] },
+      { split: [
+        'The profiles at φmax explain the efficiency. The total temperature reaches about three times the free-stream value in the flame zone (y ≈ 5–7 mm) but stays near 1 at the wall, where the air never burned.',
+        'Halfway through the combustor there is still a lot of hydrogen on the axis (H₂ mass fraction ≈ 0.077), and at the nozzle exit there is still 0.017. The mixture is lean overall, yet some fuel leaves unburned because the combustor is too short to mix the fuel core with the air.'],
+        fig: C('ramjet/profile-yh2.png', 'H₂ mass fraction across the duct at φmax: halfway through the combustor, combustor exit, nozzle throat and nozzle exit.'), flip: true },
+      { figs: [
+        C('ramjet/profile-ttotal.png', 'Total temperature Tt/Tt,∞: no heat added at the combustor inlet, about 3 in the flame zone after combustion.'),
+        C('ramjet/profile-velocity.png', 'Axial velocity u/U∞: very low at the combustor entrance, up to 1.6 at the nozzle exit. The exhaust leaves faster than the free stream, and that is the thrust.')] }
     ],
     s5: {
-      worked: ['The unstart limit is bracketed between 14 and 17 MPa.', 'The engine is net-positive at its highest started point.', 'The 1-D inlet model agrees with the CFD within a few percent.'],
-      short: ['Some hydrogen leaves the nozzle unburned, so part of the fuel is wasted.', 'The sweep has a 3 MPa step, so the exact unstart point is only bracketed.'],
-      next: ['A longer combustor or better injection, to burn the hydrogen before it leaves.', 'Extra cases between 14 and 17 MPa to pin down the unstart point.']
+      worked: [
+        'The 1-D inlet analysis predicts the combustor entrance within a few percent, and every remaining difference has a physical explanation.',
+        'The unstart limit is found: φmax ≈ 0.365 at 14 MPa, with the true limit between φ = 0.365 and 0.443.',
+        'The engine is net-positive at φmax: +228.5 N on the whole vehicle, Isp 2,446 s.'],
+      short: [
+        'Hydrogen leaves the nozzle unburned (mass fraction ≈ 0.017 on the axis): the combustor is too short to mix the fuel core with the air, which caps the thermal efficiency at 28.3 %.',
+        'The exit mass flow was still drifting at the end of the run, so the thrust carries about ±40 N of uncertainty.',
+        'The P14 data file was saved mid-oscillation; time averages had to stand in for the snapshot.'],
+      next: [
+        'A longer combustor or better injection to mix and burn the fuel core.',
+        'Cases between 14 and 17 MPa to pin the limit inside φ = 0.365–0.443.',
+        'Run P14 longer, until the exit mass flow settles, to tighten the thrust.']
     }
   },
 
@@ -247,6 +308,8 @@ module.exports = {
         ['Cl,max', '1.29 at 9°', 'No stall: 2.15 at 15°'],
         ['Cd,min', '0.0111 ± 0.0007 at 0°', '0 at every angle'],
         ['Best L/D', '≈ 70 at 6°', '—']] } },
+      { split: ['Thin airfoil theory gives 2π per radian, 0.110 /deg. The panel code sits slightly above it because it includes thickness; the tunnel sits below both, because the real boundary layer thickens on the upper surface and takes away some of the effective camber.'],
+        fig: C('charts/naca4412-slope.svg', 'Lift-curve slope in the linear range: wind tunnel, thin airfoil theory and the 201-panel code.'), flip: true },
       { check: [
         'In the linear range the measured slope sits 18 % below the panel code (0.095 vs. 0.116 /deg), the expected direction: the boundary layer reduces the effective camber, which an inviscid code can\'t see.',
         'Drag from the wake survey comes with its uncertainty (± 0.0007), so the minimum is a measured number, not a single noisy reading.'] }
@@ -294,7 +357,9 @@ module.exports = {
       { check: [
         'Choked-throat check (worked out from the measured values): mass flow rose by a factor of 0.296 / 0.211 = 1.40, and NPR by 2.58 / 1.84 = 1.40. A choked throat passes mass flow in proportion to stagnation pressure, and that is exactly what the data does.',
         'The shock position from the wall-pressure jump agrees with the schlieren frames.',
-        'Averages use only the steady part of each run, with 95 % confidence intervals.'] }
+        'Averages use only the steady part of each run, with 95 % confidence intervals.'] },
+      { split: ['At a choked throat the mass flow depends only on the stagnation conditions: ṁ ∝ p₀ at fixed stagnation temperature. With the back pressure fixed, NPR is proportional to p₀ too.', 'So the ratio of mass flows between the highest and lowest runs should equal the ratio of NPR. It does, to the third decimal.'],
+        fig: C('charts/swt-choked.svg', 'Ratio of NPR and ratio of mass flow between the 2.58 and 1.84 runs.') }
     ],
     s5: {
       worked: ['The separation shock was tracked downstream with NPR, in pressure and in schlieren.', 'Mass flow scaled with stagnation pressure, as a choked nozzle should.'],
@@ -420,7 +485,9 @@ module.exports = {
         ['21.5 in', '6.03 mm', '0.0646 Pa']] } },
       { check: [
         'Reynolds number at both stations is below 5×10⁵, so laminar flow is expected, and the profile shape agrees.',
-        'The profiles are compared with both laminar and turbulent theory, not only the one we expected.'] }
+        'The profiles are compared with both laminar and turbulent theory, not only the one we expected.'] },
+      { split: ['The thickness at the two stations can also be checked against how a Blasius layer grows, δ ∝ √x. Starting from the first station, Blasius would give 8.19 mm at 21.5 in; we measured 6.03 mm.', 'The profile shape follows Blasius, but the growth rate does not: that gap is the open question of this lab (see the conclusions).'],
+        fig: C('charts/bl-growth.svg', 'Measured thickness at the two stations against the Blasius √x growth worked out from the first station.'), flip: true }
     ],
     s5: {
       worked: ['Laminar profiles that follow the Blasius shape.', 'A tare-corrected, repeatable data reduction.'],
@@ -450,7 +517,8 @@ module.exports = {
         ['Scale', '0.1 in H₂O per division', 'One division is 24.9 Pa, the dynamic pressure of air at about 6.4 m/s (unit conversion), fine enough for a low-speed tunnel.']] }
     ],
     s3: [
-      'Each manometer is connected by a line to one pressure tap. With the tunnel running, the columns settle at different heights: the difference between two columns is the pressure difference between those two taps, Δp = ρ_water · g · Δh.',
+      { split: ['Each manometer is connected by a line to one pressure tap. With the tunnel running, the columns settle at different heights: the difference between two columns is the pressure difference between those two taps, Δp = ρ_water · g · Δh.', 'The higher pressure pushes its column down, so a student can read which side of the blade is the pressure side without any equation.'],
+        fig: C('charts/cascade-utube.svg', 'How a U-tube turns a pressure difference into a height difference, with the scale of the board.') },
       { table: { caption: 'Reading the board (unit conversion)', head: ['Column difference', 'Pressure difference'], rows: [
         ['1 division (0.1 in H₂O)', '24.9 Pa'],
         ['10 divisions (1 in H₂O)', '249 Pa'],
@@ -561,6 +629,8 @@ module.exports = {
     metric: ['0.06°', 'gap between our zero-lift angle for the NACA 1408 (−1.10°) and thin airfoil theory (−1.04°)'],
     s1: [
       { lead: 'Compare a cambered NACA 1408 and a symmetric NACA 0008 from −5° to 10° at Re ≈ 3×10⁶, and check the results against theory.' },
+      { split: ['The two airfoils have the same 8 % thickness; the only difference is 1 % of camber, placed at 40 % of the chord.', 'That small curvature of the mean line is enough to move the zero-lift angle by about a degree, which is what thin airfoil theory predicts and what the panel code has to reproduce.'],
+        fig: C('charts/ae307-airfoils.svg', 'The NACA 1408 and NACA 0008, drawn from the NACA 4-digit equations; dashed: the camber line of the 1408.') },
       { req: [
         ['Airfoils', 'NACA 1408 vs. NACA 0008', 'Same thickness, 1 % camber against none'],
         ['Angles', '−5° to 10°', 'Through the linear range'],

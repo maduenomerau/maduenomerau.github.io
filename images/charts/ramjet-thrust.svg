@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="980" height="440" fill="#0B0D12"/>
+<text x="28" y="32" fill="#F4F6F8" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600">Where the thrust comes from at φ = 0.365 (P14)</text>
+<text x="28" y="52" fill="#8A94A3">Momentum balance at the nozzle exit (report Table 4), then the external drag from the Fluent drag report.</text>
+<line x1="90" y1="370.0" x2="950" y2="370.0" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="374.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">0</text>
+<line x1="90" y1="324.6" x2="950" y2="324.6" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="328.6" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">300</text>
+<line x1="90" y1="279.2" x2="950" y2="279.2" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="283.2" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">600</text>
+<line x1="90" y1="233.8" x2="950" y2="233.8" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="237.8" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">900</text>
+<line x1="90" y1="188.4" x2="950" y2="188.4" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="192.4" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">1,200</text>
+<line x1="90" y1="143.0" x2="950" y2="143.0" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="147.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">1,500</text>
+<line x1="90" y1="97.6" x2="950" y2="97.6" stroke="rgba(255,255,255,.14)"/>
+<text x="80.0" y="101.6" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">1,800</text>
+<text x="80.0" y="72.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">N</text>
+<rect x="121.5" y="128.2" width="80.3" height="241.8" fill="#3FA9F5"/>
+<text x="161.7" y="120.2" fill="#F4F6F8" text-anchor="middle" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">+1,597.3</text>
+<text x="161.7" y="392.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Exit momentum flux</text>
+<rect x="264.9" y="100.8" width="80.3" height="27.4" fill="#3FA9F5"/>
+<text x="305.0" y="92.8" fill="#F4F6F8" text-anchor="middle" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">+181.2</text>
+<text x="305.0" y="392.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Pressure thrust</text>
+<rect x="408.2" y="100.8" width="80.3" height="222.5" fill="#FF8A4C"/>
+<text x="448.3" y="92.8" fill="#F4F6F8" text-anchor="middle" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">-1,470.2</text>
+<text x="448.3" y="392.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Ram drag</text>
+<rect x="551.5" y="323.3" width="80.3" height="46.7" fill="#7FE3FF"/>
+<text x="591.7" y="315.3" fill="#F4F6F8" text-anchor="middle" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">308.4</text>
+<text x="591.7" y="392.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Thrust F</text>
+<rect x="694.9" y="323.3" width="80.3" height="12.1" fill="#FF8A4C"/>
+<text x="735.0" y="315.3" fill="#F4F6F8" text-anchor="middle" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">-79.9</text>
+<text x="735.0" y="392.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">External drag</text>
+<rect x="838.2" y="335.4" width="80.3" height="34.6" fill="#7FE3A8"/>
+<text x="878.3" y="327.4" fill="#F4F6F8" text-anchor="middle" font-size="13" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">228.5</text>
+<text x="878.3" y="392.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400">Net force</text>
+</svg>

@@ -39,7 +39,8 @@ function block(b) {
   if (b.lead) return `<p class="lede">${esc(b.lead)}</p>`;
   if (b.split && !b.fig) return paras(b.split);
   if (b.split) { const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1); return `<div class="split${flip ? ' flip' : ''}"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`; }
-  if (b.figs) return `<div class="figs n${Math.min(b.figs.length, 3)}">${b.figs.map(f => fig(f)).join('')}</div>`;
+  if (b.figs) { const n = b.figs.length; return `<div class="figs n${n === 4 ? 2 : Math.min(n, 5)}">${b.figs.map(f => fig(f)).join('')}</div>`; }
+  if (b.h) return `<h3 class="sub">${esc(b.h)}</h3>`;
   if (b.fig) return `<div class="figs n1${b.wide ? ' wide' : ''}">${fig(b.fig)}</div>`;
   if (b.table) return table(b.table);
   if (b.req) return `<div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody>${b.req.map(([a, v, w]) => `<tr><th scope="row">${esc(a)}</th><td class="v">${esc(v)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -70,9 +71,11 @@ list.forEach((p, i) => {
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   const keys = ['s1', 's2', 's3', 's4', 's5'].filter(k => x[k]);
   const sections = keys.map((k, j) => `
-      <section class="sec" id="${k}" aria-labelledby="${k}-h">
-        <header class="sec-h"><span class="num">${String(j + 1).padStart(2, '0')}</span><h2 id="${k}-h">${TITLES[k]}</h2></header>
+      <section class="sec${j % 2 ? ' alt' : ''}${k === 's5' ? ' end' : ''}" id="${k}" aria-labelledby="${k}-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">${String(j + 1).padStart(2, '0')}</span><div><p class="sec-k">Part ${j + 1} of ${keys.length}</p><h2 id="${k}-h">${TITLES[k]}</h2></div></header>
+        <div class="sec-b">
         ${k === 's5' ? conclusions(x.s5) : x[k].map(block).join('\n        ')}
+        </div>
       </section>`).join('');
   const tools = x.tools || p.tools;
   const heroImg = x.hero ? `../images/${x.hero.src}` : null;
@@ -101,31 +104,25 @@ list.forEach((p, i) => {
     <a class="back" href="../index.html${scene(p) || '#windtunnel'}"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <header class="head">
+    <header class="head${x.hero ? ' has-hero' : ''}">
       <div class="head-t">
         <p class="kicker"><span>${esc(p.code)}</span>${esc(p.label)}<em>${esc(p.status)}</em></p>
         <h1>${esc(p.title)}</h1>
         <p class="sum">${esc(p.summary)}</p>
       </div>
-      <aside class="sheet" aria-label="Quick facts">
-        <p class="sheet-h">Spec sheet</p>
-        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">${esc(x.metric[0])}</p><p class="m-d">${esc(x.metric[1])}</p></div>
-        <dl>
-          <div><dt>Role</dt><dd>${esc(x.role)}</dd></div>
-          <div><dt>Tools</dt><dd><ul class="chips">${tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
-          ${x.team ? `<div><dt>Team</dt><dd>${esc(x.team)}</dd></div>` : ''}
-        </dl>
-      </aside>
+      ${x.hero ? fig(x.hero, 'hero-fig') : ''}
     </header>
-    ${x.hero ? `<div class="hero">${fig(x.hero, 'hero-fig')}</div>` : ''}
-    <div class="body">
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol>${keys.map((k, j) => `<li><a href="#${k}"><span>${String(j + 1).padStart(2, '0')}</span>${SHORT[k]}</a></li>`).join('')}</ol>
-      </nav>
-      <article>${sections}
-      </article>
-    </div>
+    <section class="sheet" aria-label="Spec sheet">
+      <div class="metric"><p class="lab">Key metric</p><p class="m-v">${esc(x.metric[0])}</p><p class="m-d">${esc(x.metric[1])}</p></div>
+      <div><p class="lab">Role</p><p class="sheet-v">${esc(x.role)}</p></div>
+      <div><p class="lab">Tools</p><ul class="chips">${tools.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <div><p class="lab">${x.team ? 'Team' : 'Context'}</p><p class="sheet-v">${esc(x.team || p.label)}</p></div>
+    </section>
+    <nav class="toc" aria-label="Sections">
+      <ol>${keys.map((k, j) => `<li><a href="#${k}"><span>${String(j + 1).padStart(2, '0')}</span>${SHORT[k]}</a></li>`).join('')}</ol>
+    </nav>
+    <article>${sections}
+    </article>
     <nav class="pager" aria-label="More projects">
       <a href="${prev.id}.html"><small>← Previous</small>${esc(prev.title)}</a>
       ${scene(p) ? `<a class="mid" href="../index.html${scene(p)}"><small>3D scene</small>See it in 3D</a>` : `<a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>`}
@@ -134,7 +131,7 @@ list.forEach((p, i) => {
   </main>
   <footer><span>© ${new Date().getFullYear()} Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></footer>
   <script>
-    // highlight the section being read in the side index
+    // highlight the section being read in the section bar
     (function () {
       var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
       if (!('IntersectionObserver' in window)) return;

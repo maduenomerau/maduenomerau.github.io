@@ -17,60 +17,27 @@ def svg(name, W, H, body, title, note):
 def t(x, y, s, c=TX, a='start', sz=12, fam=MONO, w=400):
     return f'<text x="{x:.1f}" y="{y:.1f}" fill="{c}" text-anchor="{a}" font-size="{sz}" font-family="{fam}" font-weight="{w}">{s}</text>'
 
-# ---------------------------------------------------------------- ramjet operating map
-def ramjet_map():
-    W, H = 860, 330; x0, x1 = 70, 820; lo, hi = 6, 22
-    X = lambda p: x0 + (p - lo) / (hi - lo) * (x1 - x0); y = 190
-    b = [f'<rect x="{X(8):.1f}" y="{y-38}" width="{X(14)-X(8):.1f}" height="76" fill="{GR}" fill-opacity=".10" stroke="{GR}" stroke-opacity=".5"/>',
-         f'<rect x="{X(14):.1f}" y="{y-38}" width="{X(17)-X(14):.1f}" height="76" fill="url(#hatch)" stroke="{MU}" stroke-opacity=".4" stroke-dasharray="4 4"/>',
-         f'<rect x="{X(17):.1f}" y="{y-38}" width="{X(21)-X(17):.1f}" height="76" fill="{WA}" fill-opacity=".09" stroke="{WA}" stroke-opacity=".5"/>',
-         f'<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="{MU}" stroke-opacity=".35"/></pattern></defs>',
-         f'<line x1="{x0}" y1="{y+60}" x2="{x1}" y2="{y+60}" stroke="{LN}"/>']
-    for p in range(6, 23, 2):
-        b += [f'<line x1="{X(p):.1f}" y1="{y+60}" x2="{X(p):.1f}" y2="{y+66}" stroke="{MU}"/>', t(X(p), y + 82, p, MU, 'middle')]
-    b.append(t((x0 + x1) / 2, y + 108, 'Hydrogen supply pressure [MPa]', MU, 'middle'))
-    for p in (8, 14):
-        b += [f'<circle cx="{X(p):.1f}" cy="{y}" r="8" fill="{GR}"/>', t(X(p), y - 50, f'{p} MPa', TX, 'middle')]
-    for p in (17, 20):
-        b += [f'<g stroke="{WA}" stroke-width="3"><line x1="{X(p)-7:.1f}" y1="{y-7}" x2="{X(p)+7:.1f}" y2="{y+7}"/><line x1="{X(p)-7:.1f}" y1="{y+7}" x2="{X(p)+7:.1f}" y2="{y-7}"/></g>', t(X(p), y - 50, f'{p} MPa', TX, 'middle')]
-    b += [t(X(11), y + 4, '+1 case between', GR, 'middle', 11),
-          t(X(11), y - 78, 'STARTED · 3 cases', GR, 'middle', 11, w=500),
-          t(X(15.5), y - 78, 'LIMIT', MU, 'middle', 11, w=500),
-          t(X(19), y - 78, 'UNSTARTED · 2 cases', WA, 'middle', 11, w=500),
-          t(X(14), y + 34, 'φ = 0.365', CY, 'middle', 12)]
-    svg('ramjet-operating-map.svg', W, H, b, 'Inlet state across the fuel sweep (five Fluent cases)',
-        'Started up to 14 MPa; terminal shock expelled at 17 and 20 MPa. The unstart limit lies in between.')
-
-# ---------------------------------------------------------------- ramjet stations (schematic)
-def ramjet_stations():
-    W, H = 980, 520; cy = 270
-    b = [f'<line x1="40" y1="{cy}" x2="940" y2="{cy}" stroke="{MU}" stroke-dasharray="6 6" stroke-opacity=".5"/>']
-    # spike + centerbody (upper half drawn as axisymmetric section)
-    spike = f'M 150 {cy} L 300 {cy-46} L 480 {cy-58} L 560 {cy-58} L 560 {cy} Z'
-    cowl = f'M 330 {cy-118} L 620 {cy-118} L 700 {cy-104} L 780 {cy-74} L 900 {cy-112} L 900 {cy-124} L 780 {cy-88} L 700 {cy-118} L 620 {cy-132} L 330 {cy-122} Z'
-    b += [f'<path d="{spike}" fill="#5B6472" stroke="{TX}" stroke-opacity=".6"/>',
-          f'<g transform="translate(0 {2*cy}) scale(1 -1)"><path d="{spike}" fill="#5B6472" fill-opacity=".45" stroke="{TX}" stroke-opacity=".3"/><path d="{cowl}" fill="#5B6472" fill-opacity=".45" stroke="{TX}" stroke-opacity=".3"/></g>',
-          f'<path d="{cowl}" fill="#5B6472" stroke="{TX}" stroke-opacity=".6"/>',
-          ]
-    # shocks
-    b += [f'<line x1="150" y1="{cy}" x2="335" y2="{cy-120}" stroke="{CY}" stroke-width="2"/>',
-          f'<line x1="470" y1="{cy-58}" x2="470" y2="{cy-121}" stroke="{WA}" stroke-width="3"/>']
-    # fuel injection + combustion zone
-    b += [f'<rect x="560" y="{cy-104}" width="150" height="104" fill="{WA}" fill-opacity=".10"/>']
-    for k in range(4):
-        b.append(f'<circle cx="{575 + k*12}" cy="{cy-60 + (k%2)*14}" r="3" fill="{GR}"/>')
-    # station markers
-    st = [(90, '0', 'Freestream', 'M 3.5, sea level'), (250, '1', 'Conical shock', 'off the spike'), (470, '2', 'Terminal shock', 'flow goes subsonic'),
-          (520, '3', 'Diffuser', 'isentropic'), (635, '4', 'Combustor', 'H₂ injected and burned'), (860, '9', 'Nozzle exit', 'thrust')]
-    for i, (x, n, a, d) in enumerate(st):
-        yy = 100 if i % 2 == 0 else 470
-        y2 = cy - 134 if i % 2 == 0 else cy + 134
-        b += [f'<line x1="{x}" y1="{yy + (8 if i % 2 == 0 else -22)}" x2="{x}" y2="{y2}" stroke="{MU}" stroke-opacity=".45"/>',
-              f'<rect x="{x-11}" y="{yy-14 if i % 2 == 0 else yy-14}" width="22" height="20" fill="{BG}" stroke="{CY}"/>',
-              t(x, yy + 1, n, CY, 'middle', 12, w=500), t(x + 18, yy + 1, a, TX, 'start', 12), t(x + 18, yy + 17, d, MU, 'start', 11)]
-    b += [f'<path d="M 40 {cy-30} l 60 0 m -8 -5 l 8 5 l -8 5" stroke="{TX}" fill="none"/>']
-    svg('ramjet-stations.svg', W, H, b, 'How the engine works, and what my 1-D inlet model checks',
-        'Schematic, not to scale. The 1-D model chains stations 0 → 1 → 2 → 3 and is compared with the CFD at the combustor entrance.')
+# ---------------------------------------------------------------- ramjet thrust build-up (report Table 4)
+def ramjet_waterfall():
+    W, H = 980, 440; ml, mr, mt, mb = 90, 30, 90, 70; pw, ph = W - ml - mr, H - mt - mb
+    steps = [('Exit momentum flux', 1597.3, 'add'), ('Pressure thrust', 181.2, 'add'), ('Ram drag', -1470.2, 'add'),
+             ('Thrust F', 308.4, 'total'), ('External drag', -79.9, 'add'), ('Net force', 228.5, 'total')]
+    vmax = 1850; Y = lambda v: mt + (1 - v / vmax) * ph
+    b = []
+    for v in range(0, 1801, 300): b += [f'<line x1="{ml}" y1="{Y(v):.1f}" x2="{W-mr}" y2="{Y(v):.1f}" stroke="{LN}"/>', t(ml - 10, Y(v) + 4, f'{v:,}', MU, 'end')]
+    b.append(t(ml - 10, mt - 18, 'N', MU, 'end'))
+    slot = pw / len(steps); w = slot * .56; run = 0; prev = None
+    for i, (lab, v, kind) in enumerate(steps):
+        x = ml + slot * i + (slot - w) / 2
+        if kind == 'total': run = v; lo, hi, col, val = 0, v, (CY if lab == 'Thrust F' else GR), v
+        else:
+            lo, hi = sorted([run, run + v]); col = BL if v > 0 else WA; val = v; run += v
+        b.append(f'<rect x="{x:.1f}" y="{Y(hi):.1f}" width="{w:.1f}" height="{max(1.5, Y(lo)-Y(hi)):.1f}" fill="{col}"/>')
+        sign = '+' if (kind != 'total' and val > 0) else ''
+        b += [t(x + w / 2, Y(hi) - 8, f'{sign}{val:,.1f}', TX, 'middle', 13), t(x + w / 2, H - mb + 22, lab, MU, 'middle')]
+        prev = x + w
+    svg('ramjet-thrust.svg', W, H, b, 'Where the thrust comes from at φ = 0.365 (P14)',
+        'Momentum balance at the nozzle exit (report Table 4), then the external drag from the Fluent drag report.')
 
 # ---------------------------------------------------------------- NACA airfoils (exact 4-digit equations)
 def naca(m, p, tt, n=160):
@@ -177,5 +144,5 @@ def swt_choked():
     svg('swt-choked.svg', W, H, b, 'Choked-throat check: mass flow follows stagnation pressure',
         'Ratios between the highest and lowest run, from the measured values.')
 
-for f in (ramjet_map, ramjet_stations, airfoils, bl_growth, utube, naca4412_slope, swt_choked): f()
+for f in (ramjet_waterfall, airfoils, bl_growth, utube, naca4412_slope, swt_choked): f()
 print('ok')

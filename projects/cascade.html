@@ -24,53 +24,57 @@
     <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <header class="head">
+    <header class="head has-hero">
       <div class="head-t">
         <p class="kicker"><span>T-06</span>Embry-Riddle · teaching demonstrator<em>Built</em></p>
         <h1>Manometers to see the pressure across a blade</h1>
         <p class="sum">I built a set of water manometers for a small wind tunnel so students can see the pressure difference across the blades with their own eyes.</p>
       </div>
-      <aside class="sheet" aria-label="Quick facts">
-        <p class="sheet-h">Spec sheet</p>
-        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">0.1 in H₂O</p><p class="m-d">per division (≈ 25 Pa): small pressure differences readable by eye, with no software</p></div>
-        <dl>
-          <div><dt>Role</dt><dd>Built the manometer readout for a teaching wind tunnel: the board, the U-tube manometers and the pressure lines to the taps.</dd></div>
-          <div><dt>Tools</dt><dd><ul class="chips"><li>U-tube manometers</li><li>Pressure taps</li><li>Test-section build</li></ul></dd></div>
-          <div><dt>Team</dt><dd>Teaching demonstrator · Embry-Riddle</dd></div>
-        </dl>
-      </aside>
+      <figure class="photo hero-fig"><img src="../images/tunnel-manometer-dashboard.jpg" alt="The acrylic test section with the blade row, and the manometer board underneath." loading="lazy" decoding="async"><figcaption>The acrylic test section with the blade row, and the manometer board underneath.</figcaption></figure>
     </header>
-    <div class="hero"><figure class="photo hero-fig"><img src="../images/tunnel-manometer-dashboard.jpg" alt="The acrylic test section with the blade row, and the manometer board underneath." loading="lazy" decoding="async"><figcaption>The acrylic test section with the blade row, and the manometer board underneath.</figcaption></figure></div>
-    <div class="body">
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
-      </nav>
-      <article>
+    <section class="sheet" aria-label="Spec sheet">
+      <div class="metric"><p class="lab">Key metric</p><p class="m-v">0.1 in H₂O</p><p class="m-d">per division (≈ 25 Pa): small pressure differences readable by eye, with no software</p></div>
+      <div><p class="lab">Role</p><p class="sheet-v">Built the manometer readout for a teaching wind tunnel: the board, the U-tube manometers and the pressure lines to the taps.</p></div>
+      <div><p class="lab">Tools</p><ul class="chips"><li>U-tube manometers</li><li>Pressure taps</li><li>Test-section build</li></ul></div>
+      <div><p class="lab">Team</p><p class="sheet-v">Teaching demonstrator · Embry-Riddle</p></div>
+    </section>
+    <nav class="toc" aria-label="Sections">
+      <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
+    </nav>
+    <article>
       <section class="sec" id="s1" aria-labelledby="s1-h">
-        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">01</span><div><p class="sec-k">Part 1 of 5</p><h2 id="s1-h">Problem & design requirements</h2></div></header>
+        <div class="sec-b">
         <p class="lede">A pressure difference across a blade is what makes a turbine or a compressor work, but students usually only see it as a plot on a slide. The goal was to make it something they can watch happen.</p>
         <div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Readable</th><td class="v">By eye, from a few steps away</td><td>A class stands around it, nobody sits at a computer</td></tr><tr><th scope="row">Resolution</th><td class="v">0.1 in H₂O per division (≈ 25 Pa)</td><td>Low-speed tunnel: the pressure differences are small</td></tr><tr><th scope="row">Layout</th><td class="v">One manometer per tap, side by side</td><td>The pattern of heights reads as a pressure distribution</td></tr><tr><th scope="row">Simplicity</th><td class="v">No electronics, no software</td><td>Works every time, nothing to calibrate in class</td></tr></tbody></table></div>
+        </div>
       </section>
-      <section class="sec" id="s2" aria-labelledby="s2-h">
-        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+      <section class="sec alt" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">02</span><div><p class="sec-k">Part 2 of 5</p><h2 id="s2-h">Method & engineering decisions</h2></div></header>
+        <div class="sec-b">
         <ol class="decide"><li><span class="d-n">01</span><p class="d-t">Instrument</p><p class="d-c">Water U-tube manometers</p><p class="d-w">The pressure is a column of water you can see. The trade-off: no logging, slower to read, limited range.</p></li><li><span class="d-n">02</span><p class="d-t">Mounting</p><p class="d-c">A board under the test section</p><p class="d-w">The readout sits right below the blades it measures.</p></li><li><span class="d-n">03</span><p class="d-t">Scale</p><p class="d-c">0.1 in H₂O per division</p><p class="d-w">One division is 24.9 Pa, the dynamic pressure of air at about 6.4 m/s (unit conversion), fine enough for a low-speed tunnel.</p></li></ol>
+        </div>
       </section>
       <section class="sec" id="s3" aria-labelledby="s3-h">
-        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
-        <p>Each manometer is connected by a line to one pressure tap. With the tunnel running, the columns settle at different heights: the difference between two columns is the pressure difference between those two taps, Δp = <span class="gk">ρ</span>_water · g · Δh.</p>
+        <header class="sec-h"><span class="num" aria-hidden="true">03</span><div><p class="sec-k">Part 3 of 5</p><h2 id="s3-h">Analysis, simulation & validation</h2></div></header>
+        <div class="sec-b">
+        <div class="split"><div class="split-t"><p>Each manometer is connected by a line to one pressure tap. With the tunnel running, the columns settle at different heights: the difference between two columns is the pressure difference between those two taps, Δp = <span class="gk">ρ</span>_water · g · Δh.</p><p>The higher pressure pushes its column down, so a student can read which side of the blade is the pressure side without any equation.</p></div><figure class="chart svg"><img src="../images/charts/cascade-utube.svg" alt="How a U-tube turns a pressure difference into a height difference, with the scale of the board." loading="lazy" decoding="async"><figcaption>How a U-tube turns a pressure difference into a height difference, with the scale of the board.</figcaption></figure></div>
         <div class="tbl"><p class="tcap">Reading the board (unit conversion)</p><table><thead><tr><th scope="col">Column difference</th><th scope="col">Pressure difference</th></tr></thead><tbody><tr><th scope="row">1 division (0.1 in H₂O)</th><td>24.9 Pa</td></tr><tr><th scope="row">10 divisions (1 in H₂O)</th><td>249 Pa</td></tr><tr><th scope="row">40 divisions (4 in H₂O)</th><td>≈ 1 kPa</td></tr></tbody></table></div>
+        </div>
       </section>
-      <section class="sec" id="s4" aria-labelledby="s4-h">
-        <header class="sec-h"><span class="num">04</span><h2 id="s4-h">Fabrication & prototyping</h2></header>
-        <div class="split"><div class="split-t"><p>The manometers are clipped to a board under the test section, and the lines run from the taps through slots in the board to each tube, so the whole readout sits in one place where a class can see it.</p><p>In the close-up the columns already sit at different heights: each offset is a pressure difference between two taps.</p></div><figure class="photo"><img src="../images/tunnel-manometers.jpg" alt="Close-up: water U-tubes with 0.1 in per division scales, clipped to the board, lines fed through slots behind." loading="lazy" decoding="async"><figcaption>Close-up: water U-tubes with 0.1 in per division scales, clipped to the board, lines fed through slots behind.</figcaption></figure></div>
+      <section class="sec alt" id="s4" aria-labelledby="s4-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">04</span><div><p class="sec-k">Part 4 of 5</p><h2 id="s4-h">Fabrication & prototyping</h2></div></header>
+        <div class="sec-b">
+        <div class="split flip"><div class="split-t"><p>The manometers are clipped to a board under the test section, and the lines run from the taps through slots in the board to each tube, so the whole readout sits in one place where a class can see it.</p><p>In the close-up the columns already sit at different heights: each offset is a pressure difference between two taps.</p></div><figure class="photo"><img src="../images/tunnel-manometers.jpg" alt="Close-up: water U-tubes with 0.1 in per division scales, clipped to the board, lines fed through slots behind." loading="lazy" decoding="async"><figcaption>Close-up: water U-tubes with 0.1 in per division scales, clipped to the board, lines fed through slots behind.</figcaption></figure></div>
+        </div>
       </section>
-      <section class="sec" id="s5" aria-labelledby="s5-h">
-        <header class="sec-h"><span class="num">05</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+      <section class="sec end" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">05</span><div><p class="sec-k">Part 5 of 5</p><h2 id="s5-h">Conclusions & next steps</h2></div></header>
+        <div class="sec-b">
         <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>The pressure difference across the blades is visible with the naked eye while the tunnel runs.</li></ul></div><div class="cc short"><p class="cc-h">What fell short</p><ul><li>No recorded data: it shows the physics, it doesn't measure it for later.</li></ul></div><div class="cc next"><p class="cc-h">Next iteration</p><ul><li>Label each column with the position of its tap, and put a printed Cp plot next to the board so students can compare.</li></ul></div></div>
+        </div>
       </section>
-      </article>
-    </div>
+    </article>
     <nav class="pager" aria-label="More projects">
       <a href="bl.html"><small>← Previous</small>Boundary layer on a flat plate</a>
       <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>
@@ -79,7 +83,7 @@
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
   <script>
-    // highlight the section being read in the side index
+    // highlight the section being read in the section bar
     (function () {
       var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
       if (!('IntersectionObserver' in window)) return;

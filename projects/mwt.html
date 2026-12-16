@@ -29,45 +29,47 @@
         <h1>Canard delta wing on a force balance</h1>
         <p class="sum">Forces and moments on a canard delta wing from −4° to 34°, at two speeds and two yaw angles.</p>
       </div>
-      <aside class="sheet" aria-label="Quick facts">
-        <p class="sheet-h">Spec sheet</p>
-        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">1.21</p><p class="m-d">CL at 34° with no stall: the vortex lift of a delta wing</p></div>
-        <dl>
-          <div><dt>Role</dt><dd>Reduced the six-component balance data in MATLAB: tare removal from the image and inverted runs, perturbation uncertainty, and the speed and yaw comparison.</dd></div>
-          <div><dt>Tools</dt><dd><ul class="chips"><li>Six-component balance</li><li>Tare runs</li><li>Uncertainty propagation</li><li>MATLAB</li></ul></dd></div>
-          <div><dt>Team</dt><dd>AE 315L lab group</dd></div>
-        </dl>
-      </aside>
+      
     </header>
-    
-    <div class="body">
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s5"><span>04</span>Conclusions</a></li></ol>
-      </nav>
-      <article>
+    <section class="sheet" aria-label="Spec sheet">
+      <div class="metric"><p class="lab">Key metric</p><p class="m-v">1.21</p><p class="m-d">CL at 34° with no stall: the vortex lift of a delta wing</p></div>
+      <div><p class="lab">Role</p><p class="sheet-v">Reduced the six-component balance data in MATLAB: tare removal from the image and inverted runs, perturbation uncertainty, and the speed and yaw comparison.</p></div>
+      <div><p class="lab">Tools</p><ul class="chips"><li>Six-component balance</li><li>Tare runs</li><li>Uncertainty propagation</li><li>MATLAB</li></ul></div>
+      <div><p class="lab">Team</p><p class="sheet-v">AE 315L lab group</p></div>
+    </section>
+    <nav class="toc" aria-label="Sections">
+      <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s5"><span>04</span>Conclusions</a></li></ol>
+    </nav>
+    <article>
       <section class="sec" id="s1" aria-labelledby="s1-h">
-        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">01</span><div><p class="sec-k">Part 1 of 4</p><h2 id="s1-h">Problem & design requirements</h2></div></header>
+        <div class="sec-b">
         <p class="lede">Measure all six forces and moments on a canard delta wing at high angle of attack, and see what yaw and Reynolds number do to it.</p>
         <div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Model</th><td class="v">Canard delta wing on a six-component balance</td><td>Forces and moments together</td></tr><tr><th scope="row">Angle of attack</th><td class="v">−4° to 34°</td><td>Well past where a straight wing would stall</td></tr><tr><th scope="row">Speed</th><td class="v">75 and 100 ft/s (Re ≈ 3.8×10⁵ and 5.0×10⁵)</td><td>Reynolds-number sensitivity</td></tr><tr><th scope="row">Yaw</th><td class="v">0° and 10°</td><td>Asymmetric flow over the two leading edges</td></tr></tbody></table></div>
+        </div>
       </section>
-      <section class="sec" id="s2" aria-labelledby="s2-h">
-        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+      <section class="sec alt" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">02</span><div><p class="sec-k">Part 2 of 4</p><h2 id="s2-h">Method & engineering decisions</h2></div></header>
+        <div class="sec-b">
         <ol class="decide"><li><span class="d-n">01</span><p class="d-t">Tares</p><p class="d-c">Image and inverted runs</p><p class="d-w">Remove the support interference and the balance misalignment from the aerodynamic loads.</p></li><li><span class="d-n">02</span><p class="d-t">Uncertainty</p><p class="d-c">Perturbation method</p><p class="d-w">Pushes each input's uncertainty through the full, nonlinear data reduction.</p></li><li><span class="d-n">03</span><p class="d-t">Test matrix</p><p class="d-c">Two speeds × two yaw angles</p><p class="d-w">Separates the effect of Reynolds number from the effect of sideslip.</p></li></ol>
+        </div>
       </section>
       <section class="sec" id="s3" aria-labelledby="s3-h">
-        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">03</span><div><p class="sec-k">Part 3 of 4</p><h2 id="s3-h">Analysis, simulation & validation</h2></div></header>
+        <div class="sec-b">
         <aside class="bc"><p class="bc-h">Test conditions</p><dl><div><dt>Freestream</dt><dd>75 and 100 ft/s</dd></div><div><dt>Reynolds number</dt><dd>≈ 3.8×10⁵ and 5.0×10⁵</dd></div><div><dt>Yaw</dt><dd>0° and 10°</dd></div><div><dt>Angle of attack</dt><dd>−4° to 34°</dd></div></dl></aside>
         <div class="split"><div class="split-t"><p>Lift kept climbing to 34° without stalling (CL = 1.19 and 1.21 at the two speeds, 0° yaw): the leading-edge vortices of a delta wing keep generating lift where a straight wing would have stalled long before.</p><p>With 10° of yaw the curve flattened to about 1.03 and the rolling moment grew, which points to one leading-edge vortex breaking down earlier than the other.</p></div><figure class="chart"><img src="../images/ae315l-mwt-canard-delta-lift.png" alt="Lift coefficient vs. angle of attack at two speeds and two yaw angles." loading="lazy" decoding="async"><figcaption>Lift coefficient vs. angle of attack at two speeds and two yaw angles.</figcaption></figure></div>
         <div class="tbl"><p class="tcap">Results</p><table><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">CL at 34°, 0° yaw</th><td>1.19 / 1.21 (two speeds)</td></tr><tr><th scope="row">CL at 34°, 10° yaw</th><td>≈ 1.03</td></tr><tr><th scope="row">Best L/D</th><td>3.16 ± 0.49 at 16°</td></tr><tr><th scope="row">Reynolds-number effect</th><td>Small</td></tr></tbody></table></div>
         <aside class="check"><p class="check-h">How I validated it</p><ul><li>Aerodynamic tares from the image and inverted runs were subtracted before any coefficient was computed.</li><li>Every coefficient carries its propagated uncertainty (for example L/D = 3.16 ± 0.49).</li><li>The two speeds give nearly the same curves, so the results are not driven by Reynolds number in this range.</li></ul></aside>
+        </div>
       </section>
-      <section class="sec" id="s5" aria-labelledby="s5-h">
-        <header class="sec-h"><span class="num">04</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+      <section class="sec alt end" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">04</span><div><p class="sec-k">Part 4 of 4</p><h2 id="s5-h">Conclusions & next steps</h2></div></header>
+        <div class="sec-b">
         <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>Vortex lift with no stall up to 34°.</li><li>A clear effect of yaw on lift and rolling moment.</li></ul></div><div class="cc short"><p class="cc-h">What fell short</p><ul><li>The uncertainty on L/D is about 15 %.</li><li>Vortex breakdown under yaw is inferred from the forces; there was no flow visualization to confirm it.</li></ul></div><div class="cc next"><p class="cc-h">Next iteration</p><ul><li>Smoke or tufts to see the vortex breakdown directly.</li><li>Repeat runs to tighten the uncertainty on L/D.</li></ul></div></div>
+        </div>
       </section>
-      </article>
-    </div>
+    </article>
     <nav class="pager" aria-label="More projects">
       <a href="swt.html"><small>← Previous</small>Supersonic nozzle with schlieren</a>
       <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>
@@ -76,7 +78,7 @@
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
   <script>
-    // highlight the section being read in the side index
+    // highlight the section being read in the section bar
     (function () {
       var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
       if (!('IntersectionObserver' in window)) return;

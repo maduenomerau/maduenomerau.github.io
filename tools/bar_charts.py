@@ -18,7 +18,6 @@ def bars(name, title, note, items, unit='', fmt='{:+.1f}', ymin=None, ymax=None)
         o.append(f'<text x="{x + bw / 2:.1f}" y="{H - 22}" fill="#8A94A3" text-anchor="middle">{label}</text>')
     o.append('</svg>'); open(os.path.join(OUT, name), 'w').write('\n'.join(o))
 C, B, W_ = '#7FE3FF', '#3FA9F5', '#FF8A4C'
-bars('ramjet-forces.svg', 'Force balance at φ = 0.365', 'Thrust and net force from the CFD; external drag is their difference', [('Thrust', 308, C), ('External drag', -79.5, W_), ('Net force', 228.5, B)], ' N')
 bars('mtu-mass-stiffness.svg', 'Topology-optimized part vs. the original', 'Original = 100', [('Mass, original', 100, '#5B6472'), ('Mass, optimized', 80, C), ('Stiffness, original', 100, '#5B6472'), ('Stiffness, optimized', 105, B)], '', '{:.0f}', ymin=0)
 bars('t34c-clb-compare.svg', 'Clβ: hand calculation vs. DATCOM (α = 2°)', 'Negative = stable in roll', [('Hand, first pass', -0.111, '#5B6472'), ('Hand, with wing-body term', -0.226, C), ('DATCOM', -0.201, W_)], ' /rad', '{:.3f}')
 bars('fsae-drag.svg', 'Drag with the floor changes', 'Before = 100', [('Before', 100, '#5B6472'), ('After floor changes', 90, C)], '', '{:.0f}', ymin=0)

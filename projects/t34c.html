@@ -24,54 +24,56 @@
     <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <header class="head">
+    <header class="head has-hero">
       <div class="head-t">
         <p class="kicker"><span>P-04</span>AE 413 Stability &amp; Control · Fall 2026<em>Complete</em></p>
         <h1>Roll stability of a modified T-34C</h1>
         <p class="sum">Hand calculations vs. USAF Digital DATCOM for a trainer's roll stability, and exactly where the two disagree (team of four).</p>
       </div>
-      <aside class="sheet" aria-label="Quick facts">
-        <p class="sheet-h">Spec sheet</p>
-        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">13 %</p><p class="m-d">gap between my corrected hand estimate of Cl<span class="gk">β</span> (−0.226 /rad) and DATCOM (−0.201 /rad), down from 45 %</p></div>
-        <dl>
-          <div><dt>Role</dt><dd>Roll stability: the MATLAB strip-theory estimate of Cl<span class="gk">β</span>, the comparison with USAF Digital DATCOM, and the component breakdown that found the gap.</dd></div>
-          <div><dt>Tools</dt><dd><ul class="chips"><li>MATLAB</li><li>USAF Digital DATCOM</li><li>Strip theory</li></ul></dd></div>
-          <div><dt>Team</dt><dd>Team of four · AE 413</dd></div>
-        </dl>
-      </aside>
+      <figure class="photo hero-fig"><img src="../images/ae413-t34c-datcom-3d.jpg" alt="The modified T-34C as our DATCOM input defines it: body of revolution, NACA 23016 wing with flaps and ailerons, NACA 0009 tails. Rendered from the input file." loading="lazy" decoding="async"><figcaption>The modified T-34C as our DATCOM input defines it: body of revolution, NACA 23016 wing with flaps and ailerons, NACA 0009 tails. Rendered from the input file.</figcaption></figure>
     </header>
-    <div class="hero"><figure class="photo hero-fig"><img src="../images/ae413-t34c-datcom-3d.jpg" alt="The modified T-34C as our DATCOM input defines it: body of revolution, NACA 23016 wing with flaps and ailerons, NACA 0009 tails. Rendered from the input file." loading="lazy" decoding="async"><figcaption>The modified T-34C as our DATCOM input defines it: body of revolution, NACA 23016 wing with flaps and ailerons, NACA 0009 tails. Rendered from the input file.</figcaption></figure></div>
-    <div class="body">
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s5"><span>04</span>Conclusions</a></li></ol>
-      </nav>
-      <article>
+    <section class="sheet" aria-label="Spec sheet">
+      <div class="metric"><p class="lab">Key metric</p><p class="m-v">13 %</p><p class="m-d">gap between my corrected hand estimate of Cl<span class="gk">β</span> (−0.226 /rad) and DATCOM (−0.201 /rad), down from 45 %</p></div>
+      <div><p class="lab">Role</p><p class="sheet-v">Roll stability: the MATLAB strip-theory estimate of Cl<span class="gk">β</span>, the comparison with USAF Digital DATCOM, and the component breakdown that found the gap.</p></div>
+      <div><p class="lab">Tools</p><ul class="chips"><li>MATLAB</li><li>USAF Digital DATCOM</li><li>Strip theory</li></ul></div>
+      <div><p class="lab">Team</p><p class="sheet-v">Team of four · AE 413</p></div>
+    </section>
+    <nav class="toc" aria-label="Sections">
+      <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s5"><span>04</span>Conclusions</a></li></ol>
+    </nav>
+    <article>
       <section class="sec" id="s1" aria-labelledby="s1-h">
-        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">01</span><div><p class="sec-k">Part 1 of 4</p><h2 id="s1-h">Problem & design requirements</h2></div></header>
+        <div class="sec-b">
         <p class="lede">In a team of four we analyzed the stability and control of a modified Beechcraft T-34C trainer. My part was roll stability: if a gust or a sideslip rolls the airplane, does it roll back toward wings-level, and do our MATLAB hand calculations agree with DATCOM?</p>
         <p>The physical requirement is a negative dihedral effect, Cl<span class="gk">β</span> &lt; 0: with sideslip, the airplane has to make a rolling moment that brings the wings back to level.</p>
         <div class="tbl"><p class="tcap">The aircraft we modeled (from our DATCOM input, feet)</p><table><thead><tr><th scope="col">Component</th><th scope="col">Definition</th></tr></thead><tbody><tr><th scope="row">Wing</th><td>NACA 23016 · root chord 6.0 · tip chord 4.0 · semi-span 13.5 · 8° sweep · 3° dihedral · 4° incidence</td></tr><tr><th scope="row">Flaps / ailerons</th><td>Flaps 3.2 → 9.0 ft span · ailerons 9.0 → 12.5 ft, ±28°</td></tr><tr><th scope="row">Horizontal tail</th><td>NACA 0009 · chords 4.2 / 3.2 · semi-span 7.0 · 5.7° sweep</td></tr><tr><th scope="row">Vertical tail</th><td>NACA 0009 · chords 5.0 / 2.0 · height 6.0 · 25° sweep</td></tr><tr><th scope="row">Body</th><td>Body of revolution, 28.72 ft long, maximum radius 3.0 ft</td></tr><tr><th scope="row">Reference</th><td>S = 135 ft² · c̄ = 5.067 ft · b = 27 ft · CG x = 9.75 ft, z = 3.7 ft</td></tr></tbody></table></div>
+        </div>
       </section>
-      <section class="sec" id="s2" aria-labelledby="s2-h">
-        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+      <section class="sec alt" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">02</span><div><p class="sec-k">Part 2 of 4</p><h2 id="s2-h">Method & engineering decisions</h2></div></header>
+        <div class="sec-b">
         <ol class="decide"><li><span class="d-n">01</span><p class="d-t">Hand method</p><p class="d-c">Strip theory with DATCOM correction factors</p><p class="d-w">Transparent: every contribution (dihedral, sweep, fin) is a separate number you can check.</p></li><li><span class="d-n">02</span><p class="d-t">Reference</p><p class="d-c">USAF Digital DATCOM, full configuration</p><p class="d-w">Wing, body, horizontal and vertical tail together, from the same geometry.</p></li><li><span class="d-n">03</span><p class="d-t">Comparison</p><p class="d-c">Split DATCOM into components</p><p class="d-w">A single total only tells you that the methods disagree; the breakdown tells you where.</p></li></ol>
+        </div>
       </section>
       <section class="sec" id="s3" aria-labelledby="s3-h">
-        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">03</span><div><p class="sec-k">Part 3 of 4</p><h2 id="s3-h">Analysis, simulation & validation</h2></div></header>
+        <div class="sec-b">
         <aside class="bc"><p class="bc-h">DATCOM run conditions</p><dl><div><dt>Mach</dt><dd>0.15 · 0.227 · 0.30</dd></div><div><dt>Altitude</dt><dd>2,000 · 4,500 · 7,000 ft</dd></div><div><dt>Angle of attack</dt><dd>−8° to 24°</dd></div><div><dt>Configuration</dt><dd>Wing + body + horizontal + vertical tail, flaps and ailerons defined</dd></div><div><dt>Reference</dt><dd>S 135 ft², c̄ 5.067 ft, b 27 ft</dd></div></dl></aside>
         <div class="figs n2"><figure class="chart svg"><img src="../images/charts/t34c-cl-alpha.svg" alt="Full-aircraft lift curve from our DATCOM run at three Mach numbers (2,000 ft)." loading="lazy" decoding="async"><figcaption>Full-aircraft lift curve from our DATCOM run at three Mach numbers (2,000 ft).</figcaption></figure><figure class="chart svg"><img src="../images/charts/t34c-cm-alpha.svg" alt="Pitching moment about the CG: the negative slope means the airplane is statically stable in pitch." loading="lazy" decoding="async"><figcaption>Pitching moment about the CG: the negative slope means the airplane is statically stable in pitch.</figcaption></figure></div>
         <div class="split"><div class="split-t"><p>My first hand estimate was Cl<span class="gk">β</span> = −0.111 /rad, with dihedral doing about 69 % of the work. DATCOM said −0.201 /rad at <span class="gk">α</span> = 2°: the same sign, but almost twice as much.</p><p>Splitting DATCOM's answer into wing, body and tail pieces found the missing piece: the fuselage. DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method had set it to zero.</p></div><figure class="chart svg"><img src="../images/charts/t34c-clb-alpha.svg" alt="Clβ against angle of attack from DATCOM: negative (stable in roll) across the range, −0.201 /rad at α = 2°." loading="lazy" decoding="async"><figcaption>Cl<span class="gk">β</span> against angle of attack from DATCOM: negative (stable in roll) across the range, −0.201 /rad at <span class="gk">α</span> = 2°.</figcaption></figure></div>
         <div class="split flip"><div class="split-t"><p>Adding the wing–body term and measuring the fin from the same reference brings my estimate to −0.226 /rad, within 13 % of DATCOM.</p></div><figure class="chart svg"><img src="../images/charts/t34c-clb-compare.svg" alt="Clβ at α = 2°: first hand estimate, corrected hand estimate, and DATCOM." loading="lazy" decoding="async"><figcaption>Cl<span class="gk">β</span> at <span class="gk">α</span> = 2°: first hand estimate, corrected hand estimate, and DATCOM.</figcaption></figure></div>
         <div class="figs n1 wide"><figure class="chart"><img src="../images/ae413-t34c-roll-stability-breakdown.png" alt="Each component's contribution to Clβ: our hand calculation against DATCOM." loading="lazy" decoding="async"><figcaption>Each component's contribution to Cl<span class="gk">β</span>: our hand calculation against DATCOM.</figcaption></figure></div>
         <aside class="check"><p class="check-h">How I validated it</p><ul><li>The DATCOM charts are drawn straight from our output file, so they are the solver's numbers, not a re-plot of a report.</li><li>Pitch stability is consistent: Cm<span class="gk">α</span> is negative about our CG.</li><li>Component by component, every term of the hand calculation was checked against its DATCOM counterpart, which is what exposed the wing–body term.</li></ul></aside>
+        </div>
       </section>
-      <section class="sec" id="s5" aria-labelledby="s5-h">
-        <header class="sec-h"><span class="num">04</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+      <section class="sec alt end" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">04</span><div><p class="sec-k">Part 4 of 4</p><h2 id="s5-h">Conclusions & next steps</h2></div></header>
+        <div class="sec-b">
         <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>The airplane is stable in roll by both methods.</li><li>The component breakdown found exactly why the methods disagreed.</li></ul></div><div class="cc short"><p class="cc-h">What fell short</p><ul><li>The first pass missed the wing–body interference, the largest single term.</li><li>The fin contribution had been measured from a different reference than DATCOM's.</li></ul></div><div class="cc next"><p class="cc-h">Next iteration</p><ul><li>Include the fuselage terms from the start in any hand method for a low-wing airplane.</li><li>Apply the same breakdown to directional stability (Cn<span class="gk">β</span>).</li></ul></div></div>
+        </div>
       </section>
-      </article>
-    </div>
+    </article>
     <nav class="pager" aria-label="More projects">
       <a href="cascade.html"><small>← Previous</small>Manometers to see the pressure across a blade</a>
       <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>
@@ -80,7 +82,7 @@
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
   <script>
-    // highlight the section being read in the side index
+    // highlight the section being read in the section bar
     (function () {
       var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
       if (!('IntersectionObserver' in window)) return;

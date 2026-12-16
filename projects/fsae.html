@@ -24,53 +24,57 @@
     <a class="back" href="../index.html#windtunnel"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <header class="head">
+    <header class="head has-hero">
       <div class="head-t">
         <p class="kicker"><span>P-07</span>Formula SAE · Embry-Riddle · Sep 2024 – Apr 2025<em>Complete</em></p>
         <h1>Formula SAE floor: pressure taps vs. CFD</h1>
         <p class="sum">Aerodynamics engineer on the Formula SAE team: CFD of the car in ANSYS Fluent, then pressure taps on the floor to check it. The floor changes cut drag by 10%.</p>
       </div>
-      <aside class="sheet" aria-label="Quick facts">
-        <p class="sheet-h">Spec sheet</p>
-        <div class="metric"><p class="m-l">Key metric</p><p class="m-v">−10 %</p><p class="m-d">drag from the floor changes</p></div>
-        <dl>
-          <div><dt>Role</dt><dd>Aerodynamics engineer: CFD of the car in ANSYS Fluent, pressure taps on the floor, Python data processing and the CFD validation.</dd></div>
-          <div><dt>Tools</dt><dd><ul class="chips"><li>ANSYS Fluent</li><li>Python</li><li>Pressure taps</li></ul></dd></div>
-          <div><dt>Team</dt><dd>Formula SAE team · Embry-Riddle</dd></div>
-        </dl>
-      </aside>
+      <figure class="photo hero-fig"><img src="../images/fsae-pressure-tap-connector.jpg" alt="The multi-port connector that gathers the floor pressure lines." loading="lazy" decoding="async"><figcaption>The multi-port connector that gathers the floor pressure lines.</figcaption></figure>
     </header>
-    <div class="hero"><figure class="photo hero-fig"><img src="../images/fsae-pressure-tap-connector.jpg" alt="The multi-port connector that gathers the floor pressure lines." loading="lazy" decoding="async"><figcaption>The multi-port connector that gathers the floor pressure lines.</figcaption></figure></div>
-    <div class="body">
-      <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
-      </nav>
-      <article>
+    <section class="sheet" aria-label="Spec sheet">
+      <div class="metric"><p class="lab">Key metric</p><p class="m-v">−10 %</p><p class="m-d">drag from the floor changes</p></div>
+      <div><p class="lab">Role</p><p class="sheet-v">Aerodynamics engineer: CFD of the car in ANSYS Fluent, pressure taps on the floor, Python data processing and the CFD validation.</p></div>
+      <div><p class="lab">Tools</p><ul class="chips"><li>ANSYS Fluent</li><li>Python</li><li>Pressure taps</li></ul></div>
+      <div><p class="lab">Team</p><p class="sheet-v">Formula SAE team · Embry-Riddle</p></div>
+    </section>
+    <nav class="toc" aria-label="Sections">
+      <ol><li><a href="#s1"><span>01</span>Problem</a></li><li><a href="#s2"><span>02</span>Method</a></li><li><a href="#s3"><span>03</span>Analysis & validation</a></li><li><a href="#s4"><span>04</span>Fabrication</a></li><li><a href="#s5"><span>05</span>Conclusions</a></li></ol>
+    </nav>
+    <article>
       <section class="sec" id="s1" aria-labelledby="s1-h">
-        <header class="sec-h"><span class="num">01</span><h2 id="s1-h">Problem & design requirements</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">01</span><div><p class="sec-k">Part 1 of 5</p><h2 id="s1-h">Problem & design requirements</h2></div></header>
+        <div class="sec-b">
         <p class="lede">Make the car more aerodynamically efficient, and check the CFD against the real car instead of trusting it blindly.</p>
         <div class="req"><p class="tcap">Design requirements</p><table><thead><tr><th scope="col">Requirement</th><th scope="col">Target / limit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Drag</th><td class="v">Lower, without giving up the floor's job</td><td>Drag costs straight-line speed and energy</td></tr><tr><th scope="row">CFD</th><td class="v">Validated on the real car</td><td>An unvalidated simulation is a guess</td></tr><tr><th scope="row">Data</th><td class="v">Processed the same way every time</td><td>Comparable runs, comparable conclusions</td></tr></tbody></table></div>
+        </div>
       </section>
-      <section class="sec" id="s2" aria-labelledby="s2-h">
-        <header class="sec-h"><span class="num">02</span><h2 id="s2-h">Method & engineering decisions</h2></header>
+      <section class="sec alt" id="s2" aria-labelledby="s2-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">02</span><div><p class="sec-k">Part 2 of 5</p><h2 id="s2-h">Method & engineering decisions</h2></div></header>
+        <div class="sec-b">
         <ol class="decide"><li><span class="d-n">01</span><p class="d-t">Simulation</p><p class="d-c">ANSYS Fluent</p><p class="d-w">Full-car aerodynamics before changing any part.</p></li><li><span class="d-n">02</span><p class="d-t">Validation</p><p class="d-c">Pressure taps on the floor</p><p class="d-w">The floor works in ground effect, which is exactly where CFD is hardest to trust.</p></li><li><span class="d-n">03</span><p class="d-t">Processing</p><p class="d-c">Python</p><p class="d-w">Readings reduced and compared with the CFD the same way for every run.</p></li></ol>
+        </div>
       </section>
       <section class="sec" id="s3" aria-labelledby="s3-h">
-        <header class="sec-h"><span class="num">03</span><h2 id="s3-h">Analysis, simulation & validation</h2></header>
+        <header class="sec-h"><span class="num" aria-hidden="true">03</span><div><p class="sec-k">Part 3 of 5</p><h2 id="s3-h">Analysis, simulation & validation</h2></div></header>
+        <div class="sec-b">
         <div class="split"><div class="split-t"><p>I worked on the car's aerodynamics in ANSYS Fluent, then compared the CFD with the pressures measured on the real floor.</p><p>The floor changes that came out of it cut drag by 10 %.</p></div><figure class="chart svg"><img src="../images/charts/fsae-drag.svg" alt="Drag before and after the floor changes (before = 100)." loading="lazy" decoding="async"><figcaption>Drag before and after the floor changes (before = 100).</figcaption></figure></div>
         <aside class="check"><p class="check-h">How I validated it</p><ul><li>Measured floor pressures, processed in Python, compared with the CFD.</li></ul></aside>
+        </div>
       </section>
-      <section class="sec" id="s4" aria-labelledby="s4-h">
-        <header class="sec-h"><span class="num">04</span><h2 id="s4-h">Fabrication & prototyping</h2></header>
+      <section class="sec alt" id="s4" aria-labelledby="s4-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">04</span><div><p class="sec-k">Part 4 of 5</p><h2 id="s4-h">Fabrication & prototyping</h2></div></header>
+        <div class="sec-b">
         <div class="split flip"><div class="split-t"><p>To measure the floor I installed pressure taps on the car floor, routed and labeled every line along the carbon surface, and brought them together at a multi-port connector so the readings could be collected in one place.</p><p>Labeling every line is what makes the data usable: each reading has to map to one point in the CFD.</p></div><figure class="photo tall"><img src="../images/fsae-floor-pressure-lines.jpg" alt="Pressure lines routed and labeled on the car's carbon floor." loading="lazy" decoding="async"><figcaption>Pressure lines routed and labeled on the car's carbon floor.</figcaption></figure></div>
+        </div>
       </section>
-      <section class="sec" id="s5" aria-labelledby="s5-h">
-        <header class="sec-h"><span class="num">05</span><h2 id="s5-h">Conclusions & next steps</h2></header>
+      <section class="sec end" id="s5" aria-labelledby="s5-h">
+        <header class="sec-h"><span class="num" aria-hidden="true">05</span><div><p class="sec-k">Part 5 of 5</p><h2 id="s5-h">Conclusions & next steps</h2></div></header>
+        <div class="sec-b">
         <div class="cards"><div class="cc ok"><p class="cc-h">What worked</p><ul><li>The floor changes cut drag by 10 %.</li><li>The CFD was checked against measured floor pressures.</li></ul></div></div>
+        </div>
       </section>
-      </article>
-    </div>
+    </article>
     <nav class="pager" aria-label="More projects">
       <a href="ae307.html"><small>← Previous</small>Cambered vs. symmetric airfoil</a>
       <a class="mid" href="../index.html#windtunnel"><small>Portfolio</small>All projects</a>
@@ -79,7 +83,7 @@
   </main>
   <footer><span>© 2026 Manuel Madueno Pita</span><a href="../Manuel_Madueno_Pita_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a href="mailto:mmaduenopita@gmail.com">mmaduenopita@gmail.com</a></footer>
   <script>
-    // highlight the section being read in the side index
+    // highlight the section being read in the section bar
     (function () {
       var links = {}; document.querySelectorAll('.toc a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
       if (!('IntersectionObserver' in window)) return;
