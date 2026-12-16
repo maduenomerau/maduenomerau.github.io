@@ -58,7 +58,12 @@ function block(b) {
   if (typeof b === 'string') return `<p>${esc(b)}</p>`;
   if (b.lead) return `<p class="lede">${esc(b.lead)}</p>`;
   if (b.split && !b.fig) return paras(b.split);
-  if (b.split) { const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1); return `<div class="split${flip ? ' flip' : ''}" style="--fw:${shown(b.fig.src, 620)}px"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`; }
+  if (b.split) {
+    // the figure beside a text is only as tall as the text needs: short text, small figure
+    const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1);
+    const chars = b.split.join(' ').length, maxh = b.fig.tall ? Math.min(560, 300 + chars * 0.4) : Math.max(240, Math.min(520, 120 + chars * 0.45));
+    return `<div class="split${flip ? ' flip' : ''}" style="--fw:${shown(b.fig.src, maxh)}px;--smaxh:${Math.round(maxh)}px"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`;
+  }
   if (b.prose) return `<div class="prose${b.prose.join(' ').length > 420 ? ' cols' : ''}">${paras(b.prose)}</div>`;
   if (b.figs) { const n = b.figs.length; return `<div class="figs n${n === 4 ? 2 : Math.min(n, 5)}">${b.figs.map(f => fig(f)).join('')}</div>`; }
   if (b.h) return `<h3 class="sub">${esc(b.h)}</h3>`;
