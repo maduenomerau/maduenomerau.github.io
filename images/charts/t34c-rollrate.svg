@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="440" fill="#0B0D12"/>
+<text x="28.0" y="32.0" fill="#F4F6F8" text-anchor="start" font-size="16" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" >Steady roll rate from the DATCOM derivatives</text>
+<text x="28.0" y="52.0" fill="#8A94A3" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >p = −(Cl,δa · δa / Clp) · 2V / b · Clp at α = 2° · single-axis roll, worked out here</text>
+<line x1="76" y1="382.0" x2="734" y2="382.0" stroke="#fff" stroke-opacity="0.25"/>
+<text x="66.0" y="386.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0</text>
+<line x1="76" y1="338.6" x2="734" y2="338.6" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="342.6" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >20</text>
+<line x1="76" y1="295.1" x2="734" y2="295.1" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="299.1" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >40</text>
+<line x1="76" y1="251.7" x2="734" y2="251.7" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="255.7" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >60</text>
+<line x1="76" y1="208.3" x2="734" y2="208.3" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="212.3" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >80</text>
+<line x1="76" y1="164.9" x2="734" y2="164.9" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="168.9" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >100</text>
+<line x1="76" y1="121.4" x2="734" y2="121.4" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="125.4" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >120</text>
+<line x1="76" y1="78.0" x2="734" y2="78.0" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="82.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >140</text>
+<line x1="76.0" y1="78" x2="76.0" y2="382" stroke="#fff" stroke-opacity="0.25"/>
+<text x="76.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0</text>
+<line x1="170.0" y1="78" x2="170.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="170.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >4</text>
+<line x1="264.0" y1="78" x2="264.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="264.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >8</text>
+<line x1="358.0" y1="78" x2="358.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="358.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >12</text>
+<line x1="452.0" y1="78" x2="452.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="452.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >16</text>
+<line x1="546.0" y1="78" x2="546.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="546.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >20</text>
+<line x1="640.0" y1="78" x2="640.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="640.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >24</text>
+<line x1="734.0" y1="78" x2="734.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="734.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >28</text>
+<text x="405.0" y="428.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >Aileron deflection δa (deg)</text>
+<text x="18.0" y="230.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" transform="rotate(-90 18 230.0)">Roll rate p (deg/s)</text>
+<path d="M76.0,382.0 L193.5,345.6 L311.0,309.1 L546.0,256.7 L734.0,243.1" fill="none" stroke="#7FE3FF" stroke-width="2"/>
+<circle cx="76.0" cy="382.0" r="2.6" fill="#7FE3FF"/>
+<circle cx="193.5" cy="345.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="311.0" cy="309.1" r="2.6" fill="#7FE3FF"/>
+<circle cx="546.0" cy="256.7" r="2.6" fill="#7FE3FF"/>
+<circle cx="734.0" cy="243.1" r="2.6" fill="#7FE3FF"/>
+<path d="M76.0,382.0 L193.5,326.8 L311.0,271.7 L546.0,192.4 L734.0,171.7" fill="none" stroke="#3FA9F5" stroke-width="2"/>
+<circle cx="76.0" cy="382.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="193.5" cy="326.8" r="2.6" fill="#3FA9F5"/>
+<circle cx="311.0" cy="271.7" r="2.6" fill="#3FA9F5"/>
+<circle cx="546.0" cy="192.4" r="2.6" fill="#3FA9F5"/>
+<circle cx="734.0" cy="171.7" r="2.6" fill="#3FA9F5"/>
+<path d="M76.0,382.0 L193.5,308.5 L311.0,234.9 L546.0,129.2 L734.0,101.7" fill="none" stroke="#FF8A4C" stroke-width="2"/>
+<circle cx="76.0" cy="382.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="193.5" cy="308.5" r="2.6" fill="#FF8A4C"/>
+<circle cx="311.0" cy="234.9" r="2.6" fill="#FF8A4C"/>
+<circle cx="546.0" cy="129.2" r="2.6" fill="#FF8A4C"/>
+<circle cx="734.0" cy="101.7" r="2.6" fill="#FF8A4C"/>
+<line x1="92" y1="88" x2="114" y2="88" stroke="#7FE3FF" stroke-width="2"/>
+<text x="122.0" y="92.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >M = 0.15 (166 ft/s)</text>
+<line x1="92" y1="106" x2="114" y2="106" stroke="#3FA9F5" stroke-width="2"/>
+<text x="122.0" y="110.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >M = 0.227 (252 ft/s)</text>
+<line x1="92" y1="124" x2="114" y2="124" stroke="#FF8A4C" stroke-width="2"/>
+<text x="122.0" y="128.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >M = 0.3 (333 ft/s)</text>
+</svg>

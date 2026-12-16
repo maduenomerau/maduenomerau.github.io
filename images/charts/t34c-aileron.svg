@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="440" fill="#0B0D12"/>
+<text x="28.0" y="32.0" fill="#F4F6F8" text-anchor="start" font-size="16" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" >Aileron roll control (DATCOM)</text>
+<text x="28.0" y="52.0" fill="#8A94A3" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >Rolling moment for equal and opposite aileron deflection, 2,000 ft</text>
+<line x1="76" y1="382.0" x2="734" y2="382.0" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="386.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.05</text>
+<line x1="76" y1="351.6" x2="734" y2="351.6" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="355.6" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.04</text>
+<line x1="76" y1="321.2" x2="734" y2="321.2" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="325.2" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.03</text>
+<line x1="76" y1="290.8" x2="734" y2="290.8" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="294.8" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.02</text>
+<line x1="76" y1="260.4" x2="734" y2="260.4" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="264.4" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.01</text>
+<line x1="76" y1="230.0" x2="734" y2="230.0" stroke="#fff" stroke-opacity="0.25"/>
+<text x="66.0" y="234.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.00</text>
+<line x1="76" y1="199.6" x2="734" y2="199.6" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="203.6" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.01</text>
+<line x1="76" y1="169.2" x2="734" y2="169.2" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="173.2" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.02</text>
+<line x1="76" y1="138.8" x2="734" y2="138.8" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="142.8" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.03</text>
+<line x1="76" y1="108.4" x2="734" y2="108.4" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="112.4" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.04</text>
+<line x1="76" y1="78.0" x2="734" y2="78.0" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="82.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.05</text>
+<line x1="76.0" y1="78" x2="76.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="76.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-28</text>
+<line x1="158.2" y1="78" x2="158.2" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="158.2" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-21</text>
+<line x1="240.5" y1="78" x2="240.5" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="240.5" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-14</text>
+<line x1="322.8" y1="78" x2="322.8" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="322.8" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-7</text>
+<line x1="405.0" y1="78" x2="405.0" y2="382" stroke="#fff" stroke-opacity="0.25"/>
+<text x="405.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0</text>
+<line x1="487.2" y1="78" x2="487.2" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="487.2" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >7</text>
+<line x1="569.5" y1="78" x2="569.5" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="569.5" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >14</text>
+<line x1="651.8" y1="78" x2="651.8" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="651.8" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >21</text>
+<line x1="734.0" y1="78" x2="734.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="734.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >28</text>
+<text x="405.0" y="428.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >Left aileron δL (deg, trailing edge down +; right aileron = −δL)</text>
+<text x="18.0" y="230.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" transform="rotate(-90 18 230.0)">Rolling moment coefficient</text>
+<path d="M76.0,355.0 L170.0,342.7 L287.5,295.6 L346.2,262.8 L405.0,230.0 L463.8,197.2 L522.5,164.4 L640.0,117.3 L734.0,105.0" fill="none" stroke="#7FE3FF" stroke-width="2"/>
+<circle cx="76.0" cy="355.0" r="2.6" fill="#7FE3FF"/>
+<circle cx="170.0" cy="342.7" r="2.6" fill="#7FE3FF"/>
+<circle cx="287.5" cy="295.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="346.2" cy="262.8" r="2.6" fill="#7FE3FF"/>
+<circle cx="405.0" cy="230.0" r="2.6" fill="#7FE3FF"/>
+<circle cx="463.8" cy="197.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="522.5" cy="164.4" r="2.6" fill="#7FE3FF"/>
+<circle cx="640.0" cy="117.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="734.0" cy="105.0" r="2.6" fill="#7FE3FF"/>
+<path d="M76.0,354.5 L170.0,342.2 L287.5,295.3 L346.2,262.6 L405.0,230.0 L463.8,197.4 L522.5,164.7 L640.0,117.8 L734.0,105.5" fill="none" stroke="#3FA9F5" stroke-width="2"/>
+<circle cx="76.0" cy="354.5" r="2.6" fill="#3FA9F5"/>
+<circle cx="170.0" cy="342.2" r="2.6" fill="#3FA9F5"/>
+<circle cx="287.5" cy="295.3" r="2.6" fill="#3FA9F5"/>
+<circle cx="346.2" cy="262.6" r="2.6" fill="#3FA9F5"/>
+<circle cx="405.0" cy="230.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="463.8" cy="197.4" r="2.6" fill="#3FA9F5"/>
+<circle cx="522.5" cy="164.7" r="2.6" fill="#3FA9F5"/>
+<circle cx="640.0" cy="117.8" r="2.6" fill="#3FA9F5"/>
+<circle cx="734.0" cy="105.5" r="2.6" fill="#3FA9F5"/>
+<path d="M76.0,353.5 L170.0,341.4 L287.5,294.8 L346.2,262.4 L405.0,230.0 L463.8,197.6 L522.5,165.2 L640.0,118.6 L734.0,106.5" fill="none" stroke="#FF8A4C" stroke-width="2"/>
+<circle cx="76.0" cy="353.5" r="2.6" fill="#FF8A4C"/>
+<circle cx="170.0" cy="341.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="287.5" cy="294.8" r="2.6" fill="#FF8A4C"/>
+<circle cx="346.2" cy="262.4" r="2.6" fill="#FF8A4C"/>
+<circle cx="405.0" cy="230.0" r="2.6" fill="#FF8A4C"/>
+<circle cx="463.8" cy="197.6" r="2.6" fill="#FF8A4C"/>
+<circle cx="522.5" cy="165.2" r="2.6" fill="#FF8A4C"/>
+<circle cx="640.0" cy="118.6" r="2.6" fill="#FF8A4C"/>
+<circle cx="734.0" cy="106.5" r="2.6" fill="#FF8A4C"/>
+<line x1="92" y1="88" x2="114" y2="88" stroke="#7FE3FF" stroke-width="2"/>
+<text x="122.0" y="92.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >M = 0.15</text>
+<line x1="92" y1="106" x2="114" y2="106" stroke="#3FA9F5" stroke-width="2"/>
+<text x="122.0" y="110.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >M = 0.227</text>
+<line x1="92" y1="124" x2="114" y2="124" stroke="#FF8A4C" stroke-width="2"/>
+<text x="122.0" y="128.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >M = 0.3</text>
+</svg>

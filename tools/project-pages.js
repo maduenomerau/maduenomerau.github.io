@@ -566,9 +566,8 @@ module.exports = {
         ['Angle of attack', '−8° to 24°'],
         ['Configuration', 'Wing + body + horizontal + vertical tail, flaps and ailerons defined'],
         ['Reference', 'S 135 ft², c̄ 5.067 ft, b 27 ft']], title: 'DATCOM run conditions' },
-      { figs: [
-        C('charts/t34c-cl-alpha.svg', 'Full-aircraft lift curve from our DATCOM run at three Mach numbers (2,000 ft).'),
-        C('charts/t34c-cm-alpha.svg', 'Pitching moment about the CG: the negative slope means the airplane is statically stable in pitch.')] },
+      { note: 'Every DATCOM chart on this page is drawn straight from our output file. Where a number is worked out from those outputs rather than printed by DATCOM, the caption says so.' },
+      { h: 'Roll stability: hand calculation vs. DATCOM (my part)' },
       { split: [
         'My first hand estimate was Clβ = −0.111 /rad, with dihedral doing about 69 % of the work. DATCOM said −0.201 /rad at α = 2°: the same sign, but almost twice as much.',
         'Splitting DATCOM\'s answer into wing, body and tail pieces found the missing piece: the fuselage. DATCOM credits wing–body interference with −0.143 /rad, more than the whole wing, and our method had set it to zero.'],
@@ -580,12 +579,39 @@ module.exports = {
       { check: [
         'The DATCOM charts are drawn straight from our output file, so they are the solver\'s numbers, not a re-plot of a report.',
         'Pitch stability is consistent: Cmα is negative about our CG.',
-        'Component by component, every term of the hand calculation was checked against its DATCOM counterpart, which is what exposed the wing–body term.'] }
+        'Component by component, every term of the hand calculation was checked against its DATCOM counterpart, which is what exposed the wing–body term.'] },
+      { h: 'Roll control and roll damping' },
+      'Stability says the airplane rolls back on its own; control says the pilot can roll it on purpose. With equal and opposite deflection the ailerons give a rolling-moment coefficient of 0.041 at full ±28°, almost linear up to about 10° and flattening after that. Roll damping is Clp = −0.453 /rad at α = 2°.',
+      { figs: [
+        C('charts/t34c-aileron.svg', 'Rolling moment against aileron deflection from the DATCOM ailerons case: nearly the same at all three Mach numbers.'),
+        C('charts/t34c-rollrate.svg', 'Steady roll rate, worked out from the DATCOM derivatives: aileron moment balanced against roll damping, single-axis roll, no yaw coupling.')] },
+      'Balancing the two gives the steady roll rate the ailerons can hold: about 64 deg/s at Mach 0.15 and 129 deg/s at Mach 0.30 at full deflection. Roll rate grows with airspeed because the damping term scales with pb/2V.',
+      { table: { caption: 'Lateral-directional derivatives from DATCOM (M = 0.15, 2,000 ft, α = 2°, per radian)', head: ['Derivative', 'Value', 'Meaning'], rows: [
+        ['Clβ', '−0.201', 'Dihedral effect: negative = stable in roll'],
+        ['Clp', '−0.453', 'Roll damping: resists roll rate'],
+        ['Clr', '+0.096', 'Roll due to yaw rate'],
+        ['Cyβ', '−0.613', 'Side force due to sideslip'],
+        ['Cnβ', '−0.0006', 'Weathercock stability: should be positive; here it is about zero'],
+        ['Cnr', '−0.156', 'Yaw damping'],
+        ['Cnp', '−0.029', 'Yaw due to roll rate (adverse when negative)']] } },
+      { h: 'The rest of the airplane, from the same run' },
+      { figs: [
+        C('charts/t34c-cl-alpha.svg', 'Full-aircraft lift curve at three Mach numbers (2,000 ft).'),
+        C('charts/t34c-buildup.svg', 'Lift build-up at M = 0.15: wing alone, then body, then horizontal tail, then the full aircraft.')] },
+      { figs: [
+        C('charts/t34c-polar.svg', 'Drag polar of the full aircraft.'),
+        C('charts/t34c-ld.svg', 'Lift-to-drag ratio: a maximum of about 11.6 at α = 4° (M = 0.15).')] },
+      { figs: [
+        C('charts/t34c-cm-alpha.svg', 'Pitching moment about the CG: negative slope, so the airplane is statically stable in pitch.'),
+        C('charts/t34c-flaps.svg', 'Single-slotted flaps: lift and maximum-lift increments, and the nose-down moment they add.'),
+        C('charts/t34c-elevator.svg', 'Elevator effectiveness: about −0.027 per degree of ΔCm in the linear range.')] },
+      { stats: [['≈ 11.6', 'Maximum L/D, α = 4°'], ['≈ 22 % c̄', 'Static margin at α = 2° (−Cmα / CLα)'], ['−0.027 /deg', 'Elevator Cm,δe'], ['+0.33', 'ΔCL with 30° of flap']] },
+      { note: 'The static margin is worked out from DATCOM\'s Cmα and CLα; because DATCOM\'s Cmα varies with α, it ranges from about 21 % to 31 % of c̄ between 0° and 6°.' }
     ],
     s5: {
       worked: ['The airplane is stable in roll by both methods.', 'The component breakdown found exactly why the methods disagreed.'],
-      short: ['The first pass missed the wing–body interference, the largest single term.', 'The fin contribution had been measured from a different reference than DATCOM\'s.'],
-      next: ['Include the fuselage terms from the start in any hand method for a low-wing airplane.', 'Apply the same breakdown to directional stability (Cnβ).']
+      short: ['The first pass missed the wing–body interference, the largest single term.', 'The fin contribution had been measured from a different reference than DATCOM\'s.', 'DATCOM gives Cnβ between −0.011 and +0.002 /rad across our conditions: as modeled, the airplane is directionally neutral to slightly unstable. Not my part of the project, but the result has to be explained.'],
+      next: ['Include the fuselage terms from the start in any hand method for a low-wing airplane.', 'Apply the same component breakdown to Cnβ; the large body against the fin is the first suspect.', 'Check the roll-rate estimate with coupled roll-yaw dynamics instead of a single axis.']
     }
   },
 

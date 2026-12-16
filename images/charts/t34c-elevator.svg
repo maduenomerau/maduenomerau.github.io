@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+<rect width="760" height="440" fill="#0B0D12"/>
+<text x="28.0" y="32.0" fill="#F4F6F8" text-anchor="start" font-size="16" font-family="Space Grotesk, system-ui, sans-serif" font-weight="600" >Elevator pitch control (DATCOM)</text>
+<text x="28.0" y="52.0" fill="#8A94A3" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >ΔCm against elevator deflection · Cm,δe ≈ -0.0266 /deg in the linear range</text>
+<line x1="76" y1="382.0" x2="734" y2="382.0" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="386.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.45</text>
+<line x1="76" y1="331.3" x2="734" y2="331.3" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="335.3" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.30</text>
+<line x1="76" y1="280.7" x2="734" y2="280.7" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="284.7" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.15</text>
+<line x1="76" y1="230.0" x2="734" y2="230.0" stroke="#fff" stroke-opacity="0.25"/>
+<text x="66.0" y="234.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-0.00</text>
+<line x1="76" y1="179.3" x2="734" y2="179.3" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="183.3" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.15</text>
+<line x1="76" y1="128.7" x2="734" y2="128.7" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="132.7" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.30</text>
+<line x1="76" y1="78.0" x2="734" y2="78.0" stroke="#fff" stroke-opacity="0.07"/>
+<text x="66.0" y="82.0" fill="#8A94A3" text-anchor="end" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0.45</text>
+<line x1="76.0" y1="78" x2="76.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="76.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-25</text>
+<line x1="149.1" y1="78" x2="149.1" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="149.1" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-20</text>
+<line x1="222.2" y1="78" x2="222.2" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="222.2" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-15</text>
+<line x1="295.3" y1="78" x2="295.3" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="295.3" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-10</text>
+<line x1="368.4" y1="78" x2="368.4" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="368.4" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >-5</text>
+<line x1="441.6" y1="78" x2="441.6" y2="382" stroke="#fff" stroke-opacity="0.25"/>
+<text x="441.6" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >0</text>
+<line x1="514.7" y1="78" x2="514.7" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="514.7" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >5</text>
+<line x1="587.8" y1="78" x2="587.8" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="587.8" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >10</text>
+<line x1="660.9" y1="78" x2="660.9" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="660.9" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >15</text>
+<line x1="734.0" y1="78" x2="734.0" y2="382" stroke="#fff" stroke-opacity="0.07"/>
+<text x="734.0" y="402.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >20</text>
+<text x="405.0" y="428.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >Elevator deflection δe (deg)</text>
+<text x="18.0" y="230.0" fill="#8A94A3" text-anchor="middle" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" transform="rotate(-90 18 230.0)">ΔCm</text>
+<path d="M76.0,87.4 L149.1,97.0 L295.3,140.0 L368.4,185.0 L441.6,230.1 L486.9,257.9 L514.7,275.0 L587.8,320.0 L734.0,363.0" fill="none" stroke="#3FA9F5" stroke-width="2"/>
+<circle cx="76.0" cy="87.4" r="2.6" fill="#3FA9F5"/>
+<circle cx="149.1" cy="97.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="295.3" cy="140.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="368.4" cy="185.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="441.6" cy="230.1" r="2.6" fill="#3FA9F5"/>
+<circle cx="486.9" cy="257.9" r="2.6" fill="#3FA9F5"/>
+<circle cx="514.7" cy="275.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="587.8" cy="320.0" r="2.6" fill="#3FA9F5"/>
+<circle cx="734.0" cy="363.0" r="2.6" fill="#3FA9F5"/>
+<path d="M76.0,329.3 L149.1,323.2 L295.3,294.5 L368.4,262.4 L441.6,230.0 L486.9,210.1 L514.7,197.6 L587.8,165.5 L734.0,136.8" fill="none" stroke="#7FE3FF" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="76.0" cy="329.3" r="2.6" fill="#7FE3FF"/>
+<circle cx="149.1" cy="323.2" r="2.6" fill="#7FE3FF"/>
+<circle cx="295.3" cy="294.5" r="2.6" fill="#7FE3FF"/>
+<circle cx="368.4" cy="262.4" r="2.6" fill="#7FE3FF"/>
+<circle cx="441.6" cy="230.0" r="2.6" fill="#7FE3FF"/>
+<circle cx="486.9" cy="210.1" r="2.6" fill="#7FE3FF"/>
+<circle cx="514.7" cy="197.6" r="2.6" fill="#7FE3FF"/>
+<circle cx="587.8" cy="165.5" r="2.6" fill="#7FE3FF"/>
+<circle cx="734.0" cy="136.8" r="2.6" fill="#7FE3FF"/>
+<line x1="504" y1="88" x2="526" y2="88" stroke="#3FA9F5" stroke-width="2"/>
+<text x="534.0" y="92.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >ΔCm</text>
+<line x1="504" y1="106" x2="526" y2="106" stroke="#7FE3FF" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="534.0" y="110.0" fill="#C9D1DA" text-anchor="start" font-size="12" font-family="JetBrains Mono, ui-monospace, monospace" font-weight="400" >ΔCL</text>
+</svg>
