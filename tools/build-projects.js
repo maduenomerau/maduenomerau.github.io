@@ -43,7 +43,7 @@ const shown = (src, maxh) => { const [w, h] = dims(src); return Math.round(Math.
 const fig = (f, cls = '') => {
   const kind = f.photo ? 'photo' : (/\.svg$/.test(f.src) ? 'chart svg' : 'chart');
   const [w, h] = dims(f.src);
-  return `<figure class="${kind}${f.tall ? ' tall' : ''}${cls ? ' ' + cls : ''}" style="--w:${w}px;--ar:${(w / h).toFixed(4)}"><img src="../images/${f.src}" width="${w}" height="${h}" alt="${escA(f.alt || f.caption || '')}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="${kind}${f.tall ? ' tall' : ''}${f.crop ? ' crop' : ''}${cls ? ' ' + cls : ''}" style="--w:${w}px;--ar:${f.crop ? '1.3333' : (w / h).toFixed(4)}"><img src="../images/${f.src}" width="${w}" height="${h}" alt="${escA(f.alt || f.caption || '')}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
 };
 const table = t => `<div class="tbl">${t.caption ? `<p class="tcap">${esc(t.caption)}</p>` : ''}<table><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const paras = list => list.map(t => `<p>${esc(t)}</p>`).join('');
@@ -62,14 +62,19 @@ const group = list => {
     if (typeof b === 'string') { const last = out[out.length - 1]; if (last && last.prose) last.prose.push(b); else out.push({ prose: [b] }); continue; }
     if (isShort(b)) {
       if (isShort(list[i + 1])) { const cards = [b]; while (isShort(list[i + 1]) && cards.length < 3) cards.push(list[++i]); out.push({ cards }); continue; }
-      if (pairable(list[i + 1])) { out.push({ pair: [{ card: b }, list[++i]] }); continue; }
-      if (pairable(out[out.length - 1]) && !(out[out.length - 1].pair)) { out.push({ pair: [out.pop(), { card: b }] }); continue; }
+      // beside a table or the validation box: the figure on one side, the table with the text on the other
+      if (pairable(list[i + 1])) { out.push({ pair: { fig: b.fig, text: b.split, other: list[++i], figFirst: true } }); continue; }
+      const prev = out[out.length - 1];
+      if (pairable(prev) && !prev.pair) { out.pop(); out.push({ pair: { fig: b.fig, text: b.split, other: prev, figFirst: false } }); continue; }
+      // next to a row of figures: join the row, the text runs above it in two columns
+      const nx = list[i + 1];
+      if (nx && nx.figs && nx.figs.length <= 3) { out.push({ prose: b.split.slice() }); out.push({ figs: [b.fig, ...nx.figs] }); i++; continue; }
     }
     out.push(b);
   }
   return out;
 };
-const card = b => `<div class="card">${fig(b.fig)}<div class="card-t">${paras(b.split)}</div></div>`;
+const card = b => `<div class="card">${fig(b.fig.tall ? Object.assign({}, b.fig, { tall: false, crop: true }) : b.fig)}<div class="card-t">${paras(b.split)}</div></div>`;
 function block(b) {
   if (typeof b === 'string') return `<p>${esc(b)}</p>`;
   if (b.lead) return `<p class="lede">${esc(b.lead)}</p>`;
@@ -77,12 +82,15 @@ function block(b) {
   if (b.split) {
     // the figure beside a text is only as tall as the text needs: short text, small figure
     const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1);
-    const chars = b.split.join(' ').length, maxh = b.fig.tall ? Math.min(560, 300 + chars * 0.4) : Math.max(240, Math.min(520, 120 + chars * 0.45));
-    return `<div class="split${flip ? ' flip' : ''}${chars < SHORT_TEXT ? ' short' : ''}" style="--fw:${shown(b.fig.src, maxh)}px;--smaxh:${Math.round(maxh)}px"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`;
+    const chars = b.split.join(' ').length, short = chars < SHORT_TEXT;
+    const maxh = short ? 420 : (b.fig.tall ? 560 : 520);
+    const f = short && b.fig.tall ? Object.assign({}, b.fig, { tall: false, crop: true }) : b.fig;   // short text: tall photos are cropped landscape
+    const fw = f.crop ? Math.min(dims(f.src)[0], Math.round(maxh * 4 / 3)) : shown(f.src, maxh);
+    return `<div class="split${flip ? ' flip' : ''}${short ? ' short' : ''}" style="--fw:${fw}px;--smaxh:${maxh}px"><div class="split-t">${paras(b.split)}</div>${fig(f)}</div>`;
   }
   if (b.cards) return `<div class="cards-row n${b.cards.length}">${b.cards.map(card).join('')}</div>`;
   if (b.card) return card(b.card);
-  if (b.pair) return `<div class="pair">${b.pair.map(block).join('')}</div>`;
+  if (b.pair) { const f = `<div>${fig(b.pair.fig)}</div>`, o = `<div class="pair-o">${block(b.pair.other)}<div class="card-t">${paras(b.pair.text)}</div></div>`; return `<div class="pair">${b.pair.figFirst ? f + o : o + f}</div>`; }
   if (b.prose) return `<div class="prose${b.prose.join(' ').length > 420 ? ' cols' : ''}">${paras(b.prose)}</div>`;
   if (b.figs) { const n = b.figs.length; return `<div class="figs n${n === 4 ? 2 : Math.min(n, 5)}">${b.figs.map(f => fig(f)).join('')}</div>`; }
   if (b.h) return `<h3 class="sub">${esc(b.h)}</h3>`;

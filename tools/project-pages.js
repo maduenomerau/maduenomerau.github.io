@@ -695,7 +695,6 @@ module.exports = {
     role: 'Aerodynamics engineer: CFD of the car in ANSYS Fluent, pressure taps on the floor, Python data processing and the CFD validation.',
     team: 'Formula SAE team · Embry-Riddle',
     metric: ['−10 %', 'drag from the floor changes'],
-    hero: P('fsae-pressure-tap-connector.jpg', 'The multi-port connector that gathers the floor pressure lines.'),
     s1: [
       { lead: 'Make the car more aerodynamically efficient, and check the CFD against the real car instead of trusting it blindly.' },
       { req: [
@@ -716,9 +715,11 @@ module.exports = {
     ],
     s4: [
       { split: [
-        'To measure the floor I installed pressure taps on the car floor, routed and labeled every line along the carbon surface, and brought them together at a multi-port connector so the readings could be collected in one place.',
-        'Labeling every line is what makes the data usable: each reading has to map to one point in the CFD.'],
-        fig: P('fsae-floor-pressure-lines.jpg', 'Pressure lines routed and labeled on the car\'s carbon floor.', { tall: true }) }
+        'To measure the floor I installed pressure taps on the car floor and routed and labeled every line along the carbon surface. Labeling every line is what makes the data usable: each reading has to map to one point in the CFD.'],
+        fig: P('fsae-floor-pressure-lines.jpg', 'Pressure lines routed and labeled on the car\'s carbon floor.', { tall: true }) },
+      { split: [
+        'The lines come together at a multi-port connector, so the readings from the whole floor can be collected in one place and processed in Python.'],
+        fig: P('fsae-pressure-tap-connector.jpg', 'The multi-port connector that gathers the floor pressure lines.') }
     ],
     s5: {
       worked: ['The floor changes cut drag by 10 %.', 'The CFD was checked against measured floor pressures.'],
