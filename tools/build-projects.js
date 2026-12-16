@@ -26,19 +26,40 @@ function collectFigs(x) {
   return out;
 }
 
-// ---------- blocks ----------
+// ---------- image sizes: a figure is never shown wider than its file, so nothing gets upscaled ----------
+function dims(src) {
+  const b = fs.readFileSync(path.join(ROOT, 'images', src));
+  if (/\.svg$/.test(src)) { const m = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(b.toString()); return [+m[1], +m[2]]; }
+  if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  for (let i = 2; i < b.length;) {             // JPEG: walk the markers to the frame header
+    const mk = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (mk >= 0xC0 && mk <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(mk)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + len;
+  }
+  throw new Error('no size for ' + src);
+}
+// width a figure really takes when it is capped both by its file width and by a maximum height
+const shown = (src, maxh) => { const [w, h] = dims(src); return Math.round(Math.min(w, maxh * w / h)); };
 const fig = (f, cls = '') => {
   const kind = f.photo ? 'photo' : (/\.svg$/.test(f.src) ? 'chart svg' : 'chart');
-  return `<figure class="${kind}${f.tall ? ' tall' : ''}${cls ? ' ' + cls : ''}"><img src="../images/${f.src}" alt="${escA(f.alt || f.caption || '')}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
+  const [w, h] = dims(f.src);
+  return `<figure class="${kind}${f.tall ? ' tall' : ''}${cls ? ' ' + cls : ''}" style="--w:${w}px;--ar:${(w / h).toFixed(4)}"><img src="../images/${f.src}" width="${w}" height="${h}" alt="${escA(f.alt || f.caption || '')}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
 };
 const table = t => `<div class="tbl">${t.caption ? `<p class="tcap">${esc(t.caption)}</p>` : ''}<table><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const paras = list => list.map(t => `<p>${esc(t)}</p>`).join('');
 let splitCount = 0;
+// consecutive plain paragraphs become one block, set in two columns when long enough to fill them
+const group = list => list.reduce((out, b) => {
+  if (typeof b === 'string') { const last = out[out.length - 1]; if (last && last.prose) last.prose.push(b); else out.push({ prose: [b] }); }
+  else out.push(b);
+  return out;
+}, []);
 function block(b) {
   if (typeof b === 'string') return `<p>${esc(b)}</p>`;
   if (b.lead) return `<p class="lede">${esc(b.lead)}</p>`;
   if (b.split && !b.fig) return paras(b.split);
-  if (b.split) { const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1); return `<div class="split${flip ? ' flip' : ''}"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`; }
+  if (b.split) { const flip = b.flip != null ? b.flip : (splitCount++ % 2 === 1); return `<div class="split${flip ? ' flip' : ''}" style="--fw:${shown(b.fig.src, 620)}px"><div class="split-t">${paras(b.split)}</div>${fig(b.fig)}</div>`; }
+  if (b.prose) return `<div class="prose${b.prose.join(' ').length > 420 ? ' cols' : ''}">${paras(b.prose)}</div>`;
   if (b.figs) { const n = b.figs.length; return `<div class="figs n${n === 4 ? 2 : Math.min(n, 5)}">${b.figs.map(f => fig(f)).join('')}</div>`; }
   if (b.h) return `<h3 class="sub">${esc(b.h)}</h3>`;
   if (b.fig) return `<div class="figs n1${b.wide ? ' wide' : ''}">${fig(b.fig)}</div>`;
@@ -74,7 +95,7 @@ list.forEach((p, i) => {
       <section class="sec${j % 2 ? ' alt' : ''}${k === 's5' ? ' end' : ''}" id="${k}" aria-labelledby="${k}-h">
         <header class="sec-h"><span class="num" aria-hidden="true">${String(j + 1).padStart(2, '0')}</span><div><p class="sec-k">Part ${j + 1} of ${keys.length}</p><h2 id="${k}-h">${TITLES[k]}</h2></div></header>
         <div class="sec-b">
-        ${k === 's5' ? conclusions(x.s5) : x[k].map(block).join('\n        ')}
+        ${k === 's5' ? conclusions(x.s5) : group(x[k]).map(block).join('\n        ')}
         </div>
       </section>`).join('');
   const tools = x.tools || p.tools;
@@ -104,7 +125,7 @@ list.forEach((p, i) => {
     <a class="back" href="../index.html${scene(p) || '#windtunnel'}"><span aria-hidden="true">←</span> Back to the portfolio</a>
   </header>
   <main>
-    <header class="head${x.hero ? ' has-hero' : ''}">
+    <header class="head${x.hero ? ' has-hero' : ''}"${x.hero ? ` style="--fw:${shown(x.hero.src, 540)}px"` : ''}>
       <div class="head-t">
         <p class="kicker"><span>${esc(p.code)}</span>${esc(p.label)}<em>${esc(p.status)}</em></p>
         <h1>${esc(p.title)}</h1>
