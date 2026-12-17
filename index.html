@@ -59,7 +59,7 @@
     /* ---------- 3D canvas, pins, fallback ---------- */
     #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
     .site-header, main, .site-footer { position: relative; z-index: 2; }
-    .no-webgl #gl, .no-webgl .sys-controls, .no-webgl #pins { display: none !important; }
+    .no-webgl #gl, .no-webgl #pins { display: none !important; }
     .no-webgl body { background:
       radial-gradient(50% 45% at 72% 30%, rgba(127, 227, 255, .07), transparent 70%),
       linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 56px 56px,
@@ -83,10 +83,6 @@
     .tel-bar { flex: 1; height: 1px; background: var(--line); position: relative; min-width: 60px; }
     .tel-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .tel-pct { min-width: 44px; text-align: right; color: var(--text); }
-    .sys-controls { display: flex; gap: 4px; }
-    .sys-controls button { background: transparent; border: 1px solid var(--line); color: var(--muted); font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; cursor: pointer; transition: all .2s; }
-    .sys-controls button:hover { color: var(--text); border-color: var(--line-2); }
-    .sys-controls button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 
     /* ---------- header + menu ---------- */
     .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
@@ -465,9 +461,6 @@
     <span class="tel-wp"><b id="tel-wp">01</b> / 06 <span id="tel-name">· Start</span></span>
     <span class="tel-bar" aria-hidden="true"><i id="tel-bar"></i></span>
     <span class="tel-pct" id="tel-pct">0%</span>
-    <span class="sys-controls" role="group" aria-label="3D view controls">
-      <button type="button" data-view="pins" aria-pressed="false">Callouts</button>
-    </span>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -1032,10 +1025,6 @@
     skip.addEventListener('click', function () { emit('intro:skip'); });
 
     /* ---------- 3D view buttons ---------- */
-    document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) { b.addEventListener('click', function () { emit('view:toggle', b.getAttribute('data-view')); }); });
-    window.addEventListener('view:changed', function (e) {
-      document.querySelectorAll('.sys-controls [data-view]').forEach(function (b) { b.setAttribute('aria-pressed', e.detail[b.getAttribute('data-view')] ? 'true' : 'false'); });
-    });
   })();
   </script>
 
