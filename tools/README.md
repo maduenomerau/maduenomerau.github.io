@@ -1,6 +1,6 @@
 # Tools (not part of the website)
 
-- `aircraft-models.html` — standalone Three.js viewer: A350-900, Trent XWB-class turbofan (cutaway), ATR 72 with Flying Fuel Cell pods, the modified T-34C from the AE 413 DATCOM input, and a 2,200 lbf regeneratively cooled engine. Open it in a browser (needs internet for the three.js CDN).
+- `aircraft-models.html` — standalone Three.js viewer: A350-900, Trent XWB-class turbofan (cutaway), an invented regional turboprop with Flying Fuel Cell pods, the modified T-34C from the AE 413 DATCOM input, and a 2,200 lbf regeneratively cooled engine. Open it in a browser (needs internet for the three.js CDN).
 - `export-projects.js` — writes every project from `index.html` (PORTFOLIO_DATA) into the Obsidian vault as notes under `05 Proyectos de la uni`, with images copied to `Adjuntos`. Run: `node tools/export-projects.js "C:/path/to/Portfolio Manuel"`.
 - The resume source is in `../resume-src/resume.html`.
 - `build-projects.js` — builds one page per project in `../projects/` (`<id>.html` + `project.css`). Titles, tools and summaries come from PORTFOLIO_DATA in `index.html`; the write-up comes from `project-pages.js`, one entry per project in five parts: problem & requirements, method & decisions, analysis & validation (boundary conditions, how it was checked), fabrication (only where it applies), conclusions. Style: `project.css`. Run from the repository root: `node tools/build-projects.js`.

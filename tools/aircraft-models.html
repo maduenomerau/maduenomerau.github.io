@@ -518,8 +518,8 @@ function createA350() {
   return g;
 }
 
-/* ---------- ATR 72-600 proportions with Flying Fuel Cell pods (metres) ---------- */
-function createATR72FFC() {
+/* ---------- invented regional turboprop with Flying Fuel Cell pods (metres) ---------- */
+function createRegionalFFC() {
   const g = new THREE.Group(), L = 27.17, R = 1.4, tail = 8, nose = 3.7;
   const r = s => s < tail ? 0.42 + (R - 0.42) * Math.sin(s / tail * Math.PI / 2) : s < L - nose ? R : R * Math.pow(Math.max(0, 1 - Math.pow((s - (L - nose)) / nose, 2)), 0.5);
   const c = s => s < tail ? 0.85 * Math.pow(1 - s / tail, 1.5) : s > L - nose ? -0.35 * (1 - r(s) / R) : 0;
@@ -553,14 +553,14 @@ function createATR72FFC() {
   const wbf = mesh(bodyOfRevolution(7, s => 0.7 * Math.pow(Math.sin(Math.PI * s / 7), 0.6), { seg: 40, steps: 40 }), MAT.paint, { lines: false }); wbf.scale.set(1, 0.5, 1.3); wbf.position.set(0.9, 1.5, 0); g.add(wbf);
   // gear sponsons
   for (const sg of [1, -1]) { const sp = mesh(bodyOfRevolution(5.6, s => 0.55 * Math.pow(Math.sin(Math.PI * s / 5.6), 0.6), { seg: 32, steps: 40 }), MAT.paint, { lines: false }); sp.scale.set(1, 0.9, 0.75); sp.position.set(0.6, -1.05, sg * 1.25); g.add(sp); }
-  // T-tail with dorsal fillet
+  // conventional tail with dorsal fillet; the stabilizer sits low on the tail cone
   const afT = naca4(0, 0, 0.12);
   const fin = new THREE.Group(); fin.rotation.x = -Math.PI / 2; fin.position.set(-7.6, 1.2, 0); g.add(fin);
   const VT = { af: afT, root: 4.6, tip: 2.4, span: 4.2, sweep: 38, at: V3(0, 0, 0) };
   fin.add(mesh(panel({ ...VT, x1: 0.68 }), MAT.paint)); fin.add(mesh(panel({ ...VT, f0: 0.1, f1: 0.92, x0: 0.7 }), MAT.paint));
   fin.add(mesh(panel({ af: afT, root: 4.8, tip: 0.6, span: 1.0, sweep: 68, at: V3(2.2, 0, 0) }), MAT.paint));
   const top = panelTip({ span: 4.2, sweep: 38 });
-  const HT = { af: afT, root: 1.75, tip: 1.1, span: 3.65, sweep: 8, at: V3(-7.6 + top.x - 0.1, 1.2 + 4.2, 0) };
+  const HT = { af: afT, root: 2.0, tip: 1.1, span: 3.9, sweep: 12, at: V3(-8.3, 0.95, 0) };
   surfacePair(g, { ...HT, x1: 0.66 }, MAT.paint); surfacePair(g, { ...HT, f0: 0.05, x0: 0.68 }, MAT.paint);
   // Flying Fuel Cell pods under the wing
   const spin = [];
@@ -635,9 +635,9 @@ const MODELS = [
   { id: 'trent', name: 'Trent XWB-class turbofan', kind: 'Engine', build: () => createTurbofan({ cutaway: true }), size: 7, cam: [4.6, 4.2, 10.4],
     specs: [['Fan', '22 wide-chord blades, Ø 3.0 m'], ['Spools', 'LP · IP · HP'], ['Compressors', '8-stage IPC, 6-stage HPC'], ['Turbines', '1 HPT, 1 IPT, 6-stage LPT']],
     note: 'Quarter of the cowls cut away. Stage counts as on the Trent XWB; flow-path radii estimated.' },
-  { id: 'atr', name: 'ATR 72-600 · Flying Fuel Cell', kind: 'Turboprop / H₂', build: createATR72FFC, size: 9, cam: [10.5, 3.8, 11.5], hover: true,
+  { id: 'regional', name: 'Regional turboprop · Flying Fuel Cell', kind: 'Turboprop / H₂', build: createRegionalFFC, size: 9, cam: [10.5, 3.8, 11.5], hover: true,
     specs: [['Length', '27.17 m'], ['Span', '27.05 m'], ['Pods', 'Motor + 8-blade prop, fuel cell system aft'], ['Tank', 'H₂ in the rear cabin']],
-    note: 'Pod layout after MTU\'s Flying Fuel Cell concept (its demonstrator is a Dornier 228), on an ATR 72-sized airframe.' },
+    note: 'Pod layout after MTU\'s Flying Fuel Cell concept (its demonstrator is a Dornier 228), on an invented regional airframe.' },
   { id: 't34c', name: 'T-34C, modified (AE 413)', kind: 'From DATCOM', build: () => createT34C(), size: 8, cam: [10.0, 4.4, 10.8], hover: true,
     specs: [['Span', '27.0 ft (BLREF)'], ['Wing', 'NACA 23016, 6.0/4.0 ft chords, 8° sweep, 3° dihedral, 4° incidence'], ['H. tail', 'NACA 0009, 4.2/3.2 ft, span 14 ft'], ['V. tail', 'NACA 0009, 5.0/2.0 ft, 6 ft tall, 25° sweep']],
     note: 'Built from the DATCOM input T34C_Final.dat. Body axis taken at ZCG; canopy, prop and exhausts are not in DATCOM.' },

@@ -505,7 +505,7 @@
           ['Work', 'FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads; topology optimization to remove material that carried no load.'],
           ['Impact', 'One part 20% lighter and 5% stiffer; design changes that improved printability and cut post-processing.']],
         specs: [['Mass', '−20%'], ['Stiffness', '+5%'], ['Duration', '6 months']], deep: 'fuelcell', deepLabel: 'Read about the internship',
-        note: 'Powertrain in the nacelle, like MTU\'s Flying Fuel Cell concept, on a generic ATR 72-sized airframe. The casing lever is modeled on my 3D-printed replica.' },
+        note: 'Powertrain in the nacelle, like MTU\'s Flying Fuel Cell concept, on an invented regional airframe. The casing lever is modeled on my 3D-printed replica.' },
       ramjet: { idx: '04 / 06', tag: 'AE 403 · hydrogen ramjet', title: 'Ramjet at Mach 3.5',
         line: 'Five Fluent runs to find where the inlet unstarts, and whether it still makes net thrust.',
         brief: [['Problem', 'How much hydrogen can a Mach 3.5 ramjet burn before the inlet unstarts, and is it still net-positive?'],
@@ -557,7 +557,7 @@
         image: '',
         problem: 'I joined MTU Aero Engines in Munich as a structural design and analysis intern on the additive manufacturing team. The parts were for next-generation propulsion, so they had to be light, stiff and printable, and survive thermal and mechanical loads at the same time.',
         analysis: 'I modeled and validated the components with FEA in Altair HyperWorks and Abaqus under thermal and mechanical loads, then used topology optimization to take material out wherever it wasn\'t carrying load. The organic shapes that come out of that only make sense because they\'re 3D printed.',
-        results: 'One part came out 20% lighter and 5% stiffer. I documented the results and proposed design changes that made the parts easier to print and cut down on post-processing. The 3D scene puts the fuel cell system in an under-wing pod, the way MTU\'s Flying Fuel Cell concept does, on a generic ATR 72-sized airframe, next to a casing lever modeled on my 3D-printed replica.'
+        results: 'One part came out 20% lighter and 5% stiffer. I documented the results and proposed design changes that made the parts easier to print and cut down on post-processing. The 3D scene puts the fuel cell system in an under-wing pod, the way MTU\'s Flying Fuel Cell concept does, on an invented regional airframe, next to a casing lever modeled on my 3D-printed replica.'
       },
       {
         id: 'ramjet', code: 'P-03', group: 'main', featured: '#ramjet', status: 'Complete',
@@ -1447,11 +1447,11 @@
 
 
     /* ======================================================================
-       2. HYDROGEN FUEL CELL AIRCRAFT with ATR 72-600 proportions (27.2 m
-          long, 27.1 m span, 1 unit ≈ 2.72 m): high straight wing, T-tail,
-          tall nacelles, six-blade props, gear sponsons. The middle of the
-          cabin is cut open to show a fuel cell system. Generic, not MTU's
-          design, no airline or manufacturer markings. + casing lever
+       2. HYDROGEN FUEL CELL AIRCRAFT: an invented regional turboprop, about
+          27 m long and 27 m span (1 unit ≈ 2.72 m): high wing with winglets,
+          conventional low tail, pointed nose, gear sponsons. The middle of
+          the cabin is cut open to show a fuel cell system. Not a real type,
+          not MTU's design, no airline or manufacturer markings. + casing lever
        ====================================================================== */
     const FC = V3(36, 3, -26);
     const fcPlane = new THREE.Group(); fcPlane.position.copy(FC); scene.add(fcPlane);
@@ -1482,7 +1482,7 @@
       M.fcMid.userData.base = 0.32; M.fcMid.userData.seeThrough = true;   // see-through cabin
       M.fcTail = fcMat(atrTex(() => {}));
       // fuselage in three lathes along local y (tail 0 → nose 10); radius 0.52 ≈ 2.8 m
-      const R = 0.52, rad = y => y < 3 ? 0.17 + (R - 0.17) * Math.sin(y / 3 * Math.PI / 2) : y < 8.7 ? R : R * Math.pow(Math.max(0.0004, 1 - Math.pow((y - 8.7) / 1.3, 2)), 0.5);
+      const R = 0.52, rad = y => y < 3 ? 0.17 + (R - 0.17) * Math.sin(y / 3 * Math.PI / 2) : y < 8.3 ? R : R * Math.pow(Math.max(0.0004, 1 - Math.pow((y - 8.3) / 1.7, 2)), 0.62);   // long, pointed nose
       const part = (y0, y1, phiLen, mat) => {
         const prof = []; for (let y = y0; y <= y1 + 1e-6; y += 0.05) prof.push(V2(rad(y), y));
         if (y1 >= 10) prof.push(V2(0, 10));
@@ -1490,7 +1490,7 @@
         for (let i = 0; i < p.count; i++) {
           const y = p.getY(i);
           if (y < 3) p.setX(i, p.getX(i) - 0.3 * Math.pow(1 - y / 3, 1.5));                          // upswept tail cone
-          else if (y > 8.7) p.setX(i, p.getX(i) + 0.14 * (1 - rad(y) / R));                         // slight nose droop
+          else if (y > 8.3) p.setX(i, p.getX(i) + 0.1 * (1 - rad(y) / R));                          // slight nose droop
         }
         geo.computeVertexNormals();
         // rescale v to this part so each texture spans only its own length
@@ -1507,11 +1507,13 @@
       // high straight wing: constant chord inboard of the engines, tapered outboard
       const af = naca(0.02, 0.4, 0.16);
       fcPlane.add(new THREE.Mesh(loft([section(af, 0.72, 0.6, -4.95, 0.5), section(af, 0.95, 0.57, -1.75, 1.0), section(af, 0.95, 0.56, 0, 1.0), section(af, 0.95, 0.57, 1.75, 1.0), section(af, 0.72, 0.6, 4.95, 0.5)]), M.paint));
-      // T-tail: swept fin with a long dorsal fillet, stabilizer on top
+      // blended winglets at the tips
+      const afW = naca(0, 0, 0.1);
+      for (const s of [1, -1]) fcPlane.add(new THREE.Mesh(loft([section(afW, 0.72, 0.6, s * 4.93, 0.48, true), section(afW, 0.8, 0.75, s * 5.0, 0.36, true), section(afW, 0.93, 1.02, s * 5.05, 0.2, true)]), M.paint));
+      // conventional tail: swept fin with a long dorsal fillet, stabilizer low on the tail cone
       const afS = naca(0, 0, 0.11);
-      fcPlane.add(new THREE.Mesh(loft([section(afS, -1.9, 0.4, 0, 2.6, true), section(afS, -3.05, 0.85, 0, 1.45, true), section(afS, -4.15, 1.95, 0, 0.85, true)]), M.paint));
-      fcPlane.add(new THREE.Mesh(loft([section(afS, -4.42, 2.0, -1.35, 0.42), section(afS, -4.12, 1.97, 0, 0.74), section(afS, -4.42, 2.0, 1.35, 0.42)]), M.paint));
-      const bullet = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10), M.paint); bullet.scale.set(0.5, 0.05, 0.05); bullet.position.set(-4.55, 1.98, 0); fcPlane.add(bullet);
+      fcPlane.add(new THREE.Mesh(loft([section(afS, -1.9, 0.4, 0, 2.6, true), section(afS, -3.0, 0.85, 0, 1.5, true), section(afS, -3.9, 1.6, 0, 0.95, true)]), M.paint));
+      fcPlane.add(new THREE.Mesh(loft([section(afS, -4.38, 0.46, -1.5, 0.45), section(afS, -3.98, 0.34, 0, 0.88), section(afS, -4.38, 0.46, 1.5, 0.45)]), M.paint));
       // Flying Fuel Cell layout: the whole powertrain sits in each nacelle (electric motor behind an
       // eight-blade prop, fuel cell stack, air compressor, radiator); hydrogen comes from a tank in the
       // rear fuselage through lines in the wing. The near nacelle is see-through.
