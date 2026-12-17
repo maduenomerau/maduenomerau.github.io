@@ -1276,56 +1276,61 @@
       fg.computeVertexNormals();
       fus.add(new THREE.Mesh(fg, M.skin));
       {
-        // A350 cockpit: a thin decal over the nose with its own 2048 px texture, so the black "mask"
-        // and the window posts have clean, curved edges. Shapes are drawn in (d, y): d = fraction of the
-        // circumference from the crown (0.25 is the side), y = station along the fuselage (nose tip at 22).
+        // Cockpit windows in 3D: each pane has a raised light-grey frame on the skin and dark glass set
+        // inside it. Outlines are drawn in (d, y): d = fraction of the circumference from the crown
+        // (0.25 is the side), y = station along the fuselage (nose tip at 22); points follow the nose surface.
         const CK = window.__CK || {};
-        const W = 0.25, Y0 = 20.4, Y1 = 21.96, CW = 2048, CH = 1024;
         const rN = y => y < 19.3 ? 1 : Math.pow(Math.max(0.0003, 1 - Math.pow((y - 19.3) / 2.7, 2)), 0.55);
-        const pts = []; for (let y = Y0; y <= Y1 + 1e-6; y += 0.01) pts.push(V2(rN(y) * 1.0015, y));
-        const dg = new THREE.LatheGeometry(pts, 120, (0.75 - W) * Math.PI * 2, 2 * W * Math.PI * 2);
-        const c = document.createElement('canvas'); c.width = CW; c.height = CH;
-        const g = c.getContext('2d');
-        const P = (d, y) => [(d / (2 * W) + 0.5) * CW, (1 - (y - Y0) / (Y1 - Y0)) * CH];
-        // closed smooth curve through points (midpoint quadratic splines), mirrored with sgn
-        const curve = (list, sgn, closed = true) => {
-          const q = list.map(([d, y]) => P(sgn * d, y)); g.beginPath();
-          g.moveTo((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2);
-          for (let i = 1; i <= q.length; i++) { const a = q[i % q.length], b = q[(i + 1) % q.length]; g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
-          g.closePath();
-        };
-        // mask edges as curves of d: top (aft) edge T(d) and bottom (forward) edge B(d), meeting at the aft tip
-        const TOP = CK.top || [[0, 21.25], [0.04, 21.235], [0.08, 21.19], [0.12, 21.12], [0.16, 21.02], [0.2, 20.89], [0.232, 20.76], [0.242, 20.74]];
-        const BOT = CK.bot || [[0, 21.885], [0.015, 21.87], [0.045, 21.83], [0.085, 21.76], [0.125, 21.65], [0.165, 21.5], [0.198, 21.32], [0.222, 21.08], [0.236, 20.86], [0.242, 20.74]];
-        const lerpD = (arr, d) => { for (let k = 0; k < arr.length - 1; k++) { const [d0, y0] = arr[k], [d1, y1] = arr[k + 1]; if (d >= d0 && d <= d1) return y0 + (y1 - y0) * (d - d0) / (d1 - d0); } return arr[arr.length - 1][1]; };
-        const T = d => lerpD(TOP, d), B = d => lerpD(BOT, d);
-        const half = TOP.concat(BOT.slice().reverse().slice(1));
-        const full = half.concat(half.slice(1, -1).reverse().map(([d, y]) => [-d, y]));
-        g.fillStyle = '#06080c'; curve(full, 1); g.fill();
-        // glass cut out of the mask: each pane runs between the mask's own top and bottom edges with a thin,
-        // even frame, and the posts between panes are thin and slanted, as on the A350
-        const FT = 0.045, FB = 0.06;   // frame above and below the glass (stations)
-        const panes = CK.panes || [
-          { a: [0.006, 0.006], b: [0.07, 0.077] },       // windshield: [d at top, d at bottom] of its inner and outer edges
-          { a: [0.08, 0.087], b: [0.146, 0.157] },       // first side window
-          { a: [0.156, 0.167], b: [0.2, 0.208] }         // aft side window
+        const onSkin = (d, y, h) => { const ph = (0.75 + d) * Math.PI * 2, r = rN(y) + h; return V3(r * Math.sin(ph), y, r * Math.cos(ph)); };
+        // panes: corners [top-inner, top-outer, bottom-outer, bottom-inner]; top = aft edge, bottom = forward edge
+        const PANES = CK.panes || [
+          [[0.0055, 21.2], [0.076, 21.17], [0.08, 21.68], [0.0055, 21.76]],     // windshield
+          [[0.0805, 21.16], [0.134, 21.07], [0.142, 21.5], [0.0845, 21.66]],    // first side window
+          [[0.1365, 21.05], [0.18, 20.92], [0.19, 21.17], [0.1445, 21.47]]      // second side window, narrower
         ];
-        const paneOutline = (pn, sgn) => {
-          const pts = [], N = 14;
-          for (let k = 0; k <= N; k++) { const d = pn.a[0] + (pn.b[0] - pn.a[0]) * k / N; pts.push([d, T(d) + FT]); }            // top edge, inboard to outboard
-          for (let k = 0; k <= N; k++) { const d = pn.b[1] + (pn.a[1] - pn.b[1]) * k / N; pts.push([d, B(d) - FB]); }            // bottom edge, back inboard
-          g.beginPath(); pts.forEach(([d, y], k) => { const [x, yy] = P(sgn * d, y); k ? g.lineTo(x, yy) : g.moveTo(x, yy); }); g.closePath();
+        const FW = CK.fw || 0.0085, FH = CK.fh || 0.055;     // frame width: around the circumference (d) and along the nose (y)
+        // a quad outline with rounded corners, sampled as N points; inner = shrunk toward the centre by the frame
+        const outline = (q, shrink, N = 64) => {
+          const cd = q.reduce((a, p) => a + p[0], 0) / 4, cy = q.reduce((a, p) => a + p[1], 0) / 4;
+          const hw = (Math.max(...q.map(p => p[0])) - Math.min(...q.map(p => p[0]))) / 2, hh = (Math.max(...q.map(p => p[1])) - Math.min(...q.map(p => p[1]))) / 2;
+          const sd = shrink ? 1 - FW / hw : 1, sy = shrink ? 1 - FH / hh : 1;
+          const Q = q.map(([d, y]) => [cd + (d - cd) * sd, cy + (y - cy) * sy]);
+          const R = 0.24, per = N / 4, pts = [];
+          for (let k = 0; k < 4; k++) {
+            const a = Q[(k + 3) % 4], b = Q[k], c = Q[(k + 1) % 4];
+            const p0 = [b[0] + (a[0] - b[0]) * R, b[1] + (a[1] - b[1]) * R], p2 = [b[0] + (c[0] - b[0]) * R, b[1] + (c[1] - b[1]) * R];
+            const nC = Math.round(per * 0.45), nE = per - nC;
+            for (let t = 0; t < nC; t++) { const u = t / nC; pts.push([(1 - u) * (1 - u) * p0[0] + 2 * u * (1 - u) * b[0] + u * u * p2[0], (1 - u) * (1 - u) * p0[1] + 2 * u * (1 - u) * b[1] + u * u * p2[1]]); }   // rounded corner
+            const e1 = [c[0] + (b[0] - c[0]) * R, c[1] + (b[1] - c[1]) * R];
+            for (let t = 0; t < nE; t++) { const u = t / nE; pts.push([p2[0] + (e1[0] - p2[0]) * u, p2[1] + (e1[1] - p2[1]) * u]); }                 // straight edge
+          }
+          return pts;
         };
-        for (const sgn of [1, -1]) panes.forEach(pn => {
-          const [x0, y0] = P(sgn * pn.a[0], T(pn.a[0])), [x1, y1] = P(sgn * pn.b[1], B(pn.b[1]));
-          const gr = g.createLinearGradient(x0, y0, x1, y1);           // coated glass: dark, with a soft sky reflection and faint green and violet tints
-          gr.addColorStop(0, '#34485a'); gr.addColorStop(0.3, '#16202b'); gr.addColorStop(0.65, '#0d1414'); gr.addColorStop(1, '#16111e');
-          g.fillStyle = gr; g.lineJoin = 'round'; paneOutline(pn, sgn); g.fill();
-          g.strokeStyle = 'rgba(120, 130, 145, .2)'; g.lineWidth = 2.5; g.stroke();   // thin seal
-        });
-        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        const dm = phys(0xffffff, { map: tex, transparent: true, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false });   // same paint as the skin, so the mask reads as painted on
-        const decal = new THREE.Mesh(dg, dm); decal.renderOrder = 1; decal.userData.noWire = true; fus.add(decal);
+        const H_TOP = 0.0075, H_BASE = -0.004, H_GLASS = 0.0015;   // frame top, frame foot (sunk into the skin), glass level (between)
+        const pos = [], idx = [], gpos = [], gidx = [];
+        const quadStrip = (A, B) => {   // A, B: equal-length loops of Vector3 → closed band of quads
+          const o = pos.length / 3; A.concat(B).forEach(v => pos.push(v.x, v.y, v.z)); const n = A.length;
+          for (let k = 0; k < n; k++) { const k2 = (k + 1) % n; idx.push(o + k, o + n + k, o + k2, o + k2, o + n + k, o + n + k2); }
+        };
+        for (const sgn of [1, -1]) for (const q0 of PANES) {
+          const q = q0.map(([d, y]) => [sgn * d, y]); if (sgn < 0) q.reverse();     // keep the winding the same on both sides
+          const outer = outline(q, false), inner = outline(q, true);
+          const L = (pts, h) => pts.map(([d, y]) => onSkin(d, y, h));
+          quadStrip(L(outer, H_BASE), L(outer, H_TOP));        // outside wall of the frame
+          quadStrip(L(outer, H_TOP), L(inner, H_TOP));         // frame face
+          quadStrip(L(inner, H_TOP), L(inner, H_GLASS));       // inside wall down to the glass
+          // glass: a fan from the centre of the inner outline, set below the frame face
+          const cd = inner.reduce((a, p) => a + p[0], 0) / inner.length, cy = inner.reduce((a, p) => a + p[1], 0) / inner.length;
+          const o = gpos.length / 3, c = onSkin(cd, cy, H_GLASS); gpos.push(c.x, c.y, c.z);
+          L(inner, H_GLASS).forEach(v => gpos.push(v.x, v.y, v.z));
+          for (let k = 0; k < inner.length; k++) gidx.push(o, o + 1 + k, o + 1 + (k + 1) % inner.length);
+        }
+        const fg2 = new THREE.BufferGeometry(); fg2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg2.setIndex(idx); fg2.computeVertexNormals();
+        const gg2 = new THREE.BufferGeometry(); gg2.setAttribute('position', new THREE.Float32BufferAttribute(gpos, 3)); gg2.setIndex(gidx); gg2.computeVertexNormals();
+        const frameMat = phys(0xa9b0b8, { roughness: 0.45, metalness: 0.3, side: THREE.DoubleSide });
+        const glassMat = phys(0x07090c, { roughness: 0.16, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.12, envMapIntensity: 0.45, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+        const frames = new THREE.Mesh(fg2, frameMat), glass = new THREE.Mesh(gg2, glassMat);
+        frames.userData.noWire = glass.userData.noWire = true; fus.add(frames); fus.add(glass);
       }
       const apu = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 12), M.graphite); apu.scale.set(0.15, 1, 1); apu.position.set(-11, 0.62, 0); jet.add(apu);   // APU exhaust
       // belly fairing
