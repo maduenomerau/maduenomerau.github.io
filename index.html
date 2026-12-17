@@ -59,7 +59,7 @@
     /* ---------- 3D canvas, pins, fallback ---------- */
     #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
     .site-header, main, .site-footer { position: relative; z-index: 2; }
-    .no-webgl #gl, .no-webgl .sys-controls, .no-webgl .tel-cam, .no-webgl #pins { display: none !important; }
+    .no-webgl #gl, .no-webgl .sys-controls, .no-webgl #pins { display: none !important; }
     .no-webgl body { background:
       radial-gradient(50% 45% at 72% 30%, rgba(127, 227, 255, .07), transparent 70%),
       linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 56px 56px,
@@ -83,7 +83,6 @@
     .tel-bar { flex: 1; height: 1px; background: var(--line); position: relative; min-width: 60px; }
     .tel-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .tel-pct { min-width: 44px; text-align: right; color: var(--text); }
-    .tel-cam { min-width: 230px; }
     .sys-controls { display: flex; gap: 4px; }
     .sys-controls button { background: transparent; border: 1px solid var(--line); color: var(--muted); font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 7px 9px; cursor: pointer; transition: all .2s; }
     .sys-controls button:hover { color: var(--text); border-color: var(--line-2); }
@@ -318,7 +317,7 @@
     }
 
     /* ---------- responsive ---------- */
-    @media (max-width: 1180px) { .tel-cam { display: none; } .nav { display: none; } .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1180px) { .nav { display: none; } .nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 820px) {
       .hero { justify-content: flex-end; }
       .hero::before { background: linear-gradient(to top, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .7) 50%, transparent 78%); }
@@ -394,7 +393,7 @@
     <!-- WP 01: HERO (private jet) -->
     <section class="hero" id="top" data-wp="0">
       <div class="wrap"><div class="col">
-        <div class="sec-index"><b>01 / 06</b><span class="tag">Departure</span></div>
+        <div class="sec-index"><b>01 / 06</b><span class="tag">Start</span></div>
         <h1 id="hero-name"><span class="l1" data-flap></span><br><span class="l2" data-flap></span></h1>
         <p class="role" id="hero-role"></p>
         <p class="avail" id="hero-avail"></p>
@@ -463,10 +462,9 @@
   </dialog>
 
   <div class="telemetry" id="telemetry">
-    <span class="tel-wp">WP <b id="tel-wp">01</b> / 06 <span id="tel-name">· Departure</span></span>
+    <span class="tel-wp"><b id="tel-wp">01</b> / 06 <span id="tel-name">· Start</span></span>
     <span class="tel-bar" aria-hidden="true"><i id="tel-bar"></i></span>
-    <span class="tel-pct" id="tel-pct">000%</span>
-    <span class="tel-cam" id="tel-cam">CAM X +0.00 Y +0.00 Z +0.00</span>
+    <span class="tel-pct" id="tel-pct">0%</span>
     <span class="sys-controls" role="group" aria-label="3D view controls">
       <button type="button" data-view="pins" aria-pressed="false">Callouts</button>
     </span>
@@ -495,7 +493,7 @@
     contactText: 'I graduate in December 2027. Available for Summer 2027 internships and full-time from January 2028, anywhere in aerospace engineering. Based in Daytona Beach, FL.',
 
     /* Waypoint names (telemetry bar, menu, nav) */
-    waypoints: ['Departure', 'Turbine', 'MTU', 'Ramjet', 'Wind tunnel', 'Experience'],
+    waypoints: ['Start', 'Turbine', 'MTU', 'Ramjet', 'Wind tunnel', 'Experience'],
 
     /* The four 3D scene cards. deep = which project opens on "Explore". */
     scenes: {
@@ -988,7 +986,7 @@
       header.classList.toggle('scrolled', window.scrollY > 30);
       var max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? window.scrollY / max : 0;
       bar.style.width = (p * 100).toFixed(1) + '%';
-      pct.textContent = ('00' + Math.round(p * 100)).slice(-3) + '%';
+      pct.textContent = Math.round(p * 100) + '%';
     }
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
     document.querySelectorAll('h2[data-flap]').forEach(function (h) { h.setAttribute('aria-label', h.textContent); });
@@ -1266,7 +1264,7 @@
       }
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); return tex;
     }
-    M.skin.map = skinTexture({ cheat: [0.1, 0.88], win: [0.25, 0.83, 0.0092], doors: [0.865, 0.62, 0.3], mask: 0.93 });
+    M.skin.map = skinTexture({ cheat: [0.1, 0.88], win: [0.25, 0.83, 0.0092], doors: [0.865, 0.62, 0.3] });
     M.skin.needsUpdate = true;
     {
       // fuselage: lathe from tail (y=0) to nose (y=22), 5.96 m wide; the tail cone sweeps up
@@ -1288,6 +1286,58 @@
       }
       fg.computeVertexNormals();
       fus.add(new THREE.Mesh(fg, M.skin));
+      {
+        // A350 cockpit: a thin decal over the nose with its own 2048 px texture, so the black "mask"
+        // and the window posts have clean, curved edges. Shapes are drawn in (d, y): d = fraction of the
+        // circumference from the crown (0.25 is the side), y = station along the fuselage (nose tip at 22).
+        const CK = window.__CK || {};
+        const W = 0.25, Y0 = 20.4, Y1 = 21.96, CW = 2048, CH = 1024;
+        const rN = y => y < 19.3 ? 1 : Math.pow(Math.max(0.0003, 1 - Math.pow((y - 19.3) / 2.7, 2)), 0.55);
+        const pts = []; for (let y = Y0; y <= Y1 + 1e-6; y += 0.01) pts.push(V2(rN(y) * 1.0015, y));
+        const dg = new THREE.LatheGeometry(pts, 120, (0.75 - W) * Math.PI * 2, 2 * W * Math.PI * 2);
+        const c = document.createElement('canvas'); c.width = CW; c.height = CH;
+        const g = c.getContext('2d');
+        const P = (d, y) => [(d / (2 * W) + 0.5) * CW, (1 - (y - Y0) / (Y1 - Y0)) * CH];
+        // closed smooth curve through points (midpoint quadratic splines), mirrored with sgn
+        const curve = (list, sgn, closed = true) => {
+          const q = list.map(([d, y]) => P(sgn * d, y)); g.beginPath();
+          g.moveTo((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2);
+          for (let i = 1; i <= q.length; i++) { const a = q[i % q.length], b = q[(i + 1) % q.length]; g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+          g.closePath();
+        };
+        // mask edges as curves of d: top (aft) edge T(d) and bottom (forward) edge B(d), meeting at the aft tip
+        const TOP = CK.top || [[0, 21.25], [0.04, 21.235], [0.08, 21.19], [0.12, 21.12], [0.16, 21.02], [0.2, 20.89], [0.232, 20.76], [0.242, 20.74]];
+        const BOT = CK.bot || [[0, 21.885], [0.015, 21.87], [0.045, 21.83], [0.085, 21.76], [0.125, 21.65], [0.165, 21.5], [0.198, 21.32], [0.222, 21.08], [0.236, 20.86], [0.242, 20.74]];
+        const lerpD = (arr, d) => { for (let k = 0; k < arr.length - 1; k++) { const [d0, y0] = arr[k], [d1, y1] = arr[k + 1]; if (d >= d0 && d <= d1) return y0 + (y1 - y0) * (d - d0) / (d1 - d0); } return arr[arr.length - 1][1]; };
+        const T = d => lerpD(TOP, d), B = d => lerpD(BOT, d);
+        const half = TOP.concat(BOT.slice().reverse().slice(1));
+        const full = half.concat(half.slice(1, -1).reverse().map(([d, y]) => [-d, y]));
+        g.fillStyle = '#06080c'; curve(full, 1); g.fill();
+        // glass cut out of the mask: each pane runs between the mask's own top and bottom edges with a thin,
+        // even frame, and the posts between panes are thin and slanted, as on the A350
+        const FT = 0.045, FB = 0.06;   // frame above and below the glass (stations)
+        const panes = CK.panes || [
+          { a: [0.006, 0.006], b: [0.07, 0.077] },       // windshield: [d at top, d at bottom] of its inner and outer edges
+          { a: [0.08, 0.087], b: [0.146, 0.157] },       // first side window
+          { a: [0.156, 0.167], b: [0.2, 0.208] }         // aft side window
+        ];
+        const paneOutline = (pn, sgn) => {
+          const pts = [], N = 14;
+          for (let k = 0; k <= N; k++) { const d = pn.a[0] + (pn.b[0] - pn.a[0]) * k / N; pts.push([d, T(d) + FT]); }            // top edge, inboard to outboard
+          for (let k = 0; k <= N; k++) { const d = pn.b[1] + (pn.a[1] - pn.b[1]) * k / N; pts.push([d, B(d) - FB]); }            // bottom edge, back inboard
+          g.beginPath(); pts.forEach(([d, y], k) => { const [x, yy] = P(sgn * d, y); k ? g.lineTo(x, yy) : g.moveTo(x, yy); }); g.closePath();
+        };
+        for (const sgn of [1, -1]) panes.forEach(pn => {
+          const [x0, y0] = P(sgn * pn.a[0], T(pn.a[0])), [x1, y1] = P(sgn * pn.b[1], B(pn.b[1]));
+          const gr = g.createLinearGradient(x0, y0, x1, y1);           // coated glass: dark, with a soft sky reflection and faint green and violet tints
+          gr.addColorStop(0, '#34485a'); gr.addColorStop(0.3, '#16202b'); gr.addColorStop(0.65, '#0d1414'); gr.addColorStop(1, '#16111e');
+          g.fillStyle = gr; g.lineJoin = 'round'; paneOutline(pn, sgn); g.fill();
+          g.strokeStyle = 'rgba(120, 130, 145, .2)'; g.lineWidth = 2.5; g.stroke();   // thin seal
+        });
+        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const dm = phys(0xffffff, { map: tex, transparent: true, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.3, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false });   // same paint as the skin, so the mask reads as painted on
+        const decal = new THREE.Mesh(dg, dm); decal.renderOrder = 1; decal.userData.noWire = true; fus.add(decal);
+      }
       const apu = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 12), M.graphite); apu.scale.set(0.15, 1, 1); apu.position.set(-11, 0.62, 0); jet.add(apu);   // APU exhaust
       // belly fairing
       const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20), M.paint); belly.scale.set(4.4, 0.55, 1.05); belly.position.set(0.8, -0.6, 0); jet.add(belly);
@@ -2041,7 +2091,6 @@
     /* ---------------- render loop ---------------- */
     let u = targetU, last = performance.now(), t = 0, frameN = 0, waiting = false;
     const camPos = V3(0, 0, 0), look = V3(0, 0, 0), lastCam = V3(0, 0, 0), camV = V3(0, 0, 0), v3 = V3(0, 0, 0), tmp = V3(0, 0, 0);
-    const camTxt = document.getElementById('tel-cam');
     const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
     const approach = (a, b, k) => a + (b - a) * k;
     function frame(now) {
@@ -2101,10 +2150,6 @@
         const on = cur.pins > 0.05 && v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && !onCard && px + w < Wd - 12 && py > 70;
         el.style.opacity = on ? cur.pins.toFixed(2) : '0';
         if (on) el.style.transform = 'translate(' + (px - 4.5).toFixed(1) + 'px,' + (py - 4.5).toFixed(1) + 'px)';
-      }
-      if (frameN % 4 === 0 && camTxt) {
-        const fmt = n => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2);
-        camTxt.textContent = 'CAM X ' + fmt(camPos.x) + ' Y ' + fmt(camPos.y) + ' Z ' + fmt(camPos.z) + ' · ' + D.waypoints[Math.round(s)];
       }
       if (key.castShadow) { key.target.position.copy(look); key.position.copy(look).add(tmp.set(30, 40, 30)); }
       if (composer) composer.render(); else renderer.render(scene, camera);
