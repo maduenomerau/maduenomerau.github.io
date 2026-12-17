@@ -540,7 +540,7 @@ module.exports = {
   /* Source: AE 314L DIY report "Measuring the Drag Reduction on a Formula 1 Rear Wing" (Section 6, Group 1,
      Dec 2026), the group's proposal, and Manuel's MATLAB data-reduction code. Figures are the report's own. */
   drs: {
-    role: 'Wrote the MATLAB data reduction for the group: balance calibration, sting and gravity tares, 95 % uncertainty propagation, drag coefficients and every plot. Designed, printed and tested the wings with the team.',
+    role: 'In a team of five that proposed, built and tested the experiment, I wrote the MATLAB data reduction: balance calibration, sting and gravity tares, 95 % uncertainty propagation, drag coefficients and every plot.',
     team: 'Team of five · AE 314L Section 6, Group 1',
     metric: ['−37.1 %', 'drag with the DRS flap open against closed, mean over five speeds (36.6–38.5 % at each one)'],
     hero: P('drs/tunnel-setup.jpg', 'The wing on the force-balance sting in the LB176 low-speed tunnel. The fan drive stays at or below 22 Hz for safety, which set our top speed.'),
