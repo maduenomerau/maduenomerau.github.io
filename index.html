@@ -207,6 +207,7 @@
 
     /* tiles (wind tunnel tests + more projects) */
     .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 8 / 3.5; }
     .tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 3.5; padding: 14px; overflow: hidden; text-align: left; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); cursor: pointer; isolation: isolate; transition: border-color .3s; }
     .tile:hover, .tile:focus-visible { border-color: rgba(127, 227, 255, .55); }
     .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
@@ -323,6 +324,7 @@
       .hero::before { background: linear-gradient(to top, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .7) 50%, transparent 78%); }
       .scene-sec { align-items: flex-end; min-height: 115vh; padding-bottom: 60px; }
       .tiles { grid-template-columns: minmax(0, 1fr); }
+      .tiles > :last-child:nth-child(odd) { aspect-ratio: 4 / 3.5; }
       .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .skills .dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
       .log { padding: 18px 16px 4px 18px; }
@@ -646,6 +648,17 @@
         problem: 'A pressure difference across a blade is what makes a turbine or a compressor work, but students usually only see it as a plot.',
         analysis: 'I built water U-tube manometers on a board under the acrylic test section, each connected by a line to a pressure tap, so the differences between the columns read directly as pressure differences across the blades.',
         results: 'With the tunnel running, the columns settle at different heights: the pressure difference across the blades becomes something students can see and read.'
+      },
+      {
+        id: 'drs', code: 'T-07', group: 'tunnel', status: 'Complete', where: 'Wind tunnel · DIY project',
+        label: 'AE 314L Experimental Aerodynamics · Fall 2026 · DIY project', title: 'F1 rear wing: how much drag does DRS save?',
+        summary: 'Our own experiment, from proposal to report: two 3D-printed Formula 1 rear wings, DRS closed and open, on a force balance at five speeds. Opening the flap cut drag by 37 %.',
+        specs: [['Drag cut', '37.1 %'], ['CD closed → open', '0.670 → 0.421'], ['Rec', '3.7–7.8×10⁴']],
+        tools: ['MATLAB', 'Force balance', '3D printing', 'Uncertainty analysis'],
+        imageAt: 'results', imageCaption: 'Drag against freestream velocity with DRS closed and open.', image: 'drs/drag-vs-velocity.png', imageAlt: 'Drag of the rear-wing model against freestream velocity: DRS closed above DRS open at every speed',
+        problem: 'Measure how much drag a Formula 1 rear wing sheds when the DRS flap opens, with a wing we designed and printed ourselves.',
+        analysis: 'Two rear wings with inverted NACA 6412 elements, flap at 40° (closed) and 0° (open), on the calibrated force balance from 7 to 14.64 m/s. I wrote the MATLAB data reduction: calibration, sting and gravity tares, 95 % uncertainty and every plot.',
+        results: 'Drag grew with V² in both configurations (R² ≥ 0.9995) and the drag coefficient stayed nearly constant: 0.670 closed, 0.421 open. Opening the DRS cut drag by 36.6–38.5 % at every speed, 37.1 % on average.'
       },
       {
         id: 't34c', code: 'P-04', group: 'more', featured: 'deep', status: 'Complete',

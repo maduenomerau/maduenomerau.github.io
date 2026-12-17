@@ -536,6 +536,92 @@ module.exports = {
     }
   },
 
+  /* ------------------------------------------------------------------ T-07 */
+  /* Source: AE 314L DIY report "Measuring the Drag Reduction on a Formula 1 Rear Wing" (Section 6, Group 1,
+     Dec 2026), the group's proposal, and Manuel's MATLAB data-reduction code. Figures are the report's own. */
+  drs: {
+    role: 'Wrote the MATLAB data reduction for the group: balance calibration, sting and gravity tares, 95 % uncertainty propagation, drag coefficients and every plot. Designed, printed and tested the wings with the team.',
+    team: 'Team of five · AE 314L Section 6, Group 1',
+    metric: ['−37.1 %', 'drag with the DRS flap open against closed, mean over five speeds (36.6–38.5 % at each one)'],
+    hero: P('drs/tunnel-setup.jpg', 'The wing on the force-balance sting in the LB176 low-speed tunnel. The fan drive stays at or below 22 Hz for safety, which set our top speed.'),
+    s1: [
+      { lead: 'Formula 1\'s Drag Reduction System opens the rear-wing flap on the straights to shed drag. We designed our own experiment to measure how much: two 3D-printed rear wings, one with DRS closed and one with DRS open, on a force balance.' },
+      'The rear wing makes much of the downforce a car needs for cornering and traction, but that downforce comes with drag that limits top speed. DRS manages the trade-off: on the straights the flap rotates open, reducing its angle of attack and opening the slot gap.',
+      'Our hypotheses: with DRS closed the wing makes more drag (and more downforce) than with DRS open; and drag grows with V² while the drag coefficient stays about constant.',
+      { req: [
+        ['Models', 'Two rear wings, inverted NACA 6412 elements', 'Identical except the flap angle'],
+        ['Main plane', '55 mm chord at 10° to the freestream', 'Fixed in both configurations'],
+        ['Flap', '30 mm chord · 40° closed / 0° open', 'The DRS state'],
+        ['Reference', 'Span 200 mm · c = 80 mm · S = 0.016 m²', 'Same area for both, so the coefficients compare directly'],
+        ['Speeds', '7 to 14.64 m/s · Rec 3.7–7.8×10⁴', 'Fan limited to 22 Hz'],
+        ['Loads', '≈ 1.1 N drag expected at 14 m/s', 'Checked against the balance limits in the proposal'],
+        ['Statistics', '10,000 samples per point, 95 % confidence', 'Separates the DRS effect from the scatter']] }
+    ],
+    s2: [
+      { decide: [
+        ['Models', 'Two prints, only the flap angle differs', 'Every other dimension is the same, so the difference in drag is the DRS.'],
+        ['Section', 'Inverted NACA 6412 for both elements', 'A cambered section at 12 % thickness: race-car-like and strong enough to print.'],
+        ['Closed flap', '40° to the freestream (30° to the main plane)', 'A high-downforce setting chosen to avoid full flap stall at our low Reynolds number.'],
+        ['Mounting', 'Wing inverted on the sting', 'The lift channel is calibrated in one direction, so downforce would read as positive lift.'],
+        ['Reference area', 'Planform: span × reference chord', 'The standard choice for lifting surfaces, used for both configurations.'],
+        ['Data reduction', 'Two tares per point', 'ΔVm = (Vm+s − Vt,m+s) − (Vs − Vt,s): the sting\'s own drag and the gravity tare are removed before converting to force.']] }
+    ],
+    s3: [
+      { bc: [
+        ['Tunnel', 'LB176 low-speed wind tunnel'],
+        ['Atmosphere', 'T 294.15 K · p 102,438 Pa · ρ 1.2134 kg/m³'],
+        ['Viscosity', 'μ 1.818×10⁻⁵ Pa·s (Sutherland)'],
+        ['Speeds', '7 · 9 · 11 · 13 · 14.64 m/s (q 30–130 Pa)'],
+        ['Reynolds number', 'Rec 3.7×10⁴ to 7.8×10⁴'],
+        ['Balance', 'Drag channel, kd = −28.08 N/V'],
+        ['Sampling', '10,000 samples per point']], title: 'Test conditions' },
+      { split: [
+        'Before any wind-on run the drag channel was calibrated with known weights: a linear fit gives kd = −28.08 N/V with R² = 1.0000.',
+        'Then the sting was run alone at every speed, and each wing was run with its own gravity tare, so the model\'s drag is what remains after both tares are removed.'],
+        fig: C('drs/calibration.png', 'Drag calibration curve of the force balance.') },
+      { table: { caption: 'Drag at each speed (95 % uncertainty ≈ ±0.01 N)', head: ['V∞', 'Rec', 'DRS closed', 'DRS open', 'ΔD', 'Reduction'], rows: [
+        ['7 m/s', '37,375', '0.304 N', '0.192 N', '0.112 N', '36.8 %'],
+        ['9 m/s', '48,054', '0.520 N', '0.320 N', '0.201 N', '38.5 %'],
+        ['11 m/s', '58,732', '0.796 N', '0.505 N', '0.291 N', '36.6 %'],
+        ['13 m/s', '69,411', '1.111 N', '0.701 N', '0.410 N', '36.9 %'],
+        ['14.64 m/s', '78,167', '1.438 N', '0.909 N', '0.528 N', '36.7 %']] } },
+      { figs: [
+        C('drs/drag-vs-velocity.png', 'Drag against freestream velocity: the closed wing is above the open one at every speed, and the gap grows with speed.'),
+        C('drs/drag-vs-v2.png', 'Drag against V²: straight lines through the origin, slopes 0.00682 (closed) and 0.00434 N/(m/s)² (open).')] },
+      'Plotted against V², both configurations fall on straight lines (R² = 0.9998 closed, 0.9995 open), and so does the difference between them: drag scales with dynamic pressure, as D = ½ρV²S·CD says it should.',
+      { figs: [
+        C('drs/cd-vs-re.png', 'Drag coefficient against chord Reynolds number: 0.64–0.69 closed, 0.40–0.44 open.'),
+        C('drs/drag-reduction.png', 'Drag reduction from closed to open at each speed, with uncertainty.')] },
+      'The drag coefficient stays nearly constant over the range: 0.640 to 0.691 closed and 0.404 to 0.437 open. The reduction is about the same at every speed, 36.6 % to 38.5 %, so it is a property of the geometry, not of the speed.',
+      { check: [
+        'Calibration with known weights before testing: a linear fit with R² = 1.0000.',
+        'Two tares at every speed (sting alone, and the gravity tare with each model), so neither the sting nor the model\'s weight is counted as drag.',
+        'Uncertainty from 10,000 samples per point at 95 % confidence, propagated through the tares: about ±0.011 N in drag and ±0.012 in CD.',
+        'Physical consistency: drag against V² is linear for both wings (R² ≥ 0.9995) and CD is nearly constant, as expected in this Reynolds-number range.'] },
+      { stats: [['37.1 %', 'Mean drag reduction'], ['0.670', 'Mean CD, DRS closed'], ['0.421', 'Mean CD, DRS open'], ['±0.011 N', 'Drag uncertainty (95 %)']] }
+    ],
+    s4: [
+      { split: ['Both wings were 3D-printed in PETG at 30 % infill, with endplates holding the main plane and the flap. In the lab each one was post-processed to fit the force-balance mount before testing.'],
+        fig: C('drs/wing-sections.png', 'Wing section to scale, in car orientation (mounted upside down in the tunnel): DRS closed and DRS open.') },
+      { split: ['DRS closed: the flap at 40° to the freestream, close to the main plane.'], fig: P('drs/model-drs-closed.jpg', 'The DRS-closed model.') },
+      { split: ['DRS open: the flap parallel to the freestream, with the slot gap open.'], fig: P('drs/model-drs-open.jpg', 'The DRS-open model.') }
+    ],
+    s5: {
+      worked: [
+        'Opening the DRS cut drag at every speed, by 36.6 % to 38.5 % (37.1 % on average).',
+        'Drag scales with V² for both wings (R² ≥ 0.9995) and the drag coefficient stays nearly constant.',
+        'A full data-reduction chain, from calibration to uncertainty, that the rest of the group could rerun and edit.'],
+      short: [
+        'Downforce was not measured: time and weather cut the lift runs, so the downforce half of the hypothesis and L/D stay untested.',
+        'The fan limit (22 Hz) left five speeds up to 14.64 m/s instead of the ten planned.',
+        'At Rec ≈ 10⁴–10⁵ against about 2×10⁶ on a real car there is no dynamic similarity, and without surface pressures or flow visualization the separation on the closed flap is unverified.'],
+      next: [
+        'Measure lift as well, to see how much downforce DRS gives up for each unit of drag it saves.',
+        'Repeat runs at the low speeds, where the drag is closest to the balance resolution.',
+        'Tufts or oil flow on the flap to see the separation directly.']
+    }
+  },
+
   /* ------------------------------------------------------------------ P-04 */
   t34c: {
     role: 'Roll stability: the MATLAB strip-theory estimate of Clβ, the comparison with USAF Digital DATCOM, and the component breakdown that found the gap.',
